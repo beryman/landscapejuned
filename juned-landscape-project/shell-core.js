@@ -1,6 +1,6 @@
 /* Juned Landscape Project - shell: utilitas, penyimpanan, navigasi, iframe modul, PWA */
 'use strict';
-const APP_VERSION = '1.19.0';
+const APP_VERSION = '1.20.0';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -141,7 +141,7 @@ function loadFrame(name) {
   if (m.promise) return m.promise;
   const f = document.createElement('iframe');
   f.className = 'view'; f.id = 'v-' + name; f.title = m.title;
-  f.setAttribute('allow', 'clipboard-write; web-share; fullscreen');
+  f.setAttribute('allow', 'clipboard-write; web-share; fullscreen; geolocation; microphone');
   m.frame = f;
   m.promise = new Promise(res => { m.resolve = res; });
   f.addEventListener('load', () => setTimeout(() => { if (m.frame === f && m.resolve) m.resolve(f.contentWindow); }, 5000)); // cadangan bila modul tak memanggil markReady

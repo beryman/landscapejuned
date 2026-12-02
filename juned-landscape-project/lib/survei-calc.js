@@ -61,10 +61,12 @@
     })));
     return out;
   }
+  // Tanda eksisting "bongkar" di foto survei (lib/domain/checklist.dart di Survei).
+  const removals = sp => (sp.photos || []).reduce((n, ph) => n + (ph.annotations || []).filter(a => a.type === 'existing' && a.remove).length, 0);
   function rabOf(sp) {
     const R = sp.rab || {}, tot = materialTotals(sp);
     const items = (R.items || []).map(i => {
-      const q = i.materialId != null ? (tot[i.materialId] || 0) : (i.manualVolume || 0);
+      const q = i.materialId === '_bongkar' ? removals(sp) : i.materialId != null ? (tot[i.materialId] || 0) : (i.manualVolume || 0);
       const mat = i.priceMaterial || 0, lab = i.priceLabor || 0;
       return { id: i.id, n: i.description, u: i.unit, q, mat, lab, included: i.included !== false, total: i.included !== false ? q * (mat + lab) : 0 };
     });

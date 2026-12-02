@@ -36,4 +36,9 @@ near(r.profit, (r.sub + r.overhead) * 0.1);
 near(r.discount, (r.sub + r.overhead + r.profit) * 0.1);
 near(r.tax, (r.sub + r.overhead + r.profit - r.discount) * 0.11);
 near(r.grand, r.sub + r.overhead + r.profit - r.discount + r.tax);
+// Eksisting ditandai "bongkar" di foto: volume item _bongkar = jumlah tandanya.
+const sb = { areas: [], materials: [], photos: [{ annotations: [{ type: 'existing', remove: true }, { type: 'existing', remove: false }, { type: 'text' }] }, { annotations: [{ type: 'existing', remove: true }] }],
+  rab: { items: [{ id: 1, description: 'Bongkar', unit: 'titik', materialId: '_bongkar', priceLabor: 100 }] } };
+near(rabOf(sb).items[0].q, 2);
+near(rabOf(sb).sub, 200);
 console.log('survei-calc OK');

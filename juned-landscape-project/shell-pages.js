@@ -31,7 +31,7 @@ async function renderHome() {
 
   const dateLong = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   let h = '<div class="ph"><div><div class="eyebrow">' + esc(dateLong) + '</div><h1>' + greeting() + '</h1><p>Pantau setiap proyek dari survei sampai opname.</p></div>' +
-    '<div class="row">' + syncPillHTML() + '<span class="pill off" ' + (navigator.onLine ? 'hidden' : '') + '>Offline</span><button type="button" class="btn ghost sm" ' + act(() => openSearch()) + ' title="Ctrl+K">Cari</button><button type="button" class="btn sm" ' + act(() => go('proyek', w => w.JLP.newProject())) + '>+ Proyek baru</button></div></div>';
+    '<div class="row">' + syncPillHTML() + '<span class="pill off" ' + (navigator.onLine ? 'hidden' : '') + '>Offline</span><button type="button" class="btn ghost sm" ' + act(() => openSearch()) + ' aria-keyshortcuts="Control+K">Cari</button><button type="button" class="btn sm" ' + act(() => go('proyek', w => w.JLP.newProject())) + '>+ Proyek baru</button></div></div>';
 
   h += cloudBannerHTML();
   const lb = await lastBackupDate();

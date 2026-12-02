@@ -41,6 +41,30 @@
     return xlsxP;
   };
 
+  // Bantuan lapangan untuk Survei (Flutter memanggil lewat js_interop). Semua mengembalikan null bila tidak tersedia atau gagal.
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null;
+  JLP.canDictate = !!SR;
+  JLP.dictate = function () {
+    return new Promise(function (ok) {
+      if (!SR) return ok(null);
+      try { if (rec) rec.abort(); } catch (_) {}
+      var r = rec = new SR(), text = null;
+      r.lang = "id-ID"; r.interimResults = false; r.continuous = false; r.maxAlternatives = 1;
+      r.onresult = function (e) { text = Array.prototype.map.call(e.results, function (x) { return x[0].transcript; }).join(" ").trim() || null; };
+      r.onerror = function () { text = null; };
+      r.onend = function () { if (rec === r) rec = null; ok(text); };
+      try { r.start(); } catch (_) { rec = null; ok(null); }
+    });
+  };
+  JLP.dictateStop = function () { try { if (rec) rec.stop(); } catch (_) {} };
+  JLP.canLocate = !!navigator.geolocation;
+  JLP.locate = function () {
+    return new Promise(function (ok) {
+      if (!navigator.geolocation) return ok(null);
+      navigator.geolocation.getCurrentPosition(function (p) { ok([p.coords.latitude, p.coords.longitude]); }, function () { ok(null); }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 });
+    });
+  };
+  JLP.openUrl = function (u) { if (/^https:\/\//.test(u)) window.open(u, "_blank", "noopener"); };
   JLP.flush = function () { return window.KV ? KV.flush() : Promise.resolve(); };
   JLP.markReady = function () {
     window.__jlpReady = true;
