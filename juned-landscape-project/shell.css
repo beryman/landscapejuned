@@ -238,3 +238,36 @@ details.dd[style*="grid-column"]{background:var(--paper)}
 #sketsaLayer .sktxt{display:flex;flex-direction:column;min-width:0}
 #sketsaLayer .sktxt small{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #sketsaLayer iframe{flex:1;min-height:0;width:100%;border:0;background:var(--cream)}
+
+/* ---------- Tema gelap (DESIGN.md, Tema gelap). Token dulu, lalu aturan yang memakai warna langsung. ---------- */
+[data-theme="dark"]{
+  --g1:#0c110f;--g2:#8ccba8;--g3:#a5d9bc;--mint:#1f2a25;
+  --cream:#111815;--paper:#18211d;--ink:#e3e9e4;--mut:#9faca4;--line:#2e3a34;
+  --red:#e5847f;--clay:#e3ae5e;--blue:#8fb8e6;--shadow:none;--on-g2:#111815;
+  color-scheme:dark;
+}
+[data-theme="dark"] .btn,[data-theme="dark"] .tabs button.on{color:var(--on-g2)}
+[data-theme="dark"] .btn.ghost{color:var(--ink)}
+[data-theme="dark"] .btn.danger{color:var(--on-g2)}
+[data-theme="dark"] .pipe button.on{background:var(--g2);color:var(--on-g2)}
+[data-theme="dark"] .ph h1{color:var(--ink)}
+[data-theme="dark"] .pill,[data-theme="dark"] .item .tag{color:var(--g2)}
+[data-theme="dark"] .lg-line{color:#cfe0d3}
+[data-theme="dark"] #rail{border-right:1px solid var(--line)}
+[data-theme="dark"] #tabbar{background:#18211df2}
+[data-theme="dark"] .btn.ghost:hover,[data-theme="dark"] .prow.sel,[data-theme="dark"] .mgrid div{background:var(--mint)}
+[data-theme="dark"] input[type=text],[data-theme="dark"] input[type=number],[data-theme="dark"] input[type=search],[data-theme="dark"] input[type=email],[data-theme="dark"] input[type=password],[data-theme="dark"] select,[data-theme="dark"] textarea{background:var(--cream);color:var(--ink);border-color:var(--line)}
+[data-theme="dark"] .item.warn .ic,[data-theme="dark"] .item.warn .tag{background:#3a2d1c;color:var(--clay)}
+[data-theme="dark"] .item.bad .ic,[data-theme="dark"] .pill.off{background:#3a2423}
+[data-theme="dark"] .bar,[data-theme="dark"] .track i{background:var(--line)}
+[data-theme="dark"] .track i.done{background:var(--g2)}
+[data-theme="dark"] .banner{background:#30291b;border-color:#5a4a25}
+[data-theme="dark"] .banner.info{background:#1b2733;border-color:#2f4359}
+[data-theme="dark"] .kas{background:var(--mint);border-color:#3a4740}
+[data-theme="dark"] .tabs button,[data-theme="dark"] details.dd{background:var(--paper)}
+[data-theme="dark"] .prow{border-bottom-color:var(--line)}
+[data-theme="dark"] #toast{background:#2e3a34}
+[data-theme="dark"] .mbox{box-shadow:0 20px 60px #000a}
+.thm{display:flex;flex-wrap:wrap;gap:8px}
+.thm .btn[aria-pressed="true"]{background:var(--g2);color:#fff;border-color:var(--g2)}
+[data-theme="dark"] .thm .btn[aria-pressed="true"]{color:var(--on-g2)}

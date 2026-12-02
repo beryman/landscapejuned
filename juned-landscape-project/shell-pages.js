@@ -85,6 +85,7 @@ async function renderSettings() {
   const inst = JLP.isStandalone(), who = (await KV.get('tk:me')) || '', gm = await gmCfg();
   body.innerHTML = '<div class="ph"><div><h1>Pengaturan</h1><p>Juned Landscape Project · versi ' + APP_VERSION + '</p></div></div>' +
     '<div class="split">' +
+    '<div class="card"><h3>Tampilan</h3><p class="small">Tema gelap mengurangi silau di ruangan redup. Berlaku untuk semua menu di perangkat ini saja.</p><div class="thm" role="group" aria-label="Tema">' + [['light', 'Terang'], ['dark', 'Gelap'], ['auto', 'Ikuti perangkat']].map(t => '<button type="button" class="btn ghost sm" data-thm="' + t[0] + '" aria-pressed="' + (JLPTheme.get() === t[0]) + '">' + t[1] + '</button>').join('') + '</div></div>' +
     '<div class="card"><h3>Nama di perangkat ini</h3><p class="small">Semua perangkat memakai akun yang sama. Nama ini yang tercatat di riwayat aktivitas proyek, jadi jelas siapa mengubah apa.</p><label class="f"><span>Nama</span><input type="text" id="stMe" value="' + esc(who === 'Anggota' ? '' : who) + '" placeholder="mis. Pak Juned, Mandor Budi" autocomplete="name"></label></div>' +
     '<div class="card"><h3>Pasang aplikasi</h3><p class="small">' + (inst ? 'Aplikasi berjalan sebagai aplikasi terpasang.' : 'Pasang agar muncul di layar utama / Dock, tampil layar penuh, dan bisa dipakai offline.') + '</p>' + (inst ? '' : '<div class="row"><button type="button" class="btn" id="stInstall">' + (state.deferredPrompt ? 'Pasang sekarang' : 'Lihat cara memasang') + '</button></div>' + (state.deferredPrompt ? '' : installHelpHTML())) + '</div>' +
     '<div class="card"><h3>Cadangan &amp; pemulihan</h3><p class="small">Satu file mencakup semua data, termasuk data keuangan lama yang tersimpan di perangkat ini.<br>Cadangan terakhir: <b>' + (lb ? lb.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : 'belum pernah') + '</b></p>' +
@@ -113,4 +114,5 @@ async function renderSettings() {
     location.reload();
   });
   on('stReset', () => resetAll());
+  body.querySelectorAll('[data-thm]').forEach(b => { b.onclick = () => { JLPTheme.set(b.dataset.thm); body.querySelectorAll('[data-thm]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }; });
 }

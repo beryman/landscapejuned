@@ -509,7 +509,7 @@
     $('#draw-pane').hidden = !drawing;
     $('#upload-pane').hidden = drawing;
     if (drawing) {
-      draw.ink = getComputedStyle(document.documentElement).getPropertyValue('--color-ink').trim() || '#1c1917';
+      draw.ink = getComputedStyle($('#draw')).getPropertyValue('--color-ink').trim() || '#1c1917';
       repaint();
     }
   }

@@ -106,6 +106,11 @@ Aplikasi untuk memantau proyek lanskap dari **Survei, Penawaran, RAB, Opname, sa
 - **Template proyek.** Tombol *Simpan sebagai template* di atas proyek menyimpan urutan tugas, SOP, dan item RAB, tanpa nama orang, tanggal, dan progres. Saat *+ Proyek baru*, pilih template-nya. Item RAB template tidak langsung masuk RAB (agar tahap tidak melompat); di tab RAB muncul tombol *Pakai item template*. Template tersinkron antar perangkat dan bisa dihapus di Pengaturan Proyek.
 - **Riwayat harga Katalog.** Setiap kali harga atau upah material, atau harga tanaman, diubah, nilai lamanya dicatat (20 terakhir). Kartu material dan detail tanaman menampilkan perubahan terakhir, misalnya *Naik dari Rp 90.000 (+11,1%)*. Daftar lengkapnya ada di formulir edit material. Mengisi harga pertama kali tidak dihitung sebagai perubahan.
 
+**Baru (versi 1.18.0)**
+- **Tema gelap.** Pengaturan › Tampilan: Terang, Gelap, atau Ikuti perangkat. Berlaku untuk semua menu (Beranda, Proyek, Katalog, Survei, Sketsa) dan langsung berganti tanpa memuat ulang. Pilihan disimpan per perangkat, tidak ikut sinkron, jadi HP lapangan bisa terang sementara komputer kantor gelap.
+- Kertas sketsa, gambar kerja, dan PDF tetap putih di tema gelap karena itu dokumen cetak.
+- Di dalam Juned Landscape, sakelar "Mode gelap" milik Survei disembunyikan karena tema diatur dari Pengaturan utama.
+
 Tahap proyek dihitung otomatis dari data ini. Saran pengembangan ada di **SARAN-PENGEMBANGAN.md**.
 
 **Keuangan sudah dilepas sejak versi 1.4.0.** Data keuangan lama tidak dihapus: tetap ada di perangkat, ikut file cadangan, dan tetap ada di Supabase.

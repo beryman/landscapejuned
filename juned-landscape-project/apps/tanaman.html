@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#244d3b">
+<script src="../lib/theme.js"></script>
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="PlantBase Landscape: database tanaman, material, dan RAB untuk desain lanskap.">
 <title>Tanaman - Juned Landscape Project</title>
@@ -45,6 +46,23 @@ input,select,textarea{font-size:16px;max-width:100%}
 
 .material-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.material-card{border:1px solid var(--line);background:#fff;border-radius:14px;padding:16px;min-width:0}.material-card h3{margin:0 0 4px;font-size:16px}.material-card .mat-type{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--green2);font-weight:750}.material-price{font-size:20px;font-weight:800;margin:12px 0 3px}.material-meta{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table.data-table{border-collapse:collapse;width:100%;min-width:680px;background:#fff;font-size:13px}table.data-table th,table.data-table td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}table.data-table th{background:#f4f6f0;color:#516052;font-weight:750}table.data-table tr:last-child td{border-bottom:0}.rab-totals{display:grid;gap:9px;max-width:440px;margin-left:auto}.rab-total-row{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-bottom:1px solid var(--line)}.rab-total-row.final{font-size:19px;font-weight:800;color:var(--green);border-bottom:0}.small-muted{font-size:12px;color:var(--muted)}
 @media(max-width:1050px){.material-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:680px){.material-grid{grid-template-columns:1fr}.rab-totals{max-width:none}.table-wrap{margin-left:-2px;margin-right:-2px}}
+/* tema gelap (DESIGN.md) */
+html[data-theme=dark]{--green:#8ccba8;--green2:#a5d9bc;--mint:#1f2a25;--cream:#111815;--paper:#18211d;--ink:#e3e9e4;--muted:#9faca4;--line:#2e3a34;--red:#e5847f;--shadow:none;color-scheme:dark}
+html[data-theme=dark] .sidebar{background:#0c110f;border-right:1px solid var(--line)}
+html[data-theme=dark] .btn.primary{color:#111815;background:var(--green)}
+html[data-theme=dark] .brandmark{background:var(--mint)}
+html[data-theme=dark] .topbar{background:#18211dd9}
+html[data-theme=dark] .plant-img{background:linear-gradient(135deg,#1f2a25,#26332d)}
+html[data-theme=dark] .plant-img .placeholder,html[data-theme=dark] .plant-meta{color:var(--muted)}
+html[data-theme=dark] .plant-img .tag{background:#18211ded}
+html[data-theme=dark] .bar,html[data-theme=dark] .xbtn{background:var(--line)}
+html[data-theme=dark] .photo-drop,html[data-theme=dark] .calc-result,html[data-theme=dark] .detail-field,html[data-theme=dark] table.data-table th{background:var(--mint);color:var(--ink)}
+html[data-theme=dark] .photo-drop{border-color:#3a4740}
+html[data-theme=dark] .note{background:#30291b;color:#e8cf94}
+html[data-theme=dark] .material-card,html[data-theme=dark] table.data-table{background:var(--paper)}
+html[data-theme=dark] .toast{background:#2e3a34}
+html[data-theme=dark] .btn,html[data-theme=dark] .stat,html[data-theme=dark] .panel,html[data-theme=dark] .plant-card{background:var(--paper)}
+html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background:var(--cream);color:var(--ink);border-color:var(--line)}
 </style><link rel="stylesheet" href="../lib/embed.css">
 </head>
 <body>

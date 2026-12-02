@@ -23,6 +23,26 @@ Dial: **ENERGY 1 / RHYTHM 1 / MOTION 1.** Alasan: pekerjaannya membaca dan mengi
 
 Batas: tiga warna inti (krem, hijau tua, tinta) ditambah satu aksen. Warna galat dan peringatan hanya muncul bila ada yang salah.
 
+### Tema gelap
+
+Dipilih di Pengaturan (Terang, Gelap, atau Ikuti perangkat), per perangkat. Dipakai shell, Proyek, Katalog, Sketsa, dan Survei lewat `lib/theme.js` (atribut `data-theme="dark"` di `<html>`). Arah: hijau sangat gelap, bukan hitam pekat, supaya tidak silau tetapi tetap terbaca lama.
+
+| Peran | Warna | Alasan |
+|---|---|---|
+| Latar | `#111815` | Hijau sangat gelap, sekeluarga dengan hijau tua terang |
+| Kartu | `#18211D` | Naik sedikit dari latar tanpa bayangan |
+| Lembut (sel tak bisa diedit, chip) | `#1F2A25` | |
+| Garis | `#2E3A34` | |
+| Tinta | `#E3E9E4` | 13,4:1 di kartu, bukan putih murni agar tidak silau |
+| Teks sekunder | `#9FACA4` | 7,0:1 di kartu |
+| Utama | `#8CCBA8` | Tombol (teks di atasnya `#111815`, 9,6:1) dan tab terpilih; 8,8:1 di kartu |
+| Aksen | `#D9B86C` | Sama dengan terang |
+| Galat | `#E5847F` | 6,2:1 di kartu |
+| Peringatan | `#E3AE5E` | 8,2:1 di kartu |
+| Menu samping | `#0C110F` | Lebih gelap dari latar agar konten tetap di depan |
+
+Kertas sketsa (kanvas dan foto sketsa), gambar kerja sketsa, dan PDF tetap kertas putih di kedua tema: itu dokumen cetak.
+
 ## Huruf
 
 Survei memakai **Roboto bawaan Flutter**. Alasannya: ikut terbundel di aplikasi sehingga jalan offline tanpa unduhan, sangat terbaca pada angka berderet (angka tabular dipakai di tabel), dan tidak menambah berkas huruf ke bundel yang sudah 44 MB. Modul HTML memakai huruf sistem dengan alasan yang sama (`shell.css`). Label, judul tabel, dan keterangan memakai huruf yang sama, sedikit lebih kecil, huruf kalimat biasa, tanpa kapital berjarak.
