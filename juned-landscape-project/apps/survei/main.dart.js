@@ -38462,7 +38462,7 @@ s.l(0,q,c[r].b)}a.e=b},
 bd7(a,b,c){var s
 a.d1(1,1,b,7)
 s=c.a
-a.dD(2,1,s.b+" \xb7 "+s.c+" \xb7 "+("Snapshot "+c.gyg()+" \xb7 versi kalkulasi 1"))},
+a.dD(2,1,s.b+", "+s.c+", "+("Snapshot "+c.gyg()+", versi kalkulasi 1"))},
 bPM(e8){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,d0,d1,d2,d3,d4,d5,d6,d7,d8,d9,e0,e1,e2,e3,e4=null,e5=e8.a,e6=e8.c,e7=A.Pb("Data Survey")
 A.bd7(e7,"DATA SURVEY",e8)
 s=t.Sc
@@ -38521,7 +38521,7 @@ a2=A.b([],l)
 a0=a.c
 if(a0.length!==0)a2.push(a0)
 if(a.x!=null){a0=a.y
-a2.push("Manual Override luas: "+(a0==null?"-":a0))}e7.d1(d,15,B.m.ci(a2," \xb7 "),13);++d}a7=d-1
+a2.push("Manual Override luas: "+(a0==null?"-":a0))}e7.d1(d,15,B.m.ci(a2,", "),13);++d}a7=d-1
 e7.d1(d,2,"Subtotal "+e.b,8)
 for(f=[1,3,4,5,6,7,8,9,10,12,13,15],e=f.length,c=0;c<e;++c)e7.d1(d,f[c],e4,8)
 a8=g.length===0
@@ -38607,7 +38607,7 @@ if(m!==1)e.push("faktor "+A.l(m))
 if(b6.e===B.hm)e.push("tebal "+A.l(b6.w)+" m")
 m=b6.d
 if(m.length!==0)e.push(m)
-c6.d1(d,8,B.m.ci(e," \xb7 "),13);++d}c8=A.Pb("RAB Penawaran")
+c6.d1(d,8,B.m.ci(e,", "),13);++d}c8=A.Pb("RAB Penawaran")
 c9=e8.d
 c8.d1(1,1,"PENAWARAN PEKERJAAN TAMAN",7)
 q=e5.cx
@@ -38687,7 +38687,7 @@ r=e2.d
 r.l(0,1,24)
 r.l(0,2,50)
 r=""+k
-e3=[new A.fv(["Kode proyek",e5.b,null,2]),new A.fv(["Nama proyek",e5.c,null,2]),new A.fv(["Klien",e5.d,null,2]),new A.fv(["Alamat",e5.e,null,2]),new A.fv(["Jenis proyek",e5.z.c,null,2]),new A.fv(["Status",e5.Q.c,null,2]),new A.fv(["Tanggal survei",e5.w,null,9]),new A.fv(["Surveyor",e5.f,null,2]),new A.fv(["Perusahaan",e8.b.a,null,2]),new A.fv(["Catatan",e5.r,null,13]),new A.fv(["Snapshot","Snapshot "+e8.gyg()+" \xb7 versi kalkulasi 1",null,2]),new A.fv(["Jumlah area",q.length,null,2]),new A.fv(["Jumlah bidang",e6.gAg().gp(0),null,2]),new A.fv(["Jumlah foto",s.length,null,2]),new A.fv(["Total luas (m\xb2)",e6.gqc(),"'Data Survey'!K"+r,3]),new A.fv(["Total volume tanah (m\xb3)",e6.gBi(),"'Data Survey'!N"+r,3]),new A.fv(["Grand total penawaran",c9.gvh(),"'RAB Penawaran'!H"+d5,4])]
+e3=[new A.fv(["Kode proyek",e5.b,null,2]),new A.fv(["Nama proyek",e5.c,null,2]),new A.fv(["Klien",e5.d,null,2]),new A.fv(["Alamat",e5.e,null,2]),new A.fv(["Jenis proyek",e5.z.c,null,2]),new A.fv(["Status",e5.Q.c,null,2]),new A.fv(["Tanggal survei",e5.w,null,9]),new A.fv(["Surveyor",e5.f,null,2]),new A.fv(["Perusahaan",e8.b.a,null,2]),new A.fv(["Catatan",e5.r,null,13]),new A.fv(["Snapshot","Snapshot "+e8.gyg()+", versi kalkulasi 1",null,2]),new A.fv(["Jumlah area",q.length,null,2]),new A.fv(["Jumlah bidang",e6.gAg().gp(0),null,2]),new A.fv(["Jumlah foto",s.length,null,2]),new A.fv(["Total luas (m\xb2)",e6.gqc(),"'Data Survey'!K"+r,3]),new A.fv(["Total volume tanah (m\xb3)",e6.gBi(),"'Data Survey'!N"+r,3]),new A.fv(["Grand total penawaran",c9.gvh(),"'RAB Penawaran'!H"+d5,4])]
 for(a3=0;a3<17;++a3){s=3+a3
 r=e3[a3].a
 e2.d1(s,1,r[0],11)
@@ -39108,7 +39108,7 @@ s=A.lX(m,B.bp4,m,m,m,m,m,m,m,B.cH,m,m,8,m,B.cE,m,!0,m,m,m,m)
 q=A.t(t.S,t.WL)
 for(p=A.ce(d,d.r,A.n(d).c),o=p.$ti.c;p.t();){n=p.d
 q.l(0,n==null?o.a(n):n,B.yx)}return A.bIm(new A.a7v(r,r,r,r,r,r),q,B.a6Y,B.Zu,e,l,B.a1_,s,a,B.a0X,m)},
-buB(a,b){var s,r=null,q=A.ej(b.a.b+" \xb7 "+("Snapshot "+b.gyg()+" \xb7 versi kalkulasi 1"),B.Zr,r,r),p=a.d.d
+buB(a,b){var s,r=null,q=A.ej(b.a.b+", "+("Snapshot "+b.gyg()+", versi kalkulasi 1"),B.Zr,r,r),p=a.d.d
 p===$&&A.a()
 s=a.a
 s.toString
@@ -147085,13 +147085,13 @@ r=r.f
 s=r.length===0?s.c:r
 l.push(A.bcM(A.b([new A.M("Kode proyek",q),new A.M("Klien",p),new A.M("Alamat",o),new A.M("Tanggal survei",n),new A.M("Surveyor",s)],t.Wy)))
 l.push(A.brJ(2))
-l.push(A.ej("Snapshot "+k.gyg()+" \xb7 versi kalkulasi 1",B.qS,m,m))
+l.push(A.ej("Snapshot "+k.gyg()+", versi kalkulasi 1",B.qS,m,m))
 return A.arx(l,B.hx)},
 $S:706}
 A.bdJ.prototype={
 $1(a){var s=null,r=this.a,q=r.b.a
 if(q.length===0)q="LANDSPACE"
-return A.pm(s,A.MG(A.b([A.ej(q,A.lX(s,B.i5,s,s,s,s,s,s,s,B.cH,s,s,8,s,B.cE,s,!0,s,s,s,s),s,s),A.ej("Laporan Survei \xb7 "+r.a.c,B.qS,s,s)],t.n_),B.hy,B.jx),s,s,B.a0Z,s,B.a6l,B.a6j,s)},
+return A.pm(s,A.MG(A.b([A.ej(q,A.lX(s,B.i5,s,s,s,s,s,s,s,B.cH,s,s,8,s,B.cE,s,!0,s,s,s,s),s,s),A.ej("Laporan Survei, "+r.a.c,B.qS,s,s)],t.n_),B.hy,B.jx),s,s,B.a0Z,s,B.a6l,B.a6j,s)},
 $S:156}
 A.bdI.prototype={
 $1(a){return A.buB(a,this.a)},
@@ -147144,7 +147144,7 @@ a2=B.q.d_(B.e.k(A.bz(a0)),2,"0")
 a=a.d
 if(a.length===0)a=""
 else{a=A.bS(a,b2,b3)
-a=" \xb7 "+A.bS(a,b4,b5)}b8.push(A.pm(b1,new A.rM(B.ix,B.q1,B.jy,B.hx,B.jZ,new A.t6(),A.b([new A.X0(6,6,new A.BR(m,B.mu,i)),new A.fW(b1,4,b1),b,A.ej(a1+"/"+a2+"/"+A.bp(a0)+a,B.qS,b1,b1)],c)),b1,b1,b1,b1,B.a6f,b1,b1))}B.m.T(d,b8)}d.push(A.vb("Detail Pengukuran Tiap Bidang"))
+a=", "+A.bS(a,b4,b5)}b8.push(A.pm(b1,new A.rM(B.ix,B.q1,B.jy,B.hx,B.jZ,new A.t6(),A.b([new A.X0(6,6,new A.BR(m,B.mu,i)),new A.fW(b1,4,b1),b,A.ej(a1+"/"+a2+"/"+A.bp(a0)+a,B.qS,b1,b1)],c)),b1,b1,b1,b1,B.a6f,b1,b1))}B.m.T(d,b8)}d.push(A.vb("Detail Pengukuran Tiap Bidang"))
 b6=A.b(["Area","Bidang","Bentuk","Dimensi (m)","Luas (m\xb2)","Kedalaman (m)","Volume (m\xb3)","Rumus"],p)
 b8=A.b([],n)
 for(b9=k.length,a3=0;a3<k.length;k.length===b9||(0,A.k)(k),++a3){a4=k[a3]
@@ -149336,7 +149336,7 @@ else{q=p?s.x.fT(0.15):s.y
 n=A.dQ(12)
 m=p?B.a8D:B.a9f
 m=A.db(m,p?s.x:s.f,f,18)
-q=A.cM(f,A.bt(A.b([m,B.h5,A.cs(A.X(p?"Data berubah setelah snapshot. Perbarui pratinjau agar laporan sesuai data terakhir.":"Snapshot "+g.x.gyg()+" \xb7 versi kalkulasi 1, "+g.gJx(),f,f,f,f,B.xz,f,f,f),1)],o),B.T,B.K,B.P,0),B.R,f,f,new A.cr(q,f,f,n,f,f,B.aI),f,f,f,B.hE,f,f,f)
+q=A.cM(f,A.bt(A.b([m,B.h5,A.cs(A.X(p?"Data berubah setelah snapshot. Perbarui pratinjau agar laporan sesuai data terakhir.":"Snapshot "+g.x.gyg()+", versi kalkulasi 1, "+g.gJx(),f,f,f,f,B.xz,f,f,f),1)],o),B.T,B.K,B.P,0),B.R,f,f,new A.cr(q,f,f,n,f,f,B.aI),f,f,f,B.hE,f,f,f)
 n=A.b([],o)
 n.push(A.hZ(!1,f,f,B.BH,f,f,B.bCK,f,f,f,new A.aYh(g),f,f))
 n.push(A.hZ(!1,f,f,B.a9S,f,f,B.bCp,f,f,f,new A.aYi(g),f,f))

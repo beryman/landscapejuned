@@ -39,7 +39,7 @@
     'footer{margin-top:18px;font-size:11px;color:#7a877f}.empty{padding:30px;text-align:center;color:#5b6b61}@media print{.noprint{display:none}}';
 
   function card(p, withPrice) {
-    const size = [num(p.height) ? 'Tinggi ' + num(p.height) + ' cm' : '', num(p.crown) ? 'Tajuk ' + num(p.crown) + ' cm' : ''].filter(Boolean).join(' · ');
+    const size = [num(p.height) ? 'Tinggi ' + num(p.height) + ' cm' : '', num(p.crown) ? 'Tajuk ' + num(p.crown) + ' cm' : ''].filter(Boolean).join(', ');
     const photo = SAFE_IMG.test(p.image || '') ? '<img src="' + p.image + '" alt="">' : '<div class="ph">❧</div>';
     return '<article class="card">' + photo + '<div><span class="tag">' + esc(p.category || 'Tanaman') + '</span><h2>' + esc(p.local) + '</h2>' +
       (p.scientific ? '<div class="sci">' + esc(p.scientific) + '</div>' : '') +

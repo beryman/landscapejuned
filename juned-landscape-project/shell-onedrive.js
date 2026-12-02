@@ -150,7 +150,7 @@ async function odRestorePicker() {
   if (!list.length) { toast('Belum ada cadangan di OneDrive'); return; }
   const m = openModal({
     title: 'Pulihkan dari OneDrive',
-    body: '<p class="small" style="margin-top:0">Pilih cadangan. Data saat ini akan <b>diganti</b>.</p><div class="list">' + list.map((x, i) => '<button type="button" class="item" data-i="' + i + '"><span class="ic">☁</span><div><b>' + esc(x.name.replace(OD.prefix, '').replace('.json.gz', '')) + '</b><small>' + fmtSize(num(x.size)) + ' · ' + new Date(x.lastModifiedDateTime).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</small></div><span class="go">›</span></button>').join('') + '</div>',
+    body: '<p class="small" style="margin-top:0">Pilih cadangan. Data saat ini akan <b>diganti</b>.</p><div class="list">' + list.map((x, i) => '<button type="button" class="item" data-i="' + i + '"><span class="ic">☁</span><div><b>' + esc(x.name.replace(OD.prefix, '').replace('.json.gz', '')) + '</b><small>' + fmtSize(num(x.size)) + ', ' + new Date(x.lastModifiedDateTime).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</small></div><span class="go">›</span></button>').join('') + '</div>',
     foot: [{ label: 'Tutup', cls: 'ghost' }]
   });
   m.body.addEventListener('click', async e => {
@@ -173,7 +173,7 @@ function odCardHTML() {
   if (!a || !a.refresh || odState.needLogin) {
     return h + '<p class="small">' + (odState.needLogin ? 'Sesi OneDrive berakhir (batas 24 jam dari Microsoft). Masuk ulang untuk melanjutkan.' : 'Siap dihubungkan.') + '</p><div class="row"><button type="button" class="btn" id="odLogin">Masuk dengan Microsoft</button><button type="button" class="btn ghost" id="odChange">Ubah Client ID</button></div></div>';
   }
-  h += '<p class="small">Terhubung: <b>' + esc(a.name || 'akun Microsoft') + '</b> · Cadangan terakhir: <b>' + (last ? ago(last.t) + ' (' + fmtSize(last.size) + ')' : 'belum ada') + '</b></p>' +
+  h += '<p class="small">Terhubung: <b>' + esc(a.name || 'akun Microsoft') + '</b>, Cadangan terakhir: <b>' + (last ? ago(last.t) + ' (' + fmtSize(last.size) + ')' : 'belum ada') + '</b></p>' +
     (odState.lastErr ? '<p class="small" style="color:var(--red)">Terakhir gagal: ' + esc(odState.lastErr) + '</p>' : '') +
     '<div class="row" style="margin-bottom:10px"><button type="button" class="btn" id="odNow">☁ Cadangkan sekarang</button><button type="button" class="btn ghost" id="odRestore">Pulihkan dari OneDrive…</button><button type="button" class="btn ghost" id="odOut">Putuskan</button></div>' +
     '<label class="small" style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><input type="checkbox" id="odAuto" ' + (odOpt('auto', '1') === '1' ? 'checked' : '') + ' style="width:auto;min-height:auto"> Cadangkan otomatis (maksimal sekali per hari, saat aplikasi dibuka)</label>' +

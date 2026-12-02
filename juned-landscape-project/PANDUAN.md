@@ -111,6 +111,11 @@ Aplikasi untuk memantau proyek lanskap dari **Survei, Penawaran, RAB, Opname, sa
 - Kertas sketsa, gambar kerja, dan PDF tetap putih di tema gelap karena itu dokumen cetak.
 - Di dalam Juned Landscape, sakelar "Mode gelap" milik Survei disembunyikan karena tema diatur dari Pengaturan utama.
 
+**Baru (versi 1.19.0)**
+- **Kurva S.** Di tab *Opname* setiap proyek: garis rencana (putus-putus) dari tanggal mulai dan selesai tugas yang terkait ke item RAB, dan garis realisasi dari progres terbobot. Di atasnya tertulis apakah proyek sesuai rencana, lebih cepat, atau tertinggal berapa poin. Item RAB tanpa tugas bertanggal dianggap tersebar sepanjang proyek. Realisasi mulai tercatat sejak versi ini, setiap kali progres berubah; arahkan kursor ke kurva untuk melihat angka per tanggal, atau buka *Lihat sebagai tabel*.
+- **Cari cepat.** Tekan Ctrl+K (Cmd+K di Mac) dari menu mana pun, atau tombol *Cari* di menu samping dan Beranda. Mencari proyek, survei, tanaman, dan material sekaligus; Enter membuka hasil pertama.
+- Pemisah titik tengah di keterangan diganti koma sesuai DESIGN.md, termasuk di PDF dan Excel Survei.
+
 Tahap proyek dihitung otomatis dari data ini. Saran pengembangan ada di **SARAN-PENGEMBANGAN.md**.
 
 **Keuangan sudah dilepas sejak versi 1.4.0.** Data keuangan lama tidak dihapus: tetap ada di perangkat, ikut file cadangan, dan tetap ada di Supabase.

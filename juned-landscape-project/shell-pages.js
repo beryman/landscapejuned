@@ -31,7 +31,7 @@ async function renderHome() {
 
   const dateLong = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   let h = '<div class="ph"><div><div class="eyebrow">' + esc(dateLong) + '</div><h1>' + greeting() + '</h1><p>Pantau setiap proyek dari survei sampai opname.</p></div>' +
-    '<div class="row">' + syncPillHTML() + '<span class="pill off" ' + (navigator.onLine ? 'hidden' : '') + '>Offline</span><button type="button" class="btn sm" ' + act(() => go('proyek', w => w.JLP.newProject())) + '>+ Proyek baru</button></div></div>';
+    '<div class="row">' + syncPillHTML() + '<span class="pill off" ' + (navigator.onLine ? 'hidden' : '') + '>Offline</span><button type="button" class="btn ghost sm" ' + act(() => openSearch()) + ' title="Ctrl+K">Cari</button><button type="button" class="btn sm" ' + act(() => go('proyek', w => w.JLP.newProject())) + '>+ Proyek baru</button></div></div>';
 
   h += cloudBannerHTML();
   const lb = await lastBackupDate();
@@ -57,7 +57,7 @@ async function renderHome() {
     const todo = all.filter(p => p.nu).filter(p => homeStage === null || p.stg === homeStage);
     h += '<div class="sec">Perlu tindakan</div>';
     h += todo.length ? '<div class="list">' + todo.slice(0, 8).map(p =>
-      '<button type="button" class="item ' + (p.nw ? 'warn' : '') + '" ' + act(open(p.id, p.nv)) + '><span class="tag">' + STAGES[p.stg] + '</span><div><b>' + esc(p.nx) + '</b><small>' + esc(p.name) + (p.client ? ' · ' + esc(p.client) : '') + '</small></div><span class="go" aria-hidden="true">›</span></button>').join('') + '</div>' +
+      '<button type="button" class="item ' + (p.nw ? 'warn' : '') + '" ' + act(open(p.id, p.nv)) + '><span class="tag">' + STAGES[p.stg] + '</span><div><b>' + esc(p.nx) + '</b><small>' + esc(p.name) + (p.client ? ', ' + esc(p.client) : '') + '</small></div><span class="go" aria-hidden="true">›</span></button>').join('') + '</div>' +
       (todo.length > 8 ? '<div class="small" style="margin-top:8px">dan ' + (todo.length - 8) + ' tindakan lainnya.</div>' : '')
       : '<div class="card empty">Tidak ada yang perlu ditindak' + (homeStage === null ? '' : ' di tahap ' + STAGES[homeStage]) + '.</div>';
 
@@ -83,7 +83,7 @@ async function renderSettings() {
   try { const e = await navigator.storage.estimate(); usage = (e.usage / 1048576).toFixed(1) + ' MB dari ± ' + (e.quota / 1048576 >= 1024 ? (e.quota / 1073741824).toFixed(1) + ' GB' : Math.round(e.quota / 1048576) + ' MB'); } catch (_) { usage = 'tidak diketahui'; }
   try { persisted = (await navigator.storage.persisted()) ? 'Ya' : 'Belum'; } catch (_) {}
   const inst = JLP.isStandalone(), who = (await KV.get('tk:me')) || '', gm = await gmCfg();
-  body.innerHTML = '<div class="ph"><div><h1>Pengaturan</h1><p>Juned Landscape Project · versi ' + APP_VERSION + '</p></div></div>' +
+  body.innerHTML = '<div class="ph"><div><h1>Pengaturan</h1><p>Juned Landscape Project, versi ' + APP_VERSION + '</p></div></div>' +
     '<div class="split">' +
     '<div class="card"><h3>Tampilan</h3><p class="small">Tema gelap mengurangi silau di ruangan redup. Berlaku untuk semua menu di perangkat ini saja.</p><div class="thm" role="group" aria-label="Tema">' + [['light', 'Terang'], ['dark', 'Gelap'], ['auto', 'Ikuti perangkat']].map(t => '<button type="button" class="btn ghost sm" data-thm="' + t[0] + '" aria-pressed="' + (JLPTheme.get() === t[0]) + '">' + t[1] + '</button>').join('') + '</div></div>' +
     '<div class="card"><h3>Nama di perangkat ini</h3><p class="small">Semua perangkat memakai akun yang sama. Nama ini yang tercatat di riwayat aktivitas proyek, jadi jelas siapa mengubah apa.</p><label class="f"><span>Nama</span><input type="text" id="stMe" value="' + esc(who === 'Anggota' ? '' : who) + '" placeholder="mis. Pak Juned, Mandor Budi" autocomplete="name"></label></div>' +

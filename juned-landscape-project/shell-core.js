@@ -1,6 +1,6 @@
 /* Juned Landscape Project - shell: utilitas, penyimpanan, navigasi, iframe modul, PWA */
 'use strict';
-const APP_VERSION = '1.18.0';
+const APP_VERSION = '1.19.0';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -145,6 +145,7 @@ function loadFrame(name) {
   m.frame = f;
   m.promise = new Promise(res => { m.resolve = res; });
   f.addEventListener('load', () => setTimeout(() => { if (m.frame === f && m.resolve) m.resolve(f.contentWindow); }, 5000)); // cadangan bila modul tak memanggil markReady
+  f.addEventListener('load', () => { try { f.contentWindow.addEventListener('keydown', e => window.qsKey && qsKey(e)); } catch (_) {} }); // Ctrl+K juga dari dalam modul
   f.src = m.src;
   if (state.view === name) f.classList.add('on');
   $('#stage').appendChild(f);

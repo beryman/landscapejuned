@@ -270,7 +270,7 @@ async function syncPull(opts) {
         let merged;
         try { merged = await expandCanon(m.value, (h, n) => fetchBlob(h, n, bcache)); }
         catch (e) { sync.lastWarn = e.message; continue; }
-        m.conflicts.forEach(c => sync.conflicts.push({ k: Math.random().toString(36).slice(2), t: Date.now(), c: r.coll, rid: r.id, lbl: def.lbl(L) + ' · ' + c.label, side: 'server', path: c.path, other: c.other === undefined ? null : c.other, del: c.other === undefined }));
+        m.conflicts.forEach(c => sync.conflicts.push({ k: Math.random().toString(36).slice(2), t: Date.now(), c: r.coll, rid: r.id, lbl: def.lbl(L) + ' › ' + c.label, side: 'server', path: c.path, other: c.other === undefined ? null : c.other, del: c.other === undefined }));
         // base = versi server, sehingga hasil gabungan terdeteksi berubah dan didorong ke perangkat lain
         P.ups.set(r.id, merged); P.stamp.set(r.id, r.updated_at); P.remote.set(r.id, r.data); P.merged.set(r.id, await sha256(stable(r.data)));
         continue;
@@ -454,13 +454,13 @@ function syncCardHTML() {
     h += '<p class="small">Belum masuk, jadi data hanya ada di perangkat ini. Masuk dengan akun yang sama di semua perangkat.</p>' +
       '<div class="row"><button type="button" class="btn" id="sbLogin">Masuk</button><button type="button" class="btn ghost" id="sbChange">Ubah koneksi</button></div>';
   } else {
-    h += '<p class="small">Masuk sebagai <b>' + esc(sync.auth.email || '') + '</b> · <span id="syncLine">' + syncLineHTML() + '</span></p>' +
+    h += '<p class="small">Masuk sebagai <b>' + esc(sync.auth.email || '') + '</b>, <span id="syncLine">' + syncLineHTML() + '</span></p>' +
       '<label class="small" style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input type="checkbox" id="sbAuto" ' + (syncOn() ? 'checked' : '') + ' style="width:auto;min-height:auto"> Sinkron otomatis (saat data berubah, saat dibuka, dan tiap 45 detik)</label>' +
       '<div class="row"><button type="button" class="btn" id="sbNow">⇄ Sinkronkan sekarang</button><button type="button" class="btn ghost" id="sbCopy">Salin kode koneksi</button><button type="button" class="btn ghost" id="sbLink">Salin tautan penyiapan</button><button type="button" class="btn ghost" id="sbOut">Keluar</button></div>' +
       '<p class="small" style="margin:10px 0 0">Perangkat baru: pasang aplikasi lalu masuk dengan akun ini. Data akan turun otomatis. Di iPhone/iPad, aplikasi di layar utama punya penyimpanan terpisah dari Safari: lakukan penyiapan di aplikasi layar utama.</p>' +
       '<details class="dd"><summary>Lanjutan</summary><div class="row" style="margin-top:8px"><button type="button" class="btn ghost sm" id="sbReset">Reset status sinkron perangkat ini</button></div><p class="small" style="margin-bottom:0">Reset hanya mengosongkan catatan “sudah sinkron sampai mana”; data tidak dihapus. Dipakai jika sinkron terasa tidak konsisten.</p></details>';
     h += '<div id="spaceBox">' + spaceBlockHTML() + '</div>';
-    if (sync.conflicts.length) h += '<div class="sec">Konflik (' + sync.conflicts.length + ')</div><p class="small">Dua perangkat mengubah data yang sama. Satu versi dipakai, versi lainnya disimpan di sini.</p><div class="list">' + sync.conflicts.slice().reverse().map(c => '<div class="item"><div style="flex:1;min-width:0"><b>' + esc(c.lbl) + '</b><small>Versi ' + esc(c.side) + ' yang tidak dipakai · ' + new Date(c.t).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</small></div><button type="button" class="btn ghost sm" data-cu="' + c.k + '">Pakai versi ini</button><button type="button" class="btn ghost sm" data-cd="' + c.k + '">Buang</button></div>').join('') + '</div>';
+    if (sync.conflicts.length) h += '<div class="sec">Konflik (' + sync.conflicts.length + ')</div><p class="small">Dua perangkat mengubah data yang sama. Satu versi dipakai, versi lainnya disimpan di sini.</p><div class="list">' + sync.conflicts.slice().reverse().map(c => '<div class="item"><div style="flex:1;min-width:0"><b>' + esc(c.lbl) + '</b><small>Versi ' + esc(c.side) + ' yang tidak dipakai, ' + new Date(c.t).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</small></div><button type="button" class="btn ghost sm" data-cu="' + c.k + '">Pakai versi ini</button><button type="button" class="btn ghost sm" data-cd="' + c.k + '">Buang</button></div>').join('') + '</div>';
   }
   return h + '</div>';
 }

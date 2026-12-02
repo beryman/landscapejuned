@@ -21,7 +21,7 @@ async function pickCatalog(opts = {}) {
     const fin = v => { if (!done) { done = true; resolve(v); } };
     const body = document.createElement('div');
     const projects = tk ? tk.projects : [];
-    const m = openModal({ title: 'Tambah dari katalog' + (opts.projectName ? ' · ' + opts.projectName : ''), body, wide: true, onClose: () => fin(null) });
+    const m = openModal({ title: 'Tambah dari katalog' + (opts.projectName ? ': ' + opts.projectName : ''), body, wide: true, onClose: () => fin(null) });
 
     const rabDirect = r => r.items.reduce((a, i) => a + num(i.qty) * (1 + num(i.waste) / 100) * num(i.price) + num(i.qty) * num(i.labor), 0);
     const matItem = (name, spec, unit, qn, price, waste, labor) => {
@@ -56,16 +56,16 @@ async function pickCatalog(opts = {}) {
       if (tab === 'plants') {
         const arr = pb.plants.filter(p => !t || ((p.local || p.name || '') + ' ' + (p.scientific || '') + ' ' + (p.category || '')).toLowerCase().includes(t));
         total = arr.length;
-        rows = arr.slice(0, 80).map(p => { shown++; const v = qty.get('p:' + p.id); return '<div class="prow ' + (num(v) > 0 ? 'sel' : '') + '"><div><b>' + esc(p.local || p.name) + '</b><small>' + esc([p.scientific, p.category].filter(Boolean).join(' · ')) + ' · ' + rp(p.price) + '/' + esc(p.unit || 'unit') + ' · stok ' + num(p.stock) + '</small></div><input type="number" inputmode="decimal" min="0" step="any" placeholder="Jml" data-k="p:' + esc(p.id) + '" value="' + (v || '') + '" aria-label="Jumlah ' + esc(p.local || p.name) + '"></div>'; }).join('');
+        rows = arr.slice(0, 80).map(p => { shown++; const v = qty.get('p:' + p.id); return '<div class="prow ' + (num(v) > 0 ? 'sel' : '') + '"><div><b>' + esc(p.local || p.name) + '</b><small>' + esc([p.scientific, p.category].filter(Boolean).join(', ')) + ', ' + rp(p.price) + '/' + esc(p.unit || 'unit') + ', stok ' + num(p.stock) + '</small></div><input type="number" inputmode="decimal" min="0" step="any" placeholder="Jml" data-k="p:' + esc(p.id) + '" value="' + (v || '') + '" aria-label="Jumlah ' + esc(p.local || p.name) + '"></div>'; }).join('');
       } else if (tab === 'mats') {
         const arr = pb.materials.filter(x => !t || (x.name + ' ' + (x.category || '') + ' ' + (x.spec || '')).toLowerCase().includes(t));
         total = arr.length;
-        rows = arr.slice(0, 80).map(x => { shown++; const v = qty.get('m:' + x.id); return '<div class="prow ' + (num(v) > 0 ? 'sel' : '') + '"><div><b>' + esc(x.name) + '</b><small>' + esc(x.category || '') + ' · ' + rp(x.price) + '/' + esc(x.unit || 'unit') + (num(x.waste) ? ' · waste ' + num(x.waste) + '%' : '') + (num(x.labor) ? ' · upah ' + rp(x.labor) : '') + '</small></div><input type="number" inputmode="decimal" min="0" step="any" placeholder="Jml" data-k="m:' + esc(x.id) + '" value="' + (v || '') + '" aria-label="Jumlah ' + esc(x.name) + '"></div>'; }).join('');
+        rows = arr.slice(0, 80).map(x => { shown++; const v = qty.get('m:' + x.id); return '<div class="prow ' + (num(v) > 0 ? 'sel' : '') + '"><div><b>' + esc(x.name) + '</b><small>' + esc(x.category || '') + ', ' + rp(x.price) + '/' + esc(x.unit || 'unit') + (num(x.waste) ? ', waste ' + num(x.waste) + '%' : '') + (num(x.labor) ? ', upah ' + rp(x.labor) : '') + '</small></div><input type="number" inputmode="decimal" min="0" step="any" placeholder="Jml" data-k="m:' + esc(x.id) + '" value="' + (v || '') + '" aria-label="Jumlah ' + esc(x.name) + '"></div>'; }).join('');
       } else {
         const arr = pb.rabs.filter(r => !t || String(r.name || '').toLowerCase().includes(t));
         total = arr.length;
         rows = '<label class="prow"><input type="radio" name="rabsel" value="" ' + (!rabSel ? 'checked' : '') + ' style="width:auto;min-height:auto"><div><b>Tidak impor RAB</b></div></label>' +
-          arr.map(r => { shown++; return '<label class="prow ' + (String(r.id) === String(rabSel) ? 'sel' : '') + '"><input type="radio" name="rabsel" value="' + esc(r.id) + '" ' + (String(r.id) === String(rabSel) ? 'checked' : '') + ' style="width:auto;min-height:auto"><div><b>' + esc(r.name || 'RAB') + '</b><small>' + r.items.length + ' item · total ' + rp(rabDirect(r) * (1 + Math.max(0, num(r.markup)) / 100)) + (num(r.markup) > 0 ? ' · markup ' + num(r.markup) + '%' : '') + '</small></div></label>'; }).join('') +
+          arr.map(r => { shown++; return '<label class="prow ' + (String(r.id) === String(rabSel) ? 'sel' : '') + '"><input type="radio" name="rabsel" value="' + esc(r.id) + '" ' + (String(r.id) === String(rabSel) ? 'checked' : '') + ' style="width:auto;min-height:auto"><div><b>' + esc(r.name || 'RAB') + '</b><small>' + r.items.length + ' item, total ' + rp(rabDirect(r) * (1 + Math.max(0, num(r.markup)) / 100)) + (num(r.markup) > 0 ? ', markup ' + num(r.markup) + '%' : '') + '</small></div></label>'; }).join('') +
           (pb.rabs.some(r => num(r.markup) > 0) ? '<label class="small" style="display:flex;gap:8px;align-items:center;padding:10px 2px"><input type="checkbox" id="pcMk" ' + (withMarkup ? 'checked' : '') + ' style="width:auto;min-height:auto"> Sertakan markup sebagai item “Lainnya”</label>' : '') +
           '<p class="small">Harga satuan item sudah termasuk waste; upah tukang katalog menjadi tarif tukang per satuan di RAB proyek.</p>';
       }

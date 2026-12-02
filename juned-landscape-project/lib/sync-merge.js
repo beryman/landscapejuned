@@ -14,7 +14,7 @@
   }
   const eq = (a, b) => canon(a) === canon(b);
   const itemName = x => String(x.n || x.t || x.name || x.description || x.id);
-  const keyLabel = (label, k) => label ? label + (FIELD[k] ? ' · ' + FIELD[k] : '') : (SECTION[k] || FIELD[k] || k);
+  const keyLabel = (label, k) => label ? label + (FIELD[k] ? ' › ' + FIELD[k] : '') : (SECTION[k] || FIELD[k] || k);
 
   function merge3(base, local, remote) {
     const conflicts = [];

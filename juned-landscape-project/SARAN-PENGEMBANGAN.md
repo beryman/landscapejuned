@@ -46,6 +46,13 @@ Arah aplikasi: memantau setiap proyek dari **Survei, Penawaran, RAB, Opname, sam
 17. ~~Satukan Survei ke Proyek.~~ **Selesai di versi 1.6.0.** Sisa istilah Inggris kecil: Undo, Redo, Reset, dan nama sheet Excel "Data Survey".
 18. **Satu nomor versi**, dan uji otomatis alur utama sebelum rilis.
 
+### 6. Usulan Desember 2026
+19. **Kebutuhan bibit otomatis.** Luas area Survei dibagi jarak tanam di Katalog menjadi jumlah bibit per jenis, langsung ke RAB.
+20. **Daftar belanja sisa.** Kebutuhan material di RAB dikurangi yang sudah terkirim, per supplier.
+21. ~~Kurva S rencana dan realisasi.~~ **Selesai di versi 1.19.0** (tab Opname).
+22. **Masa pemeliharaan dan garansi tanaman.** Jadwal siram dan pupuk setelah serah terima, catatan tanaman mati selama garansi dan biaya penggantinya.
+23. ~~Cari cepat (Ctrl+K).~~ **Selesai di versi 1.19.0**, bersama perapian pemisah titik tengah sesuai DESIGN.md.
+
 ## Keputusan yang menunggu pemilik
 - **Data keuangan lama di Supabase:** dibiarkan (sekarang) atau dihapus permanen. Selama masih ada, data itu bisa dibaca siapa pun yang memegang akun bersama.
 - **Akun per orang:** kapan mulai dipakai.

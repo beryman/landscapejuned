@@ -120,5 +120,37 @@
     };
   }
 
-  root.ProyekLogic = { beforeAfter, templateFrom, fromTemplate, tasksFromPack, addRevision, syncRevStatus, changedSinceSent, contractValue, syncCco, svDrift, matchCatalog };
+  // Kurva S. Realisasi dicatat sebagai teks "YYYY-MM-DD:persen" agar dua perangkat tergabung saat sinkron tanpa bentrok;
+  // entri baru hanya bila progres berubah, jadi garisnya bertangga. Rencana: bobot tiap item RAB dibagi rata
+  // sepanjang tanggal tugas terkaitnya (item tanpa tugas bertanggal: sepanjang proyek).
+  const DAY = 864e5, ISO = /^\d{4}-\d\d-\d\d$/;
+  const dn = s => Date.parse(s + "T00:00:00Z") / DAY, ds = n => new Date(n * DAY).toISOString().slice(0, 10);
+  const r1 = n => Math.round(n * 10) / 10;
+  function progPoints(list) {
+    const m = new Map();
+    (list || []).forEach(x => { const [d, v] = String(x).split(":"), pc = Number(v); if (ISO.test(d) && v !== "" && isFinite(pc)) m.set(d, Math.max(m.has(d) ? m.get(d) : -Infinity, pc)); });
+    return [...m].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([d, pc]) => ({ d, pc }));
+  }
+  function progSnap(list, date, pc) {
+    list = list || []; pc = r1(pc);
+    const pts = progPoints(list), last = pts[pts.length - 1];
+    if (last ? last.pc === pc : pc <= 0) return list;
+    return list.filter(x => String(x).split(":")[0] !== date).concat(date + ":" + pc).slice(-400);
+  }
+  function sCurve(p, today) {
+    const tasks = p.tasks || [], dated = t => !!t && ISO.test(t.a || "") && ISO.test(t.b || "") && t.b >= t.a;
+    const ts = tasks.filter(dated), items = (p.rab || []).filter(x => x.q * x.h > 0);
+    const total = items.reduce((a, x) => a + x.q * x.h, 0);
+    if (!ts.length || !total) return null;
+    const s0 = Math.min(...ts.map(t => dn(t.a))), s1 = Math.max(...ts.map(t => dn(t.b))) + 1;
+    const byId = new Map(tasks.map(t => [t.id, t]));
+    const spans = items.map(x => { const t = byId.get(x.tk); return dated(t) ? { a: dn(t.a), b: dn(t.b) + 1, w: x.q * x.h / total } : { a: s0, b: s1, w: x.q * x.h / total }; });
+    const planAt = n => r1(100 * spans.reduce((s, x) => s + x.w * Math.min(1, Math.max(0, (n - x.a) / (x.b - x.a))), 0));
+    const step = Math.max(1, Math.ceil((s1 - s0) / 60)), plan = [];
+    for (let n = s0; n < s1; n += step) plan.push({ d: ds(n), pc: planAt(n) });
+    plan.push({ d: ds(s1), pc: planAt(s1) });
+    return { start: ds(s0), end: ds(s1), plan, actual: progPoints(p.pgh), planToday: ISO.test(today || "") ? planAt(dn(today) + 1) : null, at: d => planAt(dn(d) + 1) };
+  }
+
+  root.ProyekLogic = { progSnap, progPoints, sCurve, beforeAfter, templateFrom, fromTemplate, tasksFromPack, addRevision, syncRevStatus, changedSinceSent, contractValue, syncCco, svDrift, matchCatalog };
 })(typeof window !== 'undefined' ? window : globalThis);

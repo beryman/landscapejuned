@@ -70,7 +70,7 @@ async function gdRestorePicker() {
   if (!list.length) { toast('Belum ada cadangan di Google Drive'); return; }
   const m = openModal({
     title: 'Pulihkan dari Google Drive',
-    body: '<p class="small" style="margin-top:0">Pilih cadangan. Data saat ini akan <b>diganti</b>.</p><div class="list">' + list.map((x, i) => '<button type="button" class="item" data-i="' + i + '"><span class="ic" aria-hidden="true">☁</span><div><b>' + esc(x.name.replace(GDriveBackup.PREFIX, '').replace('.json.gz', '')) + '</b><small>' + fmtSize(x.size) + ' · ' + new Date(x.createdTime).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</small></div><span class="go" aria-hidden="true">›</span></button>').join('') + '</div>',
+    body: '<p class="small" style="margin-top:0">Pilih cadangan. Data saat ini akan <b>diganti</b>.</p><div class="list">' + list.map((x, i) => '<button type="button" class="item" data-i="' + i + '"><span class="ic" aria-hidden="true">☁</span><div><b>' + esc(x.name.replace(GDriveBackup.PREFIX, '').replace('.json.gz', '')) + '</b><small>' + fmtSize(x.size) + ', ' + new Date(x.createdTime).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</small></div><span class="go" aria-hidden="true">›</span></button>').join('') + '</div>',
     foot: [{ label: 'Tutup', cls: 'ghost' }]
   });
   m.body.addEventListener('click', async e => {

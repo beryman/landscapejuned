@@ -176,4 +176,30 @@ t('proyek dari template: id baru, semua tugas belum dikerjakan, urutan tugas tet
   assert.strictEqual(new Set([...o.tasks, ...o.sop, ...o.rabTpl].map(x => x.id)).size, 4);
 });
 
+
+t("kurva S: catatan realisasi hanya bertambah bila progres berubah, hari yang sama diganti", () => {
+  let l = L.progSnap([], "2026-12-01", 0);
+  assert.deepStrictEqual(l, []);
+  l = L.progSnap(l, "2026-12-01", 10);
+  l = L.progSnap(l, "2026-12-01", 12.345);
+  assert.deepStrictEqual(l, ["2026-12-01:12.3"]);
+  assert.strictEqual(L.progSnap(l, "2026-12-02", 12.3), l);
+  l = L.progSnap(l, "2026-12-03", 40);
+  assert.deepStrictEqual(L.progPoints(l.concat("2026-12-03:35", "rusak", "2026-12-04:")), [{ d: "2026-12-01", pc: 12.3 }, { d: "2026-12-03", pc: 40 }]);
+});
+
+t("kurva S: rencana mengikuti tanggal tugas terkait, item tanpa tugas sepanjang proyek", () => {
+  const p = { tasks: [{ id: 1, a: "2026-01-01", b: "2026-01-10" }, { id: 2, a: "2026-01-11", b: "2026-01-20" }, { id: 3, a: "", b: "" }],
+    rab: [{ q: 1, h: 600, tk: 1 }, { q: 1, h: 400, tk: 2 }, { q: 0, h: 999, tk: 1 }], pgh: ["2026-01-05:20"] };
+  const c = L.sCurve(p, "2026-01-10");
+  assert.strictEqual(c.start, "2026-01-01");
+  assert.strictEqual(c.end, "2026-01-21");
+  assert.strictEqual(c.plan[0].pc, 0);
+  assert.strictEqual(c.plan[c.plan.length - 1].pc, 100);
+  assert.strictEqual(c.planToday, 60);
+  assert.deepStrictEqual(c.actual, [{ d: "2026-01-05", pc: 20 }]);
+  assert.strictEqual(L.sCurve({ tasks: [{ id: 1, a: "", b: "" }], rab: p.rab }, "2026-01-10"), null);
+  const all = L.sCurve({ tasks: p.tasks, rab: [{ q: 1, h: 100 }] }, "2026-01-10");
+  assert.strictEqual(all.planToday, 50);
+});
 console.log('proyek-logic OK');
