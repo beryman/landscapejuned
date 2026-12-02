@@ -6,7 +6,10 @@
 <title>Proyek - Juned Landscape Project</title>
 <meta name="theme-color" content="#2f6b3a">
 <style>
-:root{--bg:#fff;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--moss:#2f6b3a;--moss2:#f6f8f6;--clay:#c2410c;--todo:#9ca3af;--doing:#d97706;--done:#2f6b3a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* Hallmark · redesign: full (app screen: detail proyek, Penawaran) · system: DESIGN.md (locked) · genre: modern-minimal · scope: app */
+/* critique: 17 tab dalam satu strip bergulir diganti rel bergrup; keputusan penawaran dipisah dari isian */
+:root{--ok-bg:#e3eee6;--ok-ink:#1f5134;--no-bg:#f6e3e2;--no-ink:#8a2f2c;--sent-bg:#e6ece8;--gold:#d9b86c;--bg:#fff;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--moss:#2f6b3a;--moss2:#f6f8f6;--clay:#c2410c;--todo:#9ca3af;--doing:#d97706;--done:#2f6b3a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{overflow-x:clip}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
@@ -56,18 +59,67 @@ textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;p
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}th{background:var(--moss2)}td.n,th.n{text-align:right}
 .sync{font-size:12px;color:var(--mut)}
-.tabs{flex-wrap:wrap}.sm{padding:3px 9px;font-size:13px;margin-left:4px}.bd{font-size:11px;background:#fef3c7;color:#92400e;border-radius:10px;padding:1px 7px}.bd.ok{background:#dcfce7;color:#166534}.bd.no{background:#fee2e2;color:#991b1b}
+.tabs{flex-wrap:wrap}.sm{padding:3px 9px;font-size:13px;margin-left:4px}
 .cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.ch{font-size:12px;color:var(--mut);text-align:center}.cc{border:1px solid var(--line);border-radius:6px;min-height:64px;padding:4px;font-size:12px}.ev{background:var(--moss2);border-radius:3px;padding:1px 4px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tk i{cursor:grab;touch-action:none;min-width:6px}.tk i:active{cursor:grabbing}.tk b{position:absolute;top:0;width:9px;height:100%;cursor:ew-resize;touch-action:none}.tk b.hl{left:0}.tk b.hr{right:0}.tk s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--clay)}
 .tabs{flex-wrap:nowrap;overflow-x:auto;gap:2px;border-bottom:1px solid var(--line);margin:14px 0 18px;scrollbar-width:thin}.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--mut);padding:10px 14px;white-space:nowrap;flex:none}.tabs button.on{background:none;color:var(--moss);border-bottom-color:var(--moss)}.tabs button.g:hover{color:var(--ink)}
 #app img{cursor:zoom-in}
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:12px 0 4px}
 .steps button{background:transparent;color:var(--mut);border:0;border-top:5px solid var(--line);border-radius:0;padding:6px 1px 2px;font-size:13px;font-weight:600;min-height:44px}
-.steps button.d{border-top-color:var(--moss);color:var(--ink)}.steps button.n{border-top-color:#d9b86c;color:var(--ink);font-weight:800}
+.steps button.d{border-top-color:var(--moss);color:var(--ink)}.steps button.n{border-top-color:var(--gold);color:var(--ink);font-weight:800}
 .nx{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:8px 0 0}.nx b{flex:1;min-width:160px}.nx.w{border-color:var(--clay)}
 .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.fg label{font-size:13px;font-weight:600;color:var(--mut)}.fg input,.fg select{display:block;width:100%;margin-top:3px;color:var(--ink);font-weight:400;min-height:42px}
 .big{font-size:26px;font-weight:800;line-height:1.2}
 @media print{header button,.add,.tabs,.x,.steps,.nx{display:none}}
+/* ---------- detail proyek ---------- */
+main.pjw{max-width:1280px}
+.pj-head{margin-bottom:18px}
+.pj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-top:6px}
+.pj-top h2{margin:0;font-size:24px;line-height:1.2;overflow-wrap:break-word;min-width:0}
+.pj-meta{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:4px;color:var(--mut);font-size:14px}
+.pj-meta b{color:var(--ink);font-weight:600}
+.pj-acts{display:flex;gap:8px}
+.pj-acts button{margin:0;min-height:40px}
+#back{margin:0;min-height:36px}
+.steps{margin:16px 0 0}
+.steps button{border-radius:0}
+.nx{padding:12px 16px;margin-top:12px}
+.nx .lb{display:block;font-size:13px;color:var(--mut);font-weight:400}
+.nx b{font-size:15px}
+.nx.w{border-color:var(--clay)}
+.pj-body{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:start}
+.tabs.pj-nav{display:flex;flex-direction:column;gap:2px;margin:0;border:0;overflow:visible;position:sticky;top:70px}
+.pj-nav .tg{font-size:13px;color:var(--mut);margin:14px 10px 4px}
+.pj-nav .tg:first-child{margin-top:0}
+.tabs.pj-nav button{border:0;border-left:3px solid transparent;border-radius:0 8px 8px 0;text-align:left;padding:9px 12px;min-height:40px;color:var(--ink);font-weight:500}
+.tabs.pj-nav button:hover{background:var(--moss2)}
+.tabs.pj-nav button.on{background:var(--card);border-left-color:var(--moss);color:var(--moss);font-weight:700}
+.pj-main{min-width:0}
+@media(max-width:900px){
+ .pj-body{display:block}
+ .tabs.pj-nav{flex-direction:row;overflow-x:auto;position:static;border-bottom:1px solid var(--line);margin:0 0 16px;scrollbar-width:none}
+ .tabs.pj-nav::-webkit-scrollbar{display:none}
+ .pj-nav .tg{display:none}
+ .tabs.pj-nav button{border-left:0;border-bottom:2px solid transparent;border-radius:0;flex:none;white-space:nowrap}
+ .tabs.pj-nav button.on{background:none;border-bottom-color:var(--moss)}
+}
+/* status penawaran: warna tidak sendirian, teksnya selalu ikut */
+.bd{border-radius:6px;background:var(--moss2);color:var(--ink);font-size:13px;padding:3px 10px;border:1px solid var(--line)}
+.bd.ok{background:var(--ok-bg);color:var(--ok-ink);border-color:transparent}.bd.no{background:var(--no-bg);color:var(--no-ink);border-color:transparent}.bd.sent{background:var(--sent-bg);color:var(--moss);border-color:transparent}
+.pn{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0;padding:0;overflow:hidden}
+.pn-dec{padding:20px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.pn-dec .big{font-size:32px;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.pn-dec .add{flex-direction:column;align-items:stretch;margin:4px 0 0}
+.pn-dec .add button{margin:0;min-height:44px}
+.pn-cmp{font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pn-cmp button{margin:0}
+.pn-det{padding:20px}
+.pn-det h3{margin:0 0 12px;font-size:15px}
+.pn-det .fg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pn-det textarea{min-height:96px;margin-top:3px}
+.pn-note{font-size:13px;color:var(--mut);margin:0}
+@media(max-width:700px){.pn{grid-template-columns:1fr}.pn-dec{border-right:0;border-bottom:1px solid var(--line)}.pn-det .fg{grid-template-columns:1fr}}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
 </style>
 <link rel="stylesheet" href="../lib/embed.css">
 </head>
@@ -110,8 +162,8 @@ function nxt(p){var s=stg(p),n=p.pn||{},t=opT(p),o=function(x,v,u,w){return{t:x,
  var lt=(p.tasks||[]).filter(late).length;if(lt)return o(lt+" tugas terlambat","board",1,1);return s==4?o("Proyek selesai","op",0):o("Catat progres opname","op",0)}
 var PAKET=[["taman_kolam","Taman + kolam",["taman","kolam"]],["taman_lengkap","Taman lengkap (taman, batu, kolam)",["taman","batu","kolam"]],["batu_alam","Pasang batu alam",["batu"]],["tekstur","Cat tekstur dinding",["cat"]],["plastik","Tanaman plastik",["plastik"]]];
 function drift(p){return ProyekLogic.svDrift(p,svOf(p))}
-function steps(p){if(p.sv&&p.rbsv!=null&&!S.svs)loadSv();var s=stg(p),x=nxt(p),d=drift(p),cv=ProyekLogic.contractValue(p);return'<div class="steps" role="group" aria-label="Tahap proyek">'+STG.map(function(n,i){return'<button class="'+(i<s?"d":i==s?"n":"")+'" data-v="'+STV[i]+'"'+(i==s?' aria-current="step"':'')+'>'+n+'</button>'}).join("")+'</div><div class="nx'+(x.w?" w":"")+'"><b>'+E(x.t)+'</b>'+(S.v!=x.v&&x.u?'<button class="sm" data-v="'+x.v+'">Kerjakan</button>':'')+'</div>'+
- (d?'<div class="nx w"><b>Survei berubah sejak RAB dibuat: '+(d.diff>0?"naik ":"turun ")+rp(Math.abs(d.diff))+'. RAB belum ikut berubah.</b><button class="sm" data-v="cco">Tinjau</button></div>':'')+
+function steps(p){if(p.sv&&p.rbsv!=null&&!S.svs)loadSv();var s=stg(p),x=nxt(p),d=drift(p),cv=ProyekLogic.contractValue(p);return'<div class="steps" role="group" aria-label="Tahap proyek">'+STG.map(function(n,i){return'<button class="'+(i<s?"d":i==s?"n":"")+'" data-v="'+STV[i]+'"'+(i==s?' aria-current="step"':'')+'>'+n+'</button>'}).join("")+'</div><div class="nx'+(x.w?" w":"")+'"><b><span class="lb">Langkah berikutnya</span>'+E(x.t)+'</b>'+(S.v!=x.v&&x.u?'<button class="sm" data-v="'+x.v+'">Kerjakan</button>':'')+'</div>'+
+ (d?'<div class="nx w"><b><span class="lb">Perlu ditinjau</span>Survei berubah sejak RAB dibuat: '+(d.diff>0?"naik ":"turun ")+rp(Math.abs(d.diff))+'. RAB belum ikut berubah.</b><button class="sm" data-v="cco">Tinjau</button></div>':'')+
  (cv?'<div class="m" style="margin-top:6px">Nilai kontrak terkini: <b>'+rp(cv)+'</b>'+((p.cco||[]).some(function(c){return c.st=="Disetujui"})?' (penawaran '+rp((p.pn||{}).a||0)+' + tambah kurang '+rp(cv-((p.pn||{}).a||0))+')':'')+'</div>':'')}
 function loadSv(){var sh=JLP.shell();if(!sh||!sh.listSurveys||S.svBusy){if(!sh)S.svs=[];return}S.svBusy=1;sh.listSurveys().then(function(a){S.svs=a}).catch(function(){S.svs=[]}).then(function(){S.svBusy=0;var a=document.activeElement,typing=a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);if(cur()&&!typing)render()})}
 function svOf(p){return p.sv&&S.svs?S.svs.filter(function(x){return x.id==p.sv})[0]:null}
@@ -126,12 +178,13 @@ function svv(p){if(!S.svs){loadSv();return'<div class="empty">Memuat data survei
  return h+'</div>'}
 function pnv(p){if(p.sv&&!S.svs)loadSv();var n=p.pn||{},s=svOf(p),st=n.st||"";
  if(!st)return'<div class="rp"><b>Belum ada penawaran</b><div class="m" style="margin:4px 0 12px">'+(s?"Nilai dan nomor diambil dari survei "+E(s.name)+".":"Isi nilai penawaran secara manual, atau tautkan survei lebih dulu.")+'</div><button id="pnnew">Buat penawaran</button></div>';
- var h='<div class="rp"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><span class="m">Nilai penawaran</span><div class="big">'+rp(n.a||0)+'</div></div><span class="bd'+(st=="Disetujui"?" ok":st=="Ditolak"?" no":"")+'" style="align-self:flex-start;font-size:13px;padding:3px 10px">'+E(st)+'</span></div>'+(s&&Math.round(n.a||0)!=s.grand?'<div class="m" style="margin-top:4px">Total survei saat ini '+rp(s.grand)+'. <button class="g sm" id="pnsync">Pakai nilai survei</button></div>':'')+
- '<div class="fg" style="margin-top:12px"><label>Nomor penawaran<input type="text" data-pn="no" value="'+E(n.no)+'"></label><label>Nilai (Rp)<input type="number" min="0" inputmode="numeric" data-pn="a" value="'+(n.a||0)+'"></label><label>Tanggal<input type="date" data-pn="d" value="'+E(n.d)+'"></label><label>Berlaku sampai<input type="date" data-pn="u" value="'+E(n.u)+'"></label></div><label class="m" style="display:block;margin-top:10px">Catatan negosiasi<textarea data-pn="c">'+E(n.c)+'</textarea></label><div class="add" style="margin:12px 0 0">'+
- (st=="Draf"||st=="Ditolak"?'<button id="pnsent">Tandai terkirim</button>':'')+(st!="Disetujui"?'<button id="pnok"'+(st=="Dikirim"?'':' class="g"')+'>Disetujui klien, lanjut RAB</button>':'<button data-v="rab">Buka RAB</button>')+(st=="Dikirim"?'<button class="g" id="pnno">Ditolak</button>':'')+(st=="Disetujui"?'<button class="g" id="pnre">Batalkan persetujuan</button>':'')+'<button class="g" id="wapn">Bagikan ke WhatsApp</button></div>'+(s?'<div class="m" style="margin-top:10px">Dokumen PDF penawaran lengkap dibuat di lembar survei, menu Export.</div>':'')+'</div>';
+ var h='<div class="rp pn"><div class="pn-dec"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><span class="m">Nilai penawaran</span><span class="bd'+(st=="Disetujui"?" ok":st=="Ditolak"?" no":st=="Dikirim"?" sent":"")+'">'+E(st)+'</span></div><div class="big">'+rp(n.a||0)+'</div>'+(s&&Math.round(n.a||0)!=s.grand?'<div class="pn-cmp">Total survei saat ini '+rp(s.grand)+'. <button class="g sm" id="pnsync">Pakai nilai survei</button></div>':'')+
+ '<div class="add">'+
+ (st=="Draf"||st=="Ditolak"?'<button id="pnsent">Tandai terkirim</button>':'')+(st!="Disetujui"?'<button id="pnok"'+(st=="Dikirim"?'':' class="g"')+'>Disetujui klien, lanjut RAB</button>':'<button data-v="rab">Buka RAB</button>')+(st=="Dikirim"?'<button class="g" id="pnno">Ditolak</button>':'')+(st=="Disetujui"?'<button class="g" id="pnre">Batalkan persetujuan</button>':'')+'<button class="g" id="wapn">Bagikan ke WhatsApp</button></div>'+(s?'<p class="pn-note">Dokumen PDF penawaran lengkap dibuat di lembar survei, menu Export.</p>':'')+'</div>'+
+ '<div class="pn-det"><h3>Rincian penawaran</h3><div class="fg"><label>Nomor penawaran<input type="text" data-pn="no" value="'+E(n.no)+'"></label><label>Nilai (Rp)<input type="number" min="0" inputmode="numeric" data-pn="a" value="'+(n.a||0)+'"></label><label>Tanggal<input type="date" data-pn="d" value="'+E(n.d)+'"></label><label>Berlaku sampai<input type="date" data-pn="u" value="'+E(n.u)+'"></label></div><label class="m" style="display:block;margin-top:12px;font-weight:600">Catatan negosiasi<textarea data-pn="c">'+E(n.c)+'</textarea></label></div></div>';
  var rv=n.rev||[];
  if(ProyekLogic.changedSinceSent(n))h+='<div class="nx w"><b>Nilai berubah setelah dikirim ('+rp(rv[rv.length-1].a)+' menjadi '+rp(n.a)+').</b><button class="sm" id="pnrev">Kirim ulang sebagai R'+(rv.length+1)+'</button></div>';
- if(rv.length)h+='<div class="rp"><b>Riwayat penawaran</b>'+rv.slice().reverse().map(function(r){return'<div class="ln"><span>R'+r.no+' &middot; '+fd(r.d)+'</span><span><b>'+rp(r.a)+'</b> <span class="bd'+(r.st=="Disetujui"?" ok":r.st=="Ditolak"?" no":"")+'">'+E(r.st)+'</span></span></div>'}).join("")+'</div>';
+ if(rv.length)h+='<div class="rp"><b>Riwayat penawaran</b>'+rv.slice().reverse().map(function(r){return'<div class="ln"><span>R'+r.no+', '+fd(r.d)+'</span><span><b>'+rp(r.a)+'</b> <span class="bd'+(r.st=="Disetujui"?" ok":r.st=="Ditolak"?" no":"")+'">'+E(r.st)+'</span></span></div>'}).join("")+'</div>';
  return h}
 function ccov(p){p.cco=p.cco||[];var d=drift(p),cv=ProyekLogic.contractValue(p),h='';
  if(d)h+='<div class="rp"><b>Survei berubah sejak RAB dibuat</b><div class="m" style="margin:4px 0 10px">Total survei '+(d.diff>0?"naik ":"turun ")+rp(Math.abs(d.diff))+' (dari '+rp(d.base)+' menjadi '+rp(d.now)+'). RAB dan nilai kontrak belum berubah.</div><div class="add" style="margin:0"><button id="drcc">Catat selisih sebagai tambah/kurang</button><button class="g" id="drok">Abaikan, sudah ditinjau</button></div></div>';
@@ -197,12 +250,13 @@ function team(p){var m={},k;p.tasks.forEach(function(t){var w=t.who||"Belum ditu
  return ks.length?'<table><tr><th>Anggota</th><th class="n">Aktif</th><th class="n">Selesai</th><th class="n">Terlambat</th><th>Beban kerja</th></tr>'+ks.map(function(k){return'<tr><td>'+E(k)+'</td><td class="n">'+m[k].a+'</td><td class="n">'+m[k].d+'</td><td class="n">'+m[k].l+'</td><td><div class="bar" style="margin:0"><i style="width:'+m[k].a/mx*100+'%"></i></div></td></tr>'}).join("")+'</table>':'<div class="empty">Belum ada tugas.</div>'}
 function logv(p){p.log=p.log||[];return'<div class="add"><button class="g" id="cl">Kosongkan riwayat</button></div><div class="rp">'+(p.log.length?p.log.map(function(x){return'<div class="ln"><span>'+E(x.w)+': '+E(x.a)+'</span><span class="m">'+dt(x.ts)+'</span></div>'}).join(""):'<div class="m">Belum ada aktivitas.</div>')+'</div>'}
 function render(){
- var a=document.getElementById("app"),p=cur();if(!p){a.innerHTML=(S.hv=="set"?setv():hnav()+(S.hv=="cal"?cal(allp()):home()));return}
- var T=[["sv","Survei"],["pn","Penawaran"],["rab","RAB"],["op","Opname"],["cco","Tambah Kurang"],["board","Papan"],["tl","Jadwal"],["rep","Laporan"],["mat","Material"],["abs","Absen"],["doc","Dokumen"],["sop","SOP"],["cal","Kalender"],["sum","Ringkasan"],["chat","Chat"],["team","Tim"],["log","Aktivitas"]],
+ var a=document.getElementById("app"),p=cur();if(!p){a.className="";a.innerHTML=(S.hv=="set"?setv():hnav()+(S.hv=="cal"?cal(allp()):home()));return}
+ var TG=[["Tahap",[["sv","Survei"],["pn","Penawaran"],["rab","RAB"],["op","Opname"],["cco","Tambah Kurang"]]],["Pelaksanaan",[["board","Papan"],["tl","Jadwal"],["rep","Laporan"],["mat","Material"],["abs","Absen"],["cal","Kalender"]]],["Arsip dan tim",[["sum","Ringkasan"],["doc","Dokumen"],["sop","SOP"],["chat","Chat"],["team","Tim"],["log","Aktivitas"]]]],
  V={sv:svv,pn:pnv,cco:ccov,sum:function(p){return summ([p])},board:board,tl:tline,cal:cal,rep:report,rab:rab,mat:matv,op:opn,sop:sopv,abs:absv,doc:docs,chat:chat,team:team,log:logv},
  kids=S.p.filter(function(x){return x.par==p.id});
- a.innerHTML='<button class="g sm" id="back" style="margin:0 0 10px">&larr; Dashboard</button><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap"><div><h2 style="margin:0 0 2px">'+E(p.name)+'</h2><div class="m">Klien: '+E(p.client||"-")+' &middot; '+((p.rab||[]).length?opT(p).pc:pct(p))+'% selesai</div>'+(kids.length?'<div class="m">Sub-proyek: '+kids.map(function(k){return'<u data-open="'+k.id+'" style="cursor:pointer">'+E(k.name)+'</u>'}).join(", ")+'</div>':'')+'</div><div><button class="g sm" id="ep">Edit proyek</button><button class="g sm" id="delp">Hapus proyek</button></div></div>'+steps(p)+'<div class="tabs">'+T.map(function(x){return'<button class="'+(S.v==x[0]?"on":"g")+'" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>'+(S.v=="board"&&S.o?detail(p):"")+(S.tsv&&S.v!="rab"?tsvPanel():"")+(S.wa?waPanel():"")+(V[S.v]||board)(p);
- var on=document.querySelector(".tabs .on"),tb=document.querySelector(".tabs");if(on&&tb)tb.scrollLeft=on.offsetLeft-tb.clientWidth/2+on.clientWidth/2}
+ a.className="pjw";
+ a.innerHTML='<div class="pj-head"><button class="g sm" id="back">Semua proyek</button><div class="pj-top"><div style="min-width:0"><h2>'+E(p.name)+'</h2><div class="pj-meta"><span>Klien <b>'+E(p.client||"-")+'</b></span><span>Progres <b>'+((p.rab||[]).length?opT(p).pc:pct(p))+'%</b></span>'+(kids.length?'<span>Sub-proyek '+kids.map(function(k){return'<u data-open="'+k.id+'" style="cursor:pointer">'+E(k.name)+'</u>'}).join(", ")+'</span>':'')+'</div></div><div class="pj-acts"><button class="g sm" id="ep">Edit proyek</button><button class="g sm" id="delp">Hapus proyek</button></div></div>'+steps(p)+'</div><div class="pj-body"><nav class="tabs pj-nav" aria-label="Bagian proyek">'+TG.map(function(g){return'<span class="tg">'+g[0]+'</span>'+g[1].map(function(x){return'<button class="'+(S.v==x[0]?"on":"g")+'" data-v="'+x[0]+'"'+(S.v==x[0]?' aria-current="page"':'')+'>'+x[1]+'</button>'}).join("")}).join("")+'</nav><section class="pj-main">'+(S.v=="board"&&S.o?detail(p):"")+(S.tsv&&S.v!="rab"?tsvPanel():"")+(S.wa?waPanel():"")+(V[S.v]||board)(p)+'</section></div>';
+ var on=document.querySelector(".tabs .on"),tb=document.querySelector(".tabs");if(on&&tb&&tb.scrollWidth>tb.clientWidth)tb.scrollLeft=on.offsetLeft-tb.clientWidth/2+on.clientWidth/2}
 document.addEventListener("change",function(e){var t=e.target,p=cur();if(!p)return;
  if(t.id=="rt"){var TP={h:"Cuaca:\nJumlah pekerja:\nPekerjaan hari ini:\nKendala:\nRencana besok:",i:"Area:\nKondisi tanaman (sehat/layu/mati):\nJumlah tanaman diganti:\nPenyiraman dan pemupukan:\nCatatan:",s:"Lokasi dan ukuran lahan:\nKondisi tanah / permukaan:\nAkses material dan alat:\nSumber air dan listrik:\nKendala di lokasi:\nCatatan untuk RAB:",r:"Peserta:\nAgenda:\nKeputusan:\nTindak lanjut dan penanggung jawab:"};document.getElementById("rn").value=TP[t.value]||"";return}
  var ts=p.tasks.filter(function(x){return x.id==S.o})[0];if(!ts)return;

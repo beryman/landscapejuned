@@ -96,6 +96,11 @@ Aplikasi untuk memantau proyek lanskap dari **Survei, Penawaran, RAB, Opname, sa
 - **AI tidak menebak ukuran.** Hanya angka yang tertulis di sketsa yang dipakai. Kotak dengan sisi kiri 120 dan atas 150 menjadi 150 × 120 (sisi lainnya dihitung dari bentuk tertutup, bertanda *). Sisi lain yang tidak bertulis ukuran ditandai ?, luas tidak dihitung, dan *Pakai di bidang* menolak sampai ukurannya diisi.
 - **Kedalaman di gambar kerja.** Kedalaman (misalnya -100 di dalam bidang) kini dicetak di gambar kerja (layar, PNG, foto bidang) dan di kotak judul PDF, dalam satuan gambar dan meter.
 
+**Tampilan (versi 1.16.1)** - Detail proyek
+- Menu proyek kini di rel kiri, dikelompokkan menjadi *Tahap*, *Pelaksanaan*, dan *Arsip dan tim*. Di HP tetap strip bergulir di atas.
+- Kartu *Langkah berikutnya* diberi judul, dan keterangan klien serta progres tidak lagi digabung titik tengah.
+- Penawaran dibagi dua: kiri nilai, status, dan tombol keputusan; kanan rincian (nomor, nilai, tanggal, berlaku sampai, catatan). Lencana status memakai warna palet.
+
 Tahap proyek dihitung otomatis dari data ini. Saran pengembangan ada di **SARAN-PENGEMBANGAN.md**.
 
 **Keuangan sudah dilepas sejak versi 1.4.0.** Data keuangan lama tidak dihapus: tetap ada di perangkat, ikut file cadangan, dan tetap ada di Supabase.
