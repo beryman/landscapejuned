@@ -101,6 +101,11 @@ Aplikasi untuk memantau proyek lanskap dari **Survei, Penawaran, RAB, Opname, sa
 - Kartu *Langkah berikutnya* diberi judul, dan keterangan klien serta progres tidak lagi digabung titik tengah.
 - Penawaran dibagi dua: kiri nilai, status, dan tombol keputusan; kanan rincian (nomor, nilai, tanggal, berlaku sampai, catatan). Lencana status memakai warna palet.
 
+**Baru (versi 1.17.0)**
+- **Foto area (sebelum dan sesudah).** Menu baru di kelompok *Pelaksanaan*. Foto sebelum diambil dari survei yang tertaut, per area (gambar kerja sketsa tidak ikut). Foto sesudah ditambahkan per area di sini. Laporan mingguan menampilkan bagian *Sebelum dan sesudah* untuk area yang punya foto sesudah pada rentang tanggalnya.
+- **Template proyek.** Tombol *Simpan sebagai template* di atas proyek menyimpan urutan tugas, SOP, dan item RAB, tanpa nama orang, tanggal, dan progres. Saat *+ Proyek baru*, pilih template-nya. Item RAB template tidak langsung masuk RAB (agar tahap tidak melompat); di tab RAB muncul tombol *Pakai item template*. Template tersinkron antar perangkat dan bisa dihapus di Pengaturan Proyek.
+- **Riwayat harga Katalog.** Setiap kali harga atau upah material, atau harga tanaman, diubah, nilai lamanya dicatat (20 terakhir). Kartu material dan detail tanaman menampilkan perubahan terakhir, misalnya *Naik dari Rp 90.000 (+11,1%)*. Daftar lengkapnya ada di formulir edit material. Mengisi harga pertama kali tidak dihitung sebagai perubahan.
+
 Tahap proyek dihitung otomatis dari data ini. Saran pengembangan ada di **SARAN-PENGEMBANGAN.md**.
 
 **Keuangan sudah dilepas sejak versi 1.4.0.** Data keuangan lama tidak dihapus: tetap ada di perangkat, ikut file cadangan, dan tetap ada di Supabase.

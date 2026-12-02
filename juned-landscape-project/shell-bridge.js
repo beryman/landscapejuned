@@ -111,6 +111,17 @@ async function readSurvey(id) {
   const raw = await KV.get('landspace:p:' + id), rec = raw ? jparse(raw, null) : null;
   return rec && rec.id != null ? rec : null;
 }
+// Area dan foto survei beserta isi gambarnya, untuk foto sebelum di Proyek. Baca saja.
+async function surveyPhotos(id) {
+  const rec = await readSurvey(id); if (!rec) return null;
+  const data = {};
+  for (const p of rec.photos || []) {
+    if (!p || !p.file || String(p.file).indexOf('sk-') === 0) continue;
+    const raw = await KV.get('landspace:photo:' + p.file), o = raw ? jparse(raw, null) : null;
+    if (o && o.data) data[p.file] = o.data;
+  }
+  return { areas: (rec.areas || []).map(a => ({ id: a.id, name: a.name })), photos: rec.photos || [], data };
+}
 async function writeSurvey(rec) {
   rec.updatedAt = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, -1);
   await KV.set('landspace:p:' + rec.id, JSON.stringify(rec));
@@ -263,7 +274,7 @@ window.JLPShell = {
   moduleReady(win) { Object.keys(MODS).forEach(n => { const m = MODS[n]; if (m.frame && m.frame.contentWindow === win && m.resolve) m.resolve(win); }); },
   async listProjects() { await flushFrame('proyek'); const p = await kvJSON('tamankerja:v1', []); return (Array.isArray(p) ? p : []).map(x => ({ id: x.id, name: x.name, par: x.par || 0 })); },
   localChanged(k) { if (Object.values(SK).includes(k) || String(k).indexOf('landspace:') === 0) syncKick(4000); },
-  pickCatalog, listSurveys, openSurvey, createSurvey, setSurveyAgreed, catalogPrices, applyCatalogPrices, go, toast
+  pickCatalog, listSurveys, surveyPhotos, openSurvey, createSurvey, setSurveyAgreed, catalogPrices, applyCatalogPrices, go, toast
 };
 
 async function boot() {

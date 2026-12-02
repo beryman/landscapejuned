@@ -133,4 +133,47 @@ t('nama pembeda tetap cocok walau katalog hanya satu kata', () => {
   const m = L.matchCatalog([{ id: 'a', n: 'Batu alam andesit', mat: 0, lab: 0 }, { id: 'b', n: 'Cat tekstur', mat: 0, lab: 0 }], [{ name: 'Andesit', price: 5, labor: 0 }, { name: 'Cat tekstur', price: 9, labor: 1 }]);
   assert.deepStrictEqual(m.map(x => [x.id, x.cat]), [['a', 'Andesit'], ['b', 'Cat tekstur']]);
 });
+t('sebelum sesudah: foto survei per area, gambar kerja sk- tidak ikut', () => {
+  const rec = { areas: [{ id: 'a1', name: 'Taman depan' }, { id: 'a2', name: 'Kolam' }],
+    photos: [{ id: 'p1', file: 'p1.jpg', areaId: 'a1', name: 'Depan', note: '' }, { id: 'sk-f1', file: 'sk-f1.png', areaId: 'a1' }, { id: 'p2', file: 'p2.jpg', areaId: 'a2' }, { id: 'p3', file: 'p3.jpg', areaId: null }] };
+  const r = L.beforeAfter(rec, { a1: [{ u: 'x', d: '2026-12-01' }] });
+  assert.deepStrictEqual(r.map(x => x.name), ['Taman depan', 'Kolam']);
+  assert.deepStrictEqual(r[0].before.map(x => x.file), ['p1.jpg']);
+  assert.deepStrictEqual(r[0].after.map(x => x.u), ['x']);
+  assert.deepStrictEqual(r[1].after, []);
+});
+
+t('sebelum sesudah dengan rentang tanggal: hanya area yang punya foto sesudah di rentang itu', () => {
+  const rec = { areas: [{ id: 'a1', name: 'A' }, { id: 'a2', name: 'B' }], photos: [] };
+  const r = L.beforeAfter(rec, { a1: [{ u: 'lama', d: '2026-11-01' }, { u: 'baru', d: '2026-12-01' }], a2: [{ u: 'z', d: '2026-10-01' }] }, '2026-11-25', '2026-12-02');
+  assert.deepStrictEqual(r.map(x => x.id), ['a1']);
+  assert.deepStrictEqual(r[0].after.map(x => x.u), ['baru']);
+});
+
+t('sebelum sesudah tanpa survei: kosong, tidak error', () => {
+  assert.deepStrictEqual(L.beforeAfter(null, {}), []);
+});
+
+t('template: tugas, SOP, dan item RAB disalin tanpa status, tanggal, dan progres', () => {
+  const p = { name: 'Rumah Pak A', tasks: [{ id: 5, t: 'Gali', who: 'Budi', a: '2026-01-01', b: '2026-01-02', k: 'taman', s: 2, pr: 100 }, { id: 6, t: 'Tanam', k: 'taman', s: 1, dep: 5 }],
+    sop: [{ id: 9, t: 'SOP tanam', j: 'taman', s: [{ t: 'Siram', d: 1 }], i: ['Pakai pupuk'] }],
+    rab: [{ id: 1, n: 'Rumput', k: 'Material', q: 50, u: 'm2', h: 30000, tk: 5, j: 'taman', tw: 5000 }] };
+  const tpl = L.templateFrom(p, 'Taman rumah');
+  assert.strictEqual(tpl.name, 'Taman rumah');
+  assert.deepStrictEqual(tpl.tasks, [{ t: 'Gali', k: 'taman', dep: -1 }, { t: 'Tanam', k: 'taman', dep: 0 }]);
+  assert.deepStrictEqual(tpl.sop, [{ t: 'SOP tanam', j: 'taman', s: ['Siram'], i: ['Pakai pupuk'] }]);
+  assert.deepStrictEqual(tpl.rab, [{ n: 'Rumput', k: 'Material', q: 50, u: 'm2', h: 30000, j: 'taman', tw: 5000 }]);
+});
+
+t('proyek dari template: id baru, semua tugas belum dikerjakan, urutan tugas tetap terhubung', () => {
+  const tpl = { name: 'T', tasks: [{ t: 'Gali', k: 'taman', dep: -1 }, { t: 'Tanam', k: 'taman', dep: 0 }], sop: [{ t: 'S', j: '', s: ['a', 'b'], i: [] }], rab: [{ n: 'Rumput', k: 'Material', q: 2, u: 'm2', h: 10, j: '' }] };
+  const o = L.fromTemplate(tpl, 1000);
+  assert.deepStrictEqual(o.tasks.map(x => [x.t, x.s, x.who, x.a, x.b]), [['Gali', 0, '', '', ''], ['Tanam', 0, '', '', '']]);
+  assert.strictEqual(o.tasks[1].dep, o.tasks[0].id);
+  assert.strictEqual(o.tasks[0].dep, undefined);
+  assert.deepStrictEqual(o.sop[0].s, [{ t: 'a', d: 0 }, { t: 'b', d: 0 }]);
+  assert.strictEqual(o.rabTpl[0].tk, '');
+  assert.strictEqual(new Set([...o.tasks, ...o.sop, ...o.rabTpl].map(x => x.id)).size, 4);
+});
+
 console.log('proyek-logic OK');

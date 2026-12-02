@@ -129,5 +129,31 @@ const names = r => r.map(x => x.plant.local);
     assert.strictEqual(L.fieldsToSave(row), row.fields, 'tidak diedit: apa adanya');
   });
 
+  await t('riwayat harga: perubahan harga atau upah dicatat dengan nilai lama', () => {
+    const old = { id: 'm', price: 100, labor: 20, priceHist: [{ d: '2026-01-01', price: 80, labor: 20 }] };
+    const r = L.trackPrice(old, { id: 'm', price: 120, labor: 20 }, '2026-12-02');
+    assert.deepStrictEqual(r.priceHist, [{ d: '2026-01-01', price: 80, labor: 20 }, { d: '2026-12-02', price: 100, labor: 20 }]);
+  });
+  await t('riwayat harga: tanpa perubahan atau item baru tidak menambah catatan', () => {
+    assert.deepStrictEqual(L.trackPrice({ price: 5, labor: 0, priceHist: [] }, { price: 5, labor: 0 }, 'x').priceHist, []);
+    assert.deepStrictEqual(L.trackPrice(null, { price: 5 }, 'x').priceHist, []);
+  });
+  await t('harga pertama kali diisi (dari 0) bukan perubahan harga', () => {
+    assert.deepStrictEqual(L.trackPrice({ price: 0, labor: 0 }, { price: 5000, labor: 0 }, 'x').priceHist, []);
+  });
+  await t('riwayat harga dibatasi 20 catatan terakhir', () => {
+    let m = { price: 1, labor: 0, priceHist: [] };
+    for (let n = 2; n <= 26; n++) m = L.trackPrice(m, { price: n, labor: 0 }, 'd' + n);
+    assert.strictEqual(m.priceHist.length, 20);
+    assert.strictEqual(m.priceHist[19].price, 25);
+  });
+  await t('perubahan harga terakhir: dari, ke, selisih persen', () => {
+    const c = L.lastPriceChange({ price: 120, priceHist: [{ d: '2026-12-02', price: 100, labor: 0 }] });
+    assert.deepStrictEqual(c, { d: '2026-12-02', from: 100, to: 120, pct: 20 });
+    assert.strictEqual(L.lastPriceChange({ price: 5 }), null);
+    assert.strictEqual(L.lastPriceChange({ price: 5, priceHist: [{ d: 'x', price: 5, labor: 3 }] }), null);
+  });
+
+
   console.log('katalog-logic OK');
 })().catch(e => { console.error(e); process.exit(1); });

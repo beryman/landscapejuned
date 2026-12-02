@@ -31,7 +31,7 @@ Arah aplikasi: memantau setiap proyek dari **Survei, Penawaran, RAB, Opname, sam
 
 ### 3. Lapangan dan kepraktisan
 10. ~~Laporan harian 30 detik.~~ **Selesai di versi 1.7.0** (Laporan cepat, volume langsung masuk opname). Paket pekerjaan satu ketukan di Papan juga selesai.
-11. **Foto sebelum dan sesudah** per area, langsung dari data Survei.
+11. ~~Foto sebelum dan sesudah per area.~~ **Selesai di versi 1.17.0**, bersama template proyek dan riwayat harga Katalog.
 11b. **Pembaruan langsung antar perangkat (belum dikerjakan).** Orang yang sedang membuka Proyek masih harus menekan *Terapkan*. Menyegarkan modul tanpa memuat ulang berisiko menghapus isian yang sedang diketik, jadi perlu dikerjakan hati-hati.
 11c. **Survei batu alam dan tekstur: kebutuhan bahan dan keterangan per bidang.** Angka per m² dan paketnya sudah ada, tetapi pilihan jenis batu, pola pasang, dan kondisi dinding per bidang belum.
 12. **Pengingat otomatis:** penawaran belum dijawab 3 hari, tugas terlambat, sesi OneDrive habis.

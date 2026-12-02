@@ -92,5 +92,20 @@
     return out;
   }
 
-  root.KatalogLogic = { recommend, clientCatalogHTML, isDuplicate, plantFromAI, identifyBatch, fieldsToSave };
+  // Riwayat harga: setiap perubahan harga atau upah menyimpan nilai lama dan tanggalnya (20 terakhir).
+  function trackPrice(old, next, when) {
+    const hist = (old && Array.isArray(old.priceHist) ? old.priceHist : Array.isArray(next.priceHist) ? next.priceHist : []).slice();
+    if (old && (Number(old.price) || 0) === (Number(next.price) || 0) && (Number(old.labor) || 0) === (Number(next.labor) || 0)) return { ...next, priceHist: hist };
+    if (old && ((Number(old.price) || 0) || (Number(old.labor) || 0))) hist.push(   // dari 0 = harga baru diisi, bukan perubahan
+     { d: when, price: Number(old.price) || 0, labor: Number(old.labor) || 0 });
+    return { ...next, priceHist: hist.slice(-20) };
+  }
+  // Perubahan harga material terakhir; null bila belum pernah berubah atau yang berubah hanya upah.
+  function lastPriceChange(m) {
+    const h = m && Array.isArray(m.priceHist) ? m.priceHist[m.priceHist.length - 1] : null, to = Number(m && m.price) || 0;
+    if (!h || h.price === to) return null;
+    return { d: h.d, from: h.price, to, pct: h.price ? Math.round((to - h.price) / h.price * 1000) / 10 : null };
+  }
+
+  root.KatalogLogic = { trackPrice, lastPriceChange, recommend, clientCatalogHTML, isDuplicate, plantFromAI, identifyBatch, fieldsToSave };
 })(typeof window !== 'undefined' ? window : globalThis);
