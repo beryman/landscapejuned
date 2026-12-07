@@ -53,6 +53,10 @@ Arah aplikasi: memantau setiap proyek dari **Survei, Penawaran, RAB, Opname, sam
 22. **Masa pemeliharaan dan garansi tanaman.** Jadwal siram dan pupuk setelah serah terima, catatan tanaman mati selama garansi dan biaya penggantinya.
 23. ~~Cari cepat (Ctrl+K).~~ **Selesai di versi 1.19.0**, bersama perapian pemisah titik tengah sesuai DESIGN.md.
 
+24. ~~Bantuan lapangan Survei (sesi foto bersudut, GPS, daftar periksa, eksisting bongkar ke RAB, dikte suara).~~ **Selesai di versi 1.20.0.** Belum diuji di HP sungguhan: kamera, izin lokasi, dan mikrofon.
+25. **Lembar presentasi untuk klien.** Satu halaman berisi foto kondisi sekarang, sketsa usulan, dan ringkasan biaya, siap dikirim lewat WhatsApp.
+26. **Sketsa di atas foto.** Gambar batas taman atau jalur di atas foto lokasi; luasnya memakai kalibrasi yang sudah ada.
+
 ## Keputusan yang menunggu pemilik
 - **Data keuangan lama di Supabase:** dibiarkan (sekarang) atau dihapus permanen. Selama masih ada, data itu bisa dibaca siapa pun yang memegang akun bersama.
 - **Akun per orang:** kapan mulai dipakai.

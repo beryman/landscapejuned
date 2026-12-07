@@ -116,6 +116,13 @@ Aplikasi untuk memantau proyek lanskap dari **Survei, Penawaran, RAB, Opname, sa
 - **Cari cepat.** Tekan Ctrl+K (Cmd+K di Mac) dari menu mana pun, atau tombol *Cari* di menu samping dan Beranda. Mencari proyek, survei, tanaman, dan material sekaligus; Enter membuka hasil pertama.
 - Pemisah titik tengah di keterangan diganti koma sesuai DESIGN.md, termasuk di PDF dan Excel Survei.
 
+**Baru (versi 1.20.0): bantuan survei lapangan**
+- **Sesi foto.** Tombol *Sesi foto* di menu Foto. Lembarnya tetap terbuka: pilih area, lalu ambil foto per sudut yang disarankan (pintu masuk, kiri, kanan, arah sebaliknya, detail). Setiap foto langsung masuk area itu dan dikompres. *Foto bebas* untuk sudut lain. Ringkasan menampilkan "sudut foto x/5" per area.
+- **Lokasi GPS.** Di Ringkasan, *Ambil lokasi sekarang* menyimpan titik GPS perangkat; *Buka di Maps* membukanya. Lokasi ikut tercetak di PDF. Izinkan akses lokasi saat diminta. Alamat tidak diisi otomatis.
+- **Daftar periksa per area.** Ketuk nama area di Ringkasan. Delapan hal yang sering terlupa (akses, air, listrik, buangan, kondisi tanah, pipa atau kabel, kemiringan, tanda eksisting), masing-masing dengan catatan singkat. Ikut tercetak di PDF.
+- **Tanaman dan benda eksisting.** Alat *Eksisting* di editor foto: ketuk pohon atau benda, beri nama, lalu pilih *Pertahankan* atau *Bongkar*. Yang dibongkar otomatis menjadi item RAB *Bongkar dan angkut*, dengan volume sesuai jumlah tanda.
+- **Dikte suara.** Ikon mikrofon di kolom catatan. Bicara dalam bahasa Indonesia; teksnya ditambahkan ke kolom dan tetap bisa diedit. Perlu izin mikrofon, dan hanya tersedia di browser yang mendukung pengenalan suara.
+
 Tahap proyek dihitung otomatis dari data ini. Saran pengembangan ada di **SARAN-PENGEMBANGAN.md**.
 
 **Keuangan sudah dilepas sejak versi 1.4.0.** Data keuangan lama tidak dihapus: tetap ada di perangkat, ikut file cadangan, dan tetap ada di Supabase.
