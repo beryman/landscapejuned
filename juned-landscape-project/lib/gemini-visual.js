@@ -17,12 +17,30 @@
     ].filter(Boolean).join('\n');
   }
 
+  // Hanya kunci yang benar-benar ditolak yang menghentikan semua percobaan; 403 lain bisa khusus satu model.
   function httpError(status, body) {
-    const msg = String(body && body.error && body.error.message || '');
-    if (status === 429) return new Error('Kuota atau batas permintaan Gemini habis. Tunggu sebentar atau cek kuota kunci Anda.');
-    if (status === 401 || status === 403 || (status === 400 && /api key|permission/i.test(msg))) return new Error('Kunci Gemini tidak valid atau tidak punya izin. Periksa kunci di Pengaturan.');
-    if (status === 400) return new Error('Gemini menolak foto atau permintaan ini' + (msg ? ': ' + msg.slice(0, 120) : '') + '.');
-    return new Error('Gemini tidak tersedia (kode ' + status + '). Coba lagi sebentar lagi.');
+    const err = (body && body.error) || {}, msg = String(err.message || ''), why = (err.details || []).map(d => d && d.reason).join(' ');
+    const said = msg ? ' Pesan Google: ' + msg.slice(0, 160) : '';
+    let e;
+    if (status === 401 || /API_KEY_INVALID|API_KEY_EXPIRED/.test(why) || /api key not valid|api key expired/i.test(msg)) { e = new Error('Kunci Gemini ditolak Google. Periksa kunci di Pengaturan.' + said); e.fatal = true; }
+    else if (status === 429) { e = new Error('Kuota model gambar Gemini habis atau belum tersedia untuk kunci ini (model gambar sering butuh billing aktif di Google AI Studio).' + said); }
+    else if (status === 403) e = new Error('Kunci ini tidak punya akses ke model gambar Gemini. Aktifkan billing di Google AI Studio atau pakai kunci lain.' + said);
+    else if (status === 404) e = new Error('Model gambar Gemini tidak ditemukan.' + said);
+    else if (status === 400) e = new Error('Gemini menolak permintaan ini.' + said);
+    else e = new Error('Gemini tidak tersedia (kode ' + status + '). Coba lagi sebentar lagi.');
+    return e;
+  }
+
+  // Model gambar yang tersedia untuk kunci ini (nama model Google sering berganti). null bila daftar tidak bisa diambil.
+  async function imageModels(key, f) {
+    try {
+      const r = await f(ENDPOINT + '?pageSize=1000', { headers: { 'x-goog-api-key': key } });
+      if (!r.ok) return null;
+      const names = ((await r.json()).models || [])
+        .filter(m => m && /image/i.test(m.name) && !/imagen/i.test(m.name) && (m.supportedGenerationMethods || []).includes('generateContent'))
+        .map(m => String(m.name).replace('models/', ''));
+      return MODELS.filter(n => names.includes(n)).concat(names.filter(n => !MODELS.includes(n)).sort().reverse());
+    } catch (_) { return null; }
   }
 
   // dataUrl: foto lokasi (data:image/...;base64,...). Mengembalikan { url: data URL gambar, model, note }.
@@ -35,16 +53,19 @@
       contents: [{ parts: [{ inline_data: { mime_type: m[1], data: m[2] } }, { text: prompt(o.idea, o.style) }] }],
       generationConfig: { responseModalities: ['TEXT', 'IMAGE'] }
     });
+    const key = String(o.key).trim();
+    let list = o.models && o.models.length ? o.models : await imageModels(key, f);
+    if (list && !list.length) throw new Error('Kunci Gemini ini belum punya akses ke model pembuat gambar. Aktifkan billing di Google AI Studio atau pakai kunci dari proyek yang punya akses.');
     let last;
-    for (const model of (o.models && o.models.length ? o.models : MODELS)) {
+    for (const model of list || MODELS) {
       let res;
-      try { res = await f(ENDPOINT + encodeURIComponent(model) + ':generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': String(o.key).trim() }, body }); }
+      try { res = await f(ENDPOINT + encodeURIComponent(model) + ':generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body }); }
       catch (_) { throw new Error('Tidak bisa menghubungi Gemini. Periksa koneksi internet.'); }
       if (!res.ok) {
         let j = null; try { j = await res.json(); } catch (_) {}
         last = httpError(res.status, j);
-        if (res.status === 404 || (res.status === 400 && /model/i.test(String(j && j.error && j.error.message)))) continue;   // model tidak ada: coba berikutnya
-        throw last;
+        if (last.fatal || (res.status === 400 && !/model|modalit|image/i.test(String(j && j.error && j.error.message)))) throw last;
+        continue;   // model tidak ada, tidak diizinkan, atau tidak bisa membuat gambar: coba berikutnya
       }
       const data = await res.json(), parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
       const img = parts.map(p => p.inline_data || p.inlineData).find(x => x && x.data);

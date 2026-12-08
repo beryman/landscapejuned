@@ -116,6 +116,10 @@ Aplikasi untuk memantau proyek lanskap dari **Survei, Penawaran, RAB, Opname, sa
 - **Cari cepat.** Tekan Ctrl+K (Cmd+K di Mac) dari menu mana pun, atau tombol *Cari* di menu samping dan Beranda. Mencari proyek, survei, tanaman, dan material sekaligus; Enter membuka hasil pertama.
 - Pemisah titik tengah di keterangan diganti koma sesuai DESIGN.md, termasuk di PDF dan Excel Survei.
 
+**Perbaikan (versi 1.21.1): usulan visual**
+- Usulan visual tidak lagi langsung menyebut kunci "tidak valid" bila Google hanya menolak satu model gambar. Aplikasi kini menanyakan model gambar yang tersedia untuk kunci Anda, mencoba satu per satu, dan menampilkan pesan asli dari Google bila semuanya gagal.
+- Bila pesannya "belum punya akses ke model pembuat gambar" atau soal kuota, kunci Anda benar tetapi proyek Google-nya belum bisa membuat gambar: aktifkan billing di Google AI Studio untuk proyek kunci itu.
+
 **Baru (versi 1.21.0): usulan visual dengan AI**
 - Di Proyek, menu *Foto area*: setiap area yang punya foto survei mendapat bagian *Usulan visual (AI)*. Pilih foto dasar, gaya taman (boleh bebas), tulis ide singkat (misal "kolam kecil, jalan setapak batu"), lalu *Buat usulan*. Gemini menggambar taman setelah jadi di atas foto itu, dengan bangunan dan sudut kamera tetap. Butuh 10 sampai 40 detik dan internet.
 - *Cetak usulan visual untuk klien (PDF)* menyusun foto sekarang dan usulannya berdampingan per area, dengan catatan bahwa gambar ini gambaran AI.

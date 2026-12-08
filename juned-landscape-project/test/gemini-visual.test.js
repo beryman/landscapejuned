@@ -26,9 +26,29 @@ const JPG = 'data:image/jpeg;base64,/9j/AAAA';
     const r = await G.propose(JPG, { key: 'K', models: ['a', 'b'], fetch: async url => { calls.push(url); return calls.length === 1 ? fail(404) : img([{ inline_data: { mime_type: 'image/jpeg', data: 'B' } }]); } });
     assert.strictEqual(r.model, 'b');
   });
-  await t('kunci ditolak dan kuota habis langsung berhenti dengan pesan jelas', async () => {
-    await assert.rejects(G.propose(JPG, { key: 'K', models: ['a', 'b'], fetch: async () => fail(403) }), /Kunci Gemini/);
-    await assert.rejects(G.propose(JPG, { key: 'K', models: ['a', 'b'], fetch: async () => fail(429) }), /Kuota/);
+  await t('kunci yang benar-benar ditolak berhenti di model pertama, dengan pesan Google', async () => {
+    let n = 0;
+    await assert.rejects(G.propose(JPG, { key: 'K', models: ['a', 'b'], fetch: async () => { n++; return fail(400, { error: { message: 'API key not valid. Please pass a valid API key.', details: [{ reason: 'API_KEY_INVALID' }] } }); } }), /ditolak Google.*API key not valid/);
+    assert.strictEqual(n, 1);
+  });
+  await t('403 pada satu model bukan berarti kunci rusak: coba model berikutnya', async () => {
+    let n = 0;
+    const r = await G.propose(JPG, { key: 'K', models: ['a', 'b'], fetch: async () => ++n === 1 ? fail(403, { error: { message: 'Permission denied' } }) : img([{ inlineData: { mimeType: 'image/png', data: 'X' } }]) });
+    assert.strictEqual(r.model, 'b');
+    await assert.rejects(G.propose(JPG, { key: 'K', models: ['a'], fetch: async () => fail(403, { error: { message: 'Permission denied' } }) }), /tidak punya akses.*Permission denied/);
+    await assert.rejects(G.propose(JPG, { key: 'K', models: ['a'], fetch: async () => fail(429) }), /Kuota/);
+  });
+  await t('tanpa daftar model: pakai model gambar yang tersedia untuk kunci ini', async () => {
+    const calls = [];
+    const list = { ok: true, status: 200, json: async () => ({ models: [
+      { name: 'models/gemini-3.6-flash', supportedGenerationMethods: ['generateContent'] },
+      { name: 'models/imagen-4.0-generate', supportedGenerationMethods: ['predict'] },
+      { name: 'models/gemini-9-flash-image', supportedGenerationMethods: ['generateContent'] }] }) };
+    const r = await G.propose(JPG, { key: 'K', fetch: async (url, o) => { calls.push(url); return url.includes('generateContent') ? img([{ inlineData: { mimeType: 'image/png', data: 'Y' } }]) : list; } });
+    assert.strictEqual(r.model, 'gemini-9-flash-image');
+    assert.ok(!calls[0].includes('K') || !calls[0].includes('key='), 'kunci tidak di URL');
+    const none = { ok: true, status: 200, json: async () => ({ models: [{ name: 'models/gemini-3.6-flash', supportedGenerationMethods: ['generateContent'] }] }) };
+    await assert.rejects(G.propose(JPG, { key: 'K', fetch: async () => none }), /belum punya akses ke model pembuat gambar/);
   });
   await t('tanpa kunci, foto belum siap, atau balasan tanpa gambar', async () => {
     await assert.rejects(G.propose(JPG, {}), /Isi kunci/);
