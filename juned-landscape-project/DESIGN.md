@@ -52,7 +52,7 @@ Survei memakai **Roboto bawaan Flutter**. Alasannya: ikut terbundel di aplikasi 
 - Satu skala sudut: 6 px (penanda kecil), 8 px (tombol, kolom isian, tombol ikon), 10 px (kartu, dialog). Tidak ada bentuk kapsul atau lingkaran penuh pada tombol.
 - Garis tipis, tanpa bayangan. Kartu tidak di dalam kartu.
 - Tidak ada ikon hiasan di kartu angka dan kartu proyek; keadaan kosong memakai satu ikon polos tanpa kotak. Ikon dipakai untuk aksi (tombol) dan status (galat).
-- Kepadatan HP (lebar < 600 px): huruf 92%, kontrol kompak, bilah menu 58 px. Baris tabel desktop 44 px agar area ketuk tidak sempit.
+- Kepadatan HP (lebar < 600 px): huruf 92%, kontrol kompak, bilah menu 58 px. Baris tabel desktop 44 px agar area ketuk tidak sempit. Di Kalkulasi pengguna boleh memilih baris Rapat (34 px, untuk mouse) atau Lega (54 px); bawaannya tetap 44 px.
 
 ## Aturan teks
 

@@ -116,6 +116,14 @@ Aplikasi untuk memantau proyek lanskap dari **Survei, Penawaran, RAB, Opname, sa
 - **Cari cepat.** Tekan Ctrl+K (Cmd+K di Mac) dari menu mana pun, atau tombol *Cari* di menu samping dan Beranda. Mencari proyek, survei, tanaman, dan material sekaligus; Enter membuka hasil pertama.
 - Pemisah titik tengah di keterangan diganti koma sesuai DESIGN.md, termasuk di PDF dan Excel Survei.
 
+**Baru (versi 1.25.0): Kalkulasi lebih rapi**
+- **Per area.** Setiap area punya baris judul berisi luas, volume, tombol tambah bidang, dan menu. Tekan panahnya untuk melipat.
+- **Isi yang kosong.** Ringkasan di atas tabel menunjukkan luas, volume, dan jumlah bidang terisi. Tombolnya langsung membuka sel ukuran yang masih kosong. *Belum diisi* berwarna kuning, merah hanya untuk angka yang salah.
+- **Tampilan.** Pilih *Ukuran*, *Material*, atau *Lengkap*. Di *Baris dan kolom*, atur kerapatan baris dan kolom yang tampil. Kolom Bidang tetap terlihat saat tabel digeser ke samping. Pilihan ini diingat di perangkat itu saja.
+- **Panel bidang.** Tarik batasnya untuk mengubah lebar, atau tekan *Tutup panel*. Ukuran dan hasil ada di atas, material di bawahnya. Ketuk foto untuk memperbesar. Urutan isian ini juga berlaku di HP.
+- *Sketsa berukuran*, *Impor Excel*, dan *Presisi angka* pindah ke *Lainnya*. Salin, tempel, dan hapus muncul setelah sel dipilih.
+- **Perbaikan.** Enter sekarang menyimpan angka yang baru diketik. Dulu angkanya terhapus. Ketikan cepat juga tidak hilang lagi, dan Tab pindah ke sel berikutnya.
+
 **Baru (versi 1.24.0): kirim ke Gemini tanpa kunci API**
 - Di *Foto area*, bagian *Pakai akun Gemini Anda, tanpa kunci API*. Di HP, *Kirim ke Gemini* membagikan foto dan perintah ke aplikasi Gemini. Di komputer, *Salin perintah dan buka Gemini* lalu *Salin foto*, dan tempel keduanya di Gemini.
 - Setelah gambar jadi, salin gambarnya di Gemini lalu tekan *Tempel hasil*. Browser akan meminta izin membaca papan klip pada kali pertama. Bila tidak bisa, simpan gambarnya lalu *Unggah hasil*.
