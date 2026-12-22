@@ -116,6 +116,14 @@ Aplikasi untuk memantau proyek lanskap dari **Survei, Penawaran, RAB, Opname, sa
 - **Cari cepat.** Tekan Ctrl+K (Cmd+K di Mac) dari menu mana pun, atau tombol *Cari* di menu samping dan Beranda. Mencari proyek, survei, tanaman, dan material sekaligus; Enter membuka hasil pertama.
 - Pemisah titik tengah di keterangan diganti koma sesuai DESIGN.md, termasuk di PDF dan Excel Survei.
 
+**Baru (versi 1.25.1)** perbaikan:
+
+- Proyek, tab RAB: sebelumnya hanya menampilkan tulisan "undefined" (sejak versi 1.17.0). Sekarang daftar item dan formulirnya tampil lagi.
+- Tugas "Terlambat" dan tanggal bawaan laporan serta dokumen mengikuti tanggal setempat. Sebelumnya sebelum pukul 07.00 WIB masih dihitung tanggal kemarin.
+- Pulihkan dari file: file JSON yang bukan cadangan (misalnya daftar kosong) ditolak, tidak lagi mengganti katalog tanaman.
+- Hemat ruang: foto yang sudah dikecilkan tidak bisa tertimpa lagi oleh lembar survei yang sedang terbuka.
+- Pengaturan Proyek: kotak pilihan warna tampil utuh.
+
 **Baru (versi 1.25.0): Kalkulasi lebih rapi**
 - **Per area.** Setiap area punya baris judul berisi luas, volume, tombol tambah bidang, dan menu. Tekan panahnya untuk melipat.
 - **Isi yang kosong.** Ringkasan di atas tabel menunjukkan luas, volume, dan jumlah bidang terisi. Tombolnya langsung membuka sel ukuran yang masih kosong. *Belum diisi* berwarna kuning, merah hanya untuk angka yang salah.

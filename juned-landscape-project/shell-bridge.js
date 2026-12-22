@@ -220,7 +220,8 @@ function detectBackup(d) {
   if (['Gastudio Project', 'Juned Landscape Project'].includes(d.app) && d.kv && d.sepran) return 'all';
   if (d.app === 'Sepran Personal' && Array.isArray(d.wallets) && Array.isArray(d.txs)) return 'sepran';
   if (!Array.isArray(d) && Array.isArray(d.p)) return 'proyek';
-  if (d.app === 'PlantBase Landscape' || Array.isArray(d.plants) || (Array.isArray(d) && d.every(x => x && typeof x === 'object'))) return 'plantbase';
+  // Daftar polos hanya diterima bila isinya tanaman: pemulihan mengganti data, file sembarang (termasuk []) jangan lolos.
+  if (Array.isArray(d.plants) || (Array.isArray(d) && d.length && d.every(x => x && (x.local || x.name)))) return 'plantbase';
   return null;
 }
 async function finReplace(rows) {

@@ -49,7 +49,7 @@ async function shrinkValue(v, st) {
 }
 async function reduceImages(onStep) {
   await flushAll();
-  ['proyek', 'tanaman'].forEach(unloadFrame);   // hindari modul menimpa dengan data lama
+  ['proyek', 'tanaman', 'survei'].forEach(unloadFrame);   // hindari modul menimpa dengan data lama
   const st = { saved: 0, n: 0, recs: 0 };
   for (const def of SYNC_COLLS) {
     const lm = await localMap(def), ups = new Map();
