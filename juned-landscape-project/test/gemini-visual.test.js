@@ -46,7 +46,7 @@ const JPG = 'data:image/jpeg;base64,/9j/AAAA';
       { name: 'models/gemini-9-flash-image', supportedGenerationMethods: ['generateContent'] }] }) };
     const r = await G.propose(JPG, { key: 'K', fetch: async (url, o) => { calls.push(url); return url.includes('generateContent') ? img([{ inlineData: { mimeType: 'image/png', data: 'Y' } }]) : list; } });
     assert.strictEqual(r.model, 'gemini-9-flash-image');
-    assert.ok(!calls[0].includes('K') || !calls[0].includes('key='), 'kunci tidak di URL');
+    assert.strictEqual(calls[0], 'https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000');   // tanpa garis miring akhir, tanpa kunci di URL
     const none = { ok: true, status: 200, json: async () => ({ models: [{ name: 'models/gemini-3.6-flash', supportedGenerationMethods: ['generateContent'] }] }) };
     await assert.rejects(G.propose(JPG, { key: 'K', fetch: async () => none }), /belum punya akses ke model pembuat gambar/);
   });

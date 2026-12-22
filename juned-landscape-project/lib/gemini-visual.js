@@ -34,7 +34,7 @@
   // Model gambar yang tersedia untuk kunci ini (nama model Google sering berganti). null bila daftar tidak bisa diambil.
   async function imageModels(key, f) {
     try {
-      const r = await f(ENDPOINT + '?pageSize=1000', { headers: { 'x-goog-api-key': key } });
+      const r = await f(ENDPOINT.slice(0, -1) + '?pageSize=1000', { headers: { 'x-goog-api-key': key } });
       if (!r.ok) return null;
       const names = ((await r.json()).models || [])
         .filter(m => m && /image/i.test(m.name) && !/imagen/i.test(m.name) && (m.supportedGenerationMethods || []).includes('generateContent'))
