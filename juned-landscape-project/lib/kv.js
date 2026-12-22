@@ -1,4 +1,4 @@
-/* Juned Landscape Project - penyimpanan bersama (IndexedDB) dengan cache sinkron.
+/* Gastudio Project - penyimpanan bersama (IndexedDB) dengan cache sinkron.
    Menggantikan localStorage (batas ~5 MB) untuk data Proyek & Tanaman, termasuk foto.
    API sinkron (cache) : KV.ls.getItem / setItem / removeItem   (dipakai modul lama)
    API tulis-langsung  : KV.get / set / del / entries / replaceAll / flush (dipakai shell)  */

@@ -204,7 +204,7 @@ details.dd[style*="grid-column"]{background:var(--paper)}
 /* ---------- Layar login ---------- */
 #login{position:fixed;inset:0;z-index:90;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--g1);color:#fff;overflow-y:auto}
 .lg-brand{display:flex;flex-direction:column;justify-content:flex-end;padding:calc(40px + var(--sat)) 56px 56px calc(56px + var(--sal))}
-.lg-brand img{border-radius:12px;margin-bottom:20px}
+.lg-brand img{width:132px;height:auto;margin-bottom:24px}
 .lg-name{margin:0;font-size:clamp(30px,3.6vw,46px);line-height:1.1;font-weight:800;max-width:12em;overflow-wrap:break-word;min-width:0}
 .lg-line{margin:14px 0 0;font-size:17px;max-width:26em;color:var(--mint)}
 .lg-side{background:var(--cream);color:var(--ink);display:flex;align-items:center;justify-content:center;padding:calc(32px + var(--sat)) calc(24px + var(--sar)) calc(32px + var(--sab)) 24px}
@@ -225,7 +225,7 @@ details.dd[style*="grid-column"]{background:var(--paper)}
 @media (max-width:760px){
   #login{display:block;background:var(--cream)}
   .lg-brand{background:var(--g1);padding:calc(18px + var(--sat)) 20px 18px calc(20px + var(--sal));flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:12px}
-  .lg-brand img{width:40px;height:40px;margin:0}
+  .lg-brand img{width:52px;height:auto;margin:0}
   .lg-name{font-size:20px}
   .lg-line{display:none}
   .lg-side{display:block;padding:24px 20px calc(24px + var(--sab))}

@@ -1,5 +1,5 @@
-/* Juned Landscape Project - service worker (offline + pembaruan terkontrol) */
-const VERSION = '1.22.0';
+/* Gastudio Project - service worker (offline + pembaruan terkontrol) */
+const VERSION = '1.23.0';
 const CACHE = 'jlp-' + VERSION;
 const RUNTIME = 'jlp-runtime';
 // Naikkan HANYA saat apps/survei dibangun ulang: bundelnya besar dan berkasnya harus dari build yang sama.
@@ -11,7 +11,7 @@ const CORE = [
   'apps/proyek.html', 'apps/proyek-fitur.js', 'apps/tanaman.html',
   'apps/sketsa/index.html', 'apps/sketsa/app.css', 'apps/sketsa/base.css', 'apps/sketsa/tokens.css', 'apps/sketsa/geometry.js', 'apps/sketsa/render.js', 'apps/sketsa/export.js', 'apps/sketsa/gemini.js', 'apps/sketsa/drawing.js', 'apps/sketsa/main.js', 'apps/sketsa/contoh-sketsa.png',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
-  'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/logo-96.png'
+  'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/logo-96.png', 'icons/logo-full.png'
 ];
 const CDN = ['cdn.jsdelivr.net', 'unpkg.com', 'tessdata.projectnaptha.com'];
 

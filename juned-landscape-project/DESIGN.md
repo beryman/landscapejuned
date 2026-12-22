@@ -1,4 +1,4 @@
-# DESIGN.md: Juned Landscape Project
+# DESIGN.md: Gastudio Project
 
 Arah desain yang dipakai shell, modul Proyek dan Katalog (HTML), dan lembar Survei (Flutter). Setiap keputusan punya alasan satu baris. Perubahan tampilan harus tetap sesuai dengan berkas ini, atau berkas ini diubah lebih dulu.
 

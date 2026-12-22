@@ -1,4 +1,4 @@
-/* Penyesuaian tampilan modul saat berjalan di dalam shell Juned Landscape Project.
+/* Penyesuaian tampilan modul saat berjalan di dalam shell Gastudio Project.
    Hanya aktif bila <html class="embed"> (ditambahkan otomatis oleh lib/common.js). */
 
 html.embed { -webkit-text-size-adjust: 100%; }

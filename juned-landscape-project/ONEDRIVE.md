@@ -8,7 +8,7 @@
 ## Penyiapan sekali saja (± 10 menit)
 1. Buka **entra.microsoft.com** (Microsoft Entra), masuk dengan akun Microsoft Anda. Bila diminta, buat akun/direktori gratis.
 2. **Identity › Applications › App registrations › New registration**.
-   - Name: `Juned Landscape Project`
+   - Name: `Gastudio Project`
    - Supported account types: **Accounts in any organizational directory and personal Microsoft accounts**
    - Redirect URI: pilih **Single-page application (SPA)** lalu isi alamat aplikasi Anda **persis sama** (contoh `https://username.github.io/juned/`, pakai garis miring di akhir bila alamatnya begitu). Alamat yang benar ditampilkan di Pengaturan › Cadangan OneDrive.
 3. Klik **Register**, lalu salin **Application (client) ID**.

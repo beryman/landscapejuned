@@ -1,4 +1,4 @@
-/* Juned Landscape Project - cadangan ke Google Drive (folder tersembunyi milik aplikasi, izin drive.appdata).
+/* Gastudio Project - cadangan ke Google Drive (folder tersembunyi milik aplikasi, izin drive.appdata).
    Login: Google Identity Services (token 1 jam). Client ID dari config.js atau diisi di Pengaturan.
    Logika Drive ada di lib/gdrive-backup.js; berkas ini hanya menyambungkannya ke aplikasi. */
 'use strict';

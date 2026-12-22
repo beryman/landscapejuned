@@ -37600,7 +37600,7 @@ this.a=c},
 Ve(){var s=0,r=A.D(t.Tz),q,p,o,n,m,l,k,j
 var $async$Ve=A.z(function(a,b){if(a===1)return A.A(b,r)
 for(;;)switch(s){case 0:m=v.G
-if(!("KV" in m))throw A.h(A.aP("Penyimpanan Juned Landscape (lib/kv.js) tidak ditemukan. Buka aplikasi ini dari dalam Juned Landscape Project."))
+if(!("KV" in m))throw A.h(A.aP("Penyimpanan Gastudio (lib/kv.js) tidak ditemukan. Buka aplikasi ini dari dalam Gastudio Project."))
 p=new A.azo()
 s=3
 return A.q(A.eM(A.cm(A.cm(m.KV).ready),t.X),$async$Ve)
@@ -149412,7 +149412,7 @@ j=k?d:r
 j=A.d8(o.e,j,i,20)
 k=k?B.bZ:B.bv
 s.push(new A.ay(B.a6L,A.lF(!1,i,!0,i,!0,i,i,i,!0,i,j,i,i,i,i,new A.b8u(h,o),n===o,q,m,new A.d9(new A.cP(l,l,l,l),B.V),i,i,i,i,A.U(o.c,i,i,i,i,new A.H(!0,i,i,i,i,i,i,k,i,i,i,i,i,i,i,i,i,i,i,i,i,i,i,i,i,i),i,i,i),i,i,i),i))}c.push(A.cu(A.lG(s,i,B.AO,i,!1),1))
-c.push(new A.ay(B.f2,A.bu(A.b([A.d8(B.a9v,d,i,16),B.jX,A.cu(A.U("Tersimpan di Juned Landscape, sinkron saat masuk",i,i,i,i,A.bl(i,i,r,i,i,i,i,i,i,i,i,11,i,i,i,i,i,!0,i,i,i,i,i,i,i,i),i,i,i),1)],b),B.S,B.I,B.O,0),i))
+c.push(new A.ay(B.f2,A.bu(A.b([A.d8(B.a9v,d,i,16),B.jX,A.cu(A.U("Tersimpan di Gastudio, sinkron saat masuk",i,i,i,i,A.bl(i,i,r,i,i,i,i,i,i,i,i,11,i,i,i,i,i,!0,i,i,i,i,i,i,i,i),i,i,i),1)],b),B.S,B.I,B.O,0),i))
 return A.fh(!1,B.aq,!0,i,A.bA(A.lR(!0,A.bE(c,B.bo,B.I,B.O,B.a0),!1,B.ao,!0),i,248),B.R,e,0,i,i,i,i,i,B.d4)}}
 A.b8t.prototype={
 $2(a,b){var s=null,r=this.a.e,q=A.U("Proyek aktif",s,s,s,s,A.bl(s,s,r,s,s,s,s,s,s,s,s,11,s,s,s,s,s,!0,s,s,s,s,s,s,s,s),s,s,s),p=this.b.b

@@ -1,4 +1,4 @@
-/* Juned Landscape Project - ruang cloud: meter, kecilkan foto yang sudah dicadangkan, bersihkan foto lama di cloud. */
+/* Gastudio Project - ruang cloud: meter, kecilkan foto yang sudah dicadangkan, bersihkan foto lama di cloud. */
 'use strict';
 const space = { usage: null, at: 0, err: '', busy: false, full: false };
 const spaceLimitMB = () => num(LS.get('jlp_cloud_limit_mb')) || 500;

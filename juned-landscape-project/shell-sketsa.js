@@ -1,4 +1,4 @@
-/* Juned Landscape Project - tool "Sketsa ke Gambar Kerja": dibuka dari bidang Survei, hasilnya ditulis ke bidang itu. */
+/* Gastudio Project - tool "Sketsa ke Gambar Kerja": dibuka dari bidang Survei, hasilnya ditulis ke bidang itu. */
 'use strict';
 let sketsaLayer = null;
 

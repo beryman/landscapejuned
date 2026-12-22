@@ -1,4 +1,4 @@
-/* Juned Landscape Project - sinkron antar perangkat (Supabase).
+/* Gastudio Project - sinkron antar perangkat (Supabase).
    Model: setiap data (proyek, tanaman, material, RAB, transaksi, dst.) = 1 baris di tabel jlp_docs.
    Alur tiap putaran: tarik perubahan server -> terapkan -> dorong perubahan lokal.
    Deteksi perubahan memakai hash per data dibanding "base" (kondisi sinkron terakhir). */
@@ -82,7 +82,7 @@ function parseConnCode(c) { try { const o = JSON.parse(decodeURIComponent(escape
 async function authReq(path, body) {
   let res;
   try { res = await fetch(sync.cfg.url + path, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: sync.cfg.anon }, body: JSON.stringify(body) }); }
-  catch (_) { throw new Error('Tidak bisa terhubung. Periksa internet lalu coba lagi.'); }
+  catch (_) { throw new Error(navigator.onLine ? 'Server akun tidak bisa dihubungi. Proyek Supabase mungkin sedang dijeda, aktifkan lagi di supabase.com. Sementara itu pakai tanpa login.' : 'Tidak ada internet. Sambungkan lalu coba lagi.'); }
   let j = null; try { j = await res.json(); } catch (_) {}
   if (!res.ok) { const e = new Error(authMsg(res.status, j)); e.ended = LoginLogic.sessionEnded(res.status, j); throw e; }
   return j;

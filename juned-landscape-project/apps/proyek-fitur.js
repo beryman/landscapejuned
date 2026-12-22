@@ -34,7 +34,7 @@ function bbCalc() {
   return { pl, q };
 }
 function bbOpen(p) {
-  const sh = JLP.shell(); if (!sh || !sh.plantData) { note('Hitung bibit tersedia di dalam aplikasi Juned Landscape Project.'); return; }
+  const sh = JLP.shell(); if (!sh || !sh.plantData) { note('Hitung bibit tersedia di dalam aplikasi Gastudio Project.'); return; }
   S.bb = 1; render();
   sh.plantData(p.sv || '').then(d => { S.bb = d; }).catch(() => { S.bb = null; note('Katalog atau survei gagal dibaca. Coba lagi.'); }).then(() => { render(); if (S.bb && document.getElementById('bb')) bbCalc(); });
 }

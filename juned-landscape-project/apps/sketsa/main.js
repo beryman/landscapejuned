@@ -3,7 +3,7 @@
   const $ = (sel) => document.querySelector(sel);
   const KEY = 'sgk.apiKey', MODEL = 'sgk.model', DEFAULT_MODEL = 'gemini-3.8-flash';
 
-  // Di dalam Juned Landscape: bidang tujuan dari alamat, kunci dan model dari pengaturan Katalog (KV jlp:sync:gemini).
+  // Di dalam Gastudio: bidang tujuan dari alamat, kunci dan model dari pengaturan Katalog (KV jlp:sync:gemini).
   const params = new URLSearchParams(location.search);
   const host = params.get('embed') === '1' && params.get('f') ? { survey: params.get('p'), field: params.get('f'), name: params.get('n') || '' } : null;
   const shell = (() => { try { return window.parent !== window ? window.parent.JLPShell : null; } catch (_) { return null; } })();
@@ -61,7 +61,7 @@
     renderUse();
   }
 
-  // ---------- pakai di bidang Survei (hanya di dalam Juned Landscape) ----------
+  // ---------- pakai di bidang Survei (hanya di dalam Gastudio) ----------
   const use = $('#use'), useBtn = $('#use-btn'), useMsg = $('#use-msg'), useDepth = $('#use-depth'), useDepthUnit = $('#use-depth-unit');
   function renderUse() {
     if (!host) return;
@@ -79,7 +79,7 @@
     useBtn.addEventListener('click', async () => {
       const r = SketsaField.fromSolved(state.solved, state.unit, state.depth);   // dihitung ulang: bentuk bertentangan tidak pernah tersimpan
       if (!r.ok) { useMsg.textContent = r.reason; return; }
-      if (!shell || !shell.applySketch) { useMsg.textContent = 'Tidak tersambung ke aplikasi Juned Landscape. Tutup lalu buka lagi dari bidang.'; return; }
+      if (!shell || !shell.applySketch) { useMsg.textContent = 'Tidak tersambung ke aplikasi Gastudio. Tutup lalu buka lagi dari bidang.'; return; }
       useBtn.disabled = true; useMsg.textContent = 'Menyimpan ke bidang…';
       try {
         const scale = state.scale === 'auto' ? Export.pickScale(state.solved, state.paper, state.unit).scale : Number(state.scale);

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Proyek - Juned Landscape Project</title>
+<title>Proyek - Gastudio Project</title>
 <meta name="theme-color" content="#2f6b3a">
 <script src="../lib/theme.js"></script>
 <style>
@@ -372,7 +372,7 @@ document.addEventListener("click",function(e){
  if(t.id=="sendc"){var m=document.getElementById("cm").value.trim();if(!m)return;p.msgs.push({id:Date.now(),w:me(),m:m,ts:Date.now()});save();render();return}
  if(t.id=="upd"){var fl=document.getElementById("df").files[0];if(!fl)return;t.disabled=true;(AS?AS.upload(fl):localFile(fl)).then(function(x){p.docs.push({id:Date.now(),n:fl.name,u:x.url,d:new Date().toISOString().slice(0,10),w:me()});lg(p,"Mengunggah dokumen: "+fl.name);save();render()}).catch(function(){t.disabled=false;alert("Unggah gagal. Gunakan gambar, PDF, atau file teks (maks 4 MB di mode lokal).")});return}
  if(d=t.closest("[data-deld]")){p.docs=p.docs.filter(function(x){return x.id!=d.dataset.deld});save();render();return}
- if(t.id=="kat"){var sh=JLP.shell();if(!sh||!sh.pickCatalog){alert("Katalog tersedia di dalam aplikasi Juned Landscape Project.");return}sh.pickCatalog({projectName:p.name}).then(function(r){if(r&&r.items&&r.items.length)JLP.addRabItems(p.id,r.items)});return}
+ if(t.id=="kat"){var sh=JLP.shell();if(!sh||!sh.pickCatalog){alert("Katalog tersedia di dalam aplikasi Gastudio Project.");return}sh.pickCatalog({projectName:p.name}).then(function(r){if(r&&r.items&&r.items.length)JLP.addRabItems(p.id,r.items)});return}
  if(t.id=="xl"){if(!p.rab||!p.rab.length){alert("Tambahkan item RAB dulu.");return}JLP.loadXLSX().then(function(){return xlsx(p)}).catch(function(){tsv(p)});return}
  if(t.id=="addi"&&S.ed){editRab(p);return}
  if(t.id=="addi"){var v=document.getElementById("in").value.trim(),q=+document.getElementById("iq").value,h=+document.getElementById("ih").value;if(!v||!q)return;lg(p,"Menambah RAB: "+v);p.rab.push({id:Date.now(),n:v,k:document.getElementById("ik").value,q:q,u:document.getElementById("iu").value,h:h,tk:document.getElementById("jt").value,j:document.getElementById("jk").value||((p.tasks.filter(function(x){return x.id==document.getElementById("jt").value})[0]||{}).k||"")});save();render();return}

@@ -1,4 +1,4 @@
-# Saran pengembangan Juned Landscape Project
+# Saran pengembangan Gastudio Project
 
 Arah aplikasi: memantau setiap proyek dari **Survei, Penawaran, RAB, Opname, sampai Selesai**.
 

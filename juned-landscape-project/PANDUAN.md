@@ -1,4 +1,4 @@
-# Juned Landscape Project: Panduan
+# Gastudio Project: Panduan
 
 Aplikasi untuk memantau proyek lanskap dari **Survei, Penawaran, RAB, Opname, sampai Selesai**.
 
@@ -109,12 +109,16 @@ Aplikasi untuk memantau proyek lanskap dari **Survei, Penawaran, RAB, Opname, sa
 **Baru (versi 1.18.0)**
 - **Tema gelap.** Pengaturan › Tampilan: Terang, Gelap, atau Ikuti perangkat. Berlaku untuk semua menu (Beranda, Proyek, Katalog, Survei, Sketsa) dan langsung berganti tanpa memuat ulang. Pilihan disimpan per perangkat, tidak ikut sinkron, jadi HP lapangan bisa terang sementara komputer kantor gelap.
 - Kertas sketsa, gambar kerja, dan PDF tetap putih di tema gelap karena itu dokumen cetak.
-- Di dalam Juned Landscape, sakelar "Mode gelap" milik Survei disembunyikan karena tema diatur dari Pengaturan utama.
+- Di dalam Gastudio, sakelar "Mode gelap" milik Survei disembunyikan karena tema diatur dari Pengaturan utama.
 
 **Baru (versi 1.19.0)**
 - **Kurva S.** Di tab *Opname* setiap proyek: garis rencana (putus-putus) dari tanggal mulai dan selesai tugas yang terkait ke item RAB, dan garis realisasi dari progres terbobot. Di atasnya tertulis apakah proyek sesuai rencana, lebih cepat, atau tertinggal berapa poin. Item RAB tanpa tugas bertanggal dianggap tersebar sepanjang proyek. Realisasi mulai tercatat sejak versi ini, setiap kali progres berubah; arahkan kursor ke kurva untuk melihat angka per tanggal, atau buka *Lihat sebagai tabel*.
 - **Cari cepat.** Tekan Ctrl+K (Cmd+K di Mac) dari menu mana pun, atau tombol *Cari* di menu samping dan Beranda. Mencari proyek, survei, tanaman, dan material sekaligus; Enter membuka hasil pertama.
 - Pemisah titik tengah di keterangan diganti koma sesuai DESIGN.md, termasuk di PDF dan Excel Survei.
+
+**Baru (versi 1.23.0): nama dan logo baru**
+- Aplikasi sekarang bernama **Gastudio Project** dengan logo gastudio di latar hijau tua. Data dan file cadangan lama tetap bisa dipakai. Aplikasi yang sudah terpasang di HP mungkin perlu dipasang ulang agar ikon dan namanya berganti.
+- Bila login gagal padahal internet lancar, buka supabase.com lalu aktifkan lagi proyeknya (paket gratis dijeda bila lama tidak dipakai).
 
 **Baru (versi 1.22.0): penawaran, penagihan, laba, dan perawatan**
 - **Hitung bibit.** Tombol di tab *Survei* dan *RAB*: luas bidang survei dibagi jarak tanam di Katalog, ditambah cadangan. Selama penawaran belum disetujui, hasilnya masuk ke RAB survei supaya ikut ke penawaran; sesudahnya langsung ke RAB proyek.

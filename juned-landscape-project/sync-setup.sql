@@ -1,5 +1,5 @@
 -- ============================================================
--- Juned Landscape Project: penyiapan sinkron antar perangkat
+-- Gastudio Project: penyiapan sinkron antar perangkat
 -- Jalankan SEKALI di Supabase: SQL Editor > New query > tempel > Run
 -- ============================================================
 

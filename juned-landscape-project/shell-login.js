@@ -1,4 +1,4 @@
-/* Juned Landscape Project - layar login di awal aplikasi, untuk sinkron antar perangkat. */
+/* Gastudio Project - layar login di awal aplikasi, untuk sinkron antar perangkat. */
 'use strict';
 const login = { el: null, mode: 'in', busy: false, resolve: null, background: null };
 
@@ -10,7 +10,7 @@ function loginOpen(note) {
   if (login.el) { loginMsg(note || ''); return Promise.resolve(false); }
   const el = login.el = document.createElement('div');
   el.id = 'login'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'lgTitle');
-  el.innerHTML = '<div class="lg-brand"><img src="icons/logo-96.png" alt="" width="56" height="56"><p class="lg-name">Juned Landscape Project</p><p class="lg-line">Survei, penawaran, RAB, dan opname yang sama di HP dan komputer.</p></div>' +
+  el.innerHTML = '<div class="lg-brand"><img src="icons/logo-full.png" alt="" width="132"><p class="lg-name">Gastudio Project</p><p class="lg-line">Survei, penawaran, RAB, dan opname yang sama di HP dan komputer.</p></div>' +
     '<div class="lg-side"><form class="lg-form" id="lgForm" novalidate></form></div>';
   document.body.appendChild(el);
   $('#app').inert = true;

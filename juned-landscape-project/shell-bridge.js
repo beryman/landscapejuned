@@ -1,4 +1,4 @@
-/* Juned Landscape Project - jembatan antar modul, cadangan gabungan, API shell, boot */
+/* Gastudio Project - jembatan antar modul, cadangan gabungan, API shell, boot */
 'use strict';
 const round2 = n => Math.round(n * 100) / 100;
 
@@ -199,13 +199,13 @@ async function makeBackup() {
     if (s === 'receipts') rows = await Promise.all(rows.map(async r => ({ ...r, blob: r.blob instanceof Blob ? await blobToDataURL(r.blob) : (r.blob || null) })));
     sepran[s] = rows;
   }
-  return { app: 'Juned Landscape Project', format: 1, version: APP_VERSION, exportedAt: new Date().toISOString(), kv, sepran };
+  return { app: 'Gastudio Project', format: 1, version: APP_VERSION, exportedAt: new Date().toISOString(), kv, sepran };
 }
 async function makeBackupDownload() {
   try {
     toast('Menyiapkan cadangan…', { ms: 1500 });
     const data = await makeBackup();
-    const name = 'juned-landscape-backup-' + todayISO() + '.json';
+    const name = 'gastudio-backup-' + todayISO() + '.json';
     const ok = await JLP.saveBlob(new Blob([JSON.stringify(data)], { type: 'application/json' }), name);
     if (ok !== false) {
       await KV.set('jlp:lastBackup', new Date().toISOString());
@@ -217,7 +217,7 @@ async function makeBackupDownload() {
 
 function detectBackup(d) {
   if (!d || typeof d !== 'object') return null;
-  if (d.app === 'Juned Landscape Project' && d.kv && d.sepran) return 'all';
+  if (['Gastudio Project', 'Juned Landscape Project'].includes(d.app) && d.kv && d.sepran) return 'all';
   if (d.app === 'Sepran Personal' && Array.isArray(d.wallets) && Array.isArray(d.txs)) return 'sepran';
   if (!Array.isArray(d) && Array.isArray(d.p)) return 'proyek';
   if (d.app === 'PlantBase Landscape' || Array.isArray(d.plants) || (Array.isArray(d) && d.every(x => x && typeof x === 'object'))) return 'plantbase';

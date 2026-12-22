@@ -1,4 +1,4 @@
-/* Juned Landscape Project - pengaturan Gemini di Pengaturan utama (dipakai Katalog dan tool sketsa).
+/* Gastudio Project - pengaturan Gemini di Pengaturan utama (dipakai Katalog dan tool sketsa).
    Kunci ada di KV jlp:sync:gemini: ikut sinkron ke akun yang sedang masuk, tidak masuk file cadangan,
    tidak dibawa ke akun lain, dan dihapus dari perangkat saat keluar (diunduh lagi saat masuk). */
 'use strict';

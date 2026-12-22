@@ -1,4 +1,4 @@
-/* Juned Landscape Project - halaman shell: Beranda (pantauan proyek) dan Pengaturan */
+/* Gastudio Project - halaman shell: Beranda (pantauan proyek) dan Pengaturan */
 'use strict';
 let homeTok = 0, homeActs = [], homeStage = null;
 const STAGES = ['Survei', 'Penawaran', 'RAB', 'Opname', 'Selesai'];
@@ -89,10 +89,10 @@ async function renderSettings() {
   try { const e = await navigator.storage.estimate(); usage = (e.usage / 1048576).toFixed(1) + ' MB dari ± ' + (e.quota / 1048576 >= 1024 ? (e.quota / 1073741824).toFixed(1) + ' GB' : Math.round(e.quota / 1048576) + ' MB'); } catch (_) { usage = 'tidak diketahui'; }
   try { persisted = (await navigator.storage.persisted()) ? 'Ya' : 'Belum'; } catch (_) {}
   const inst = JLP.isStandalone(), who = (await KV.get('tk:me')) || '', gm = await gmCfg();
-  body.innerHTML = '<div class="ph"><div><h1>Pengaturan</h1><p>Juned Landscape Project, versi ' + APP_VERSION + '</p></div></div>' +
+  body.innerHTML = '<div class="ph"><div><h1>Pengaturan</h1><p>Gastudio Project, versi ' + APP_VERSION + '</p></div></div>' +
     '<div class="split">' +
     '<div class="card"><h3>Tampilan</h3><p class="small">Tema gelap mengurangi silau di ruangan redup. Berlaku untuk semua menu di perangkat ini saja.</p><div class="thm" role="group" aria-label="Tema">' + [['light', 'Terang'], ['dark', 'Gelap'], ['auto', 'Ikuti perangkat']].map(t => '<button type="button" class="btn ghost sm" data-thm="' + t[0] + '" aria-pressed="' + (JLPTheme.get() === t[0]) + '">' + t[1] + '</button>').join('') + '</div></div>' +
-    '<div class="card"><h3>Nama di perangkat ini</h3><p class="small">Semua perangkat memakai akun yang sama. Nama ini yang tercatat di riwayat aktivitas proyek, jadi jelas siapa mengubah apa.</p><label class="f"><span>Nama</span><input type="text" id="stMe" value="' + esc(who === 'Anggota' ? '' : who) + '" placeholder="mis. Pak Juned, Mandor Budi" autocomplete="name"></label></div>' +
+    '<div class="card"><h3>Nama di perangkat ini</h3><p class="small">Semua perangkat memakai akun yang sama. Nama ini yang tercatat di riwayat aktivitas proyek, jadi jelas siapa mengubah apa.</p><label class="f"><span>Nama</span><input type="text" id="stMe" value="' + esc(who === 'Anggota' ? '' : who) + '" placeholder="mis. Pak Agus, Mandor Budi" autocomplete="name"></label></div>' +
     '<div class="card"><h3>Pasang aplikasi</h3><p class="small">' + (inst ? 'Aplikasi berjalan sebagai aplikasi terpasang.' : 'Pasang agar muncul di layar utama / Dock, tampil layar penuh, dan bisa dipakai offline.') + '</p>' + (inst ? '' : '<div class="row"><button type="button" class="btn" id="stInstall">' + (state.deferredPrompt ? 'Pasang sekarang' : 'Lihat cara memasang') + '</button></div>' + (state.deferredPrompt ? '' : installHelpHTML())) + '</div>' +
     '<div class="card"><h3>Cadangan &amp; pemulihan</h3><p class="small">Satu file mencakup semua data, termasuk data keuangan lama yang tersimpan di perangkat ini.<br>Cadangan terakhir: <b>' + (lb ? lb.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : 'belum pernah') + '</b></p>' +
     '<div class="row"><button type="button" class="btn" id="stBackup">Unduh cadangan</button><label class="btn ghost" style="cursor:pointer">Pulihkan dari file<input type="file" id="stRestore" accept=".json,.txt,.gz,application/json,application/gzip,text/plain" hidden></label></div>' +
@@ -102,7 +102,7 @@ async function renderSettings() {
     '<div class="card"><h3>Pembaruan aplikasi</h3><p class="small">Versi terpasang: <b>' + APP_VERSION + '</b>. Pembaruan diunduh otomatis saat online.</p><div class="row"><button type="button" class="btn ghost sm" id="stUpdate">Periksa pembaruan</button><button type="button" class="btn ghost sm" id="stRefresh">Segarkan &amp; bersihkan cache</button></div><p class="small" style="margin-bottom:0">Membersihkan cache tidak menghapus data Anda.</p></div>' +
     '<details class="dd" style="grid-column:1/-1"' + (syncConfigured() || location.hash.includes('sync') ? ' open' : '') + '><summary>Lanjutan: sinkron antar perangkat dan cadangan cloud</summary><div class="split" style="margin-top:10px">' + syncCardHTML() + gdCardHTML() + odCardHTML() + '</div></details>' +
     '<div class="card"><h3>Hapus semua data</h3><p class="small">Menghapus seluruh data di perangkat ini, termasuk data keuangan lama. Buat cadangan lebih dulu.</p><button type="button" class="btn danger sm" id="stReset">Hapus semua data…</button></div>' +
-    '<div class="card"><h3>Tentang</h3><p class="small" style="margin-bottom:0">Juned Landscape Project memantau proyek lanskap dari <b>Survei</b> (LANDSPACE), penawaran, RAB, sampai opname di <b>Proyek</b> (Taman Kerja), dengan <b>Katalog</b> tanaman dan material (PlantBase). Data tersimpan di perangkat; sinkron antar perangkat bersifat opsional.</p></div>' +
+    '<div class="card"><h3>Tentang</h3><p class="small" style="margin-bottom:0">Gastudio Project memantau proyek lanskap dari <b>Survei</b> (LANDSPACE), penawaran, RAB, sampai opname di <b>Proyek</b> (Taman Kerja), dengan <b>Katalog</b> tanaman dan material (PlantBase). Data tersimpan di perangkat; sinkron antar perangkat bersifat opsional.</p></div>' +
     '</div>';
   bindGmCard(); bindSyncCard(); bindGdCard(); bindOdCard(); bindSpaceBlock(); loadSpaceBox();
   const on = (id, fn) => { const el = $('#' + id); if (el) el.onclick = fn; };

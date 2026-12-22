@@ -1,4 +1,4 @@
-/* Juned Landscape Project - cadangan ke OneDrive (Microsoft Graph, folder khusus aplikasi).
+/* Gastudio Project - cadangan ke OneDrive (Microsoft Graph, folder khusus aplikasi).
    Login: OAuth2 authorization code + PKCE (jenis "Single-page application").
    Izin: Files.ReadWrite.AppFolder (hanya folder Apps/<nama aplikasi>), offline_access, User.Read. */
 'use strict';
