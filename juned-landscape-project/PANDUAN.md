@@ -116,6 +116,10 @@ Aplikasi untuk memantau proyek lanskap dari **Survei, Penawaran, RAB, Opname, sa
 - **Cari cepat.** Tekan Ctrl+K (Cmd+K di Mac) dari menu mana pun, atau tombol *Cari* di menu samping dan Beranda. Mencari proyek, survei, tanaman, dan material sekaligus; Enter membuka hasil pertama.
 - Pemisah titik tengah di keterangan diganti koma sesuai DESIGN.md, termasuk di PDF dan Excel Survei.
 
+**Baru (versi 1.24.0): kirim ke Gemini tanpa kunci API**
+- Di *Foto area*, bagian *Pakai akun Gemini Anda, tanpa kunci API*. Di HP, *Kirim ke Gemini* membagikan foto dan perintah ke aplikasi Gemini. Di komputer, *Salin perintah dan buka Gemini* lalu *Salin foto*, dan tempel keduanya di Gemini.
+- Setelah gambar jadi, salin gambarnya di Gemini lalu tekan *Tempel hasil*. Browser akan meminta izin membaca papan klip pada kali pertama. Bila tidak bisa, simpan gambarnya lalu *Unggah hasil*.
+
 **Baru (versi 1.23.0): nama dan logo baru**
 - Aplikasi sekarang bernama **Gastudio Project** dengan logo gastudio di latar hijau tua. Data dan file cadangan lama tetap bisa dipakai. Aplikasi yang sudah terpasang di HP mungkin perlu dipasang ulang agar ikon dan namanya berganti.
 - Bila login gagal padahal internet lancar, buka supabase.com lalu aktifkan lagi proyeknya (paket gratis dijeda bila lama tidak dipakai).

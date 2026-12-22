@@ -51,7 +51,23 @@ function bbAdd(p, btn) {
 }
 
 /* ---------- Usulan visual lewat aplikasi Gemini (tanpa kunci API) ---------- */
-const vzManual = id => '<details class="nf" style="margin-top:8px"><summary class="m">Tanpa kunci API: buat di aplikasi Gemini</summary><ol class="m" style="margin:8px 0;padding-left:20px"><li>Pilih gaya dan tulis ide di atas, lalu salin perintah dan unduh fotonya.</li><li>Di aplikasi Gemini, lampirkan foto itu, tempel perintah, lalu simpan gambar hasilnya.</li><li>Unggah gambarnya di sini.</li></ol><div class="add" style="margin:0"><button class="g" data-vzcp="' + id + '">Salin perintah</button><button class="g" data-vzdl="' + id + '">Unduh foto</button><input type="file" accept="image/*" id="vzu-' + id + '" aria-label="Gambar hasil dari Gemini"><button data-vzup="' + id + '">Unggah hasil</button></div></details>';
+// HP memakai menu Bagikan; komputer memakai papan klip karena menu Bagikan di sana tidak memuat Gemini.
+const vzTouch = () => matchMedia('(pointer:coarse)').matches && !!navigator.canShare;
+const vzManual = id => {
+  const hp = vzTouch(), b = (a, l, g) => '<button' + (g ? ' class="g"' : '') + ' data-' + a + '="' + id + '">' + l + '</button>';
+  return '<details class="nf" style="margin-top:8px"' + (gemCfg().key ? '' : ' open') + '><summary class="m">Pakai akun Gemini Anda, tanpa kunci API</summary><ol class="m" style="margin:8px 0;padding-left:20px"><li>Pilih gaya dan tulis ide di atas.</li>' +
+    (hp ? '<li>Tekan Kirim ke Gemini, lalu pilih aplikasi Gemini. Bila perintahnya tidak ikut, tempel saja: sudah disalin.</li>' : '<li>Tekan Salin perintah dan buka Gemini, lalu tempel di sana. Kembali ke sini, salin foto, lalu tempel juga.</li>') +
+    '<li>Salin gambar hasilnya di Gemini, lalu tekan Tempel hasil. Bisa juga simpan gambarnya dan unggah.</li></ol><div class="add" style="margin:0 0 8px">' +
+    (hp ? b('vzsh', 'Kirim ke Gemini') : b('vzcp', 'Salin perintah dan buka Gemini') + b('vzci', 'Salin foto')) + b('vzdl', 'Unduh foto', 1) + '</div><div class="add" style="margin:0">' + b('vzps', 'Tempel hasil') +
+    '<input type="file" accept="image/*" id="vzu-' + id + '" aria-label="Gambar hasil dari Gemini">' + b('vzup', 'Unggah hasil', 1) + '</div></details>';
+};
+const vzPrompt = id => GeminiVisual.prompt(gv('vzi-' + id).trim(), gv('vzs-' + id));
+const toPng = u => new Promise((ok, no) => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0); c.toBlob(b => b ? ok(b) : no(new Error('png')), 'image/png'); }; im.onerror = no; im.src = u; });
+function vzSave(p, id, blob, btn) {
+  const a = vzArea(p, id), ide = gv('vzi-' + id).trim(), st = gv('vzs-' + id); btn.disabled = true;
+  return shrink(blob).then(blobUrl).then(u => { p.vz = p.vz || {}; p.vz[id] = (p.vz[id] || []).concat([{ id: Date.now(), u, d: today(), src: a.i, st, ide }]); lg(p, 'Menambah usulan visual: ' + (a.a ? a.a.name : 'Area')); save(); render(); note('Usulan visual ditambahkan.'); })
+    .catch(() => { btn.disabled = false; note('Gambar tidak bisa dibaca. Gunakan JPG atau PNG.'); });
+}
 function vzArea(p, id) {
   const a = ProyekLogic.beforeAfter(S.sph.rec, p.ba).find(x => String(x.id) === id), bf = a ? a.before.filter(x => S.sph.data[x.file]) : [], i = +gv('vzp-' + id) || 0;
   return { a, i, src: bf[i] && S.sph.data[bf[i].file] };
@@ -171,16 +187,29 @@ document.addEventListener('click', e => {
   if (t.id === 'pres' && !((p.pn || {}).a > 0)) return note('Isi nilai penawaran dulu, lalu simpan.');
   if (t.id === 'pres') return dlg('Lembar presentasi klien', [{ m: 'Berisi foto sekarang, usulan visual terakhir tiap area, lingkup pekerjaan, dan nilai penawaran. Harga per item tidak ditampilkan. Pilih "Simpan sebagai PDF" di dialog cetak, lalu kirim lewat WhatsApp.' }, { l: 'Nama perusahaan Anda', v: S.cfg.co || '' }], v => { setCo(v[v.length - 1].trim()); presentation(p).catch(() => note('Lembar presentasi gagal dibuat. Coba lagi.')); }, 'Buat PDF');
   if (t.id === 'bast') return beritaAcara(p);
+  if (d = on('vzsh')) {
+    const a = vzArea(p, d), txt = vzPrompt(d); if (!a.src) return note('Foto survei belum termuat. Tunggu sebentar lalu coba lagi.');
+    const data = { text: txt, files: [new File([d2b(a.src)], 'foto.jpg', { type: 'image/jpeg' })] };
+    if (!navigator.canShare(data)) return note('Browser ini belum bisa membagikan foto. Unduh foto, lalu lampirkan di Gemini.');
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});   // sebagian aplikasi membuang teks bila ada foto
+    navigator.share(data).catch(er => { if (!er || er.name !== 'AbortError') note('Berbagi gagal. Unduh foto, lalu lampirkan di Gemini.'); }); return;
+  }
   if (d = on('vzcp')) {
-    const txt = GeminiVisual.prompt(gv('vzi-' + d).trim(), gv('vzs-' + d));
-    navigator.clipboard.writeText(txt).then(() => note('Perintah disalin. Tempel di aplikasi Gemini.')).catch(() => dlg('Salin perintah ini', [{ m: txt }], () => {}, 'Selesai')); return;
+    const txt = vzPrompt(d), open = () => window.open('https://gemini.google.com/app', '_blank', 'noopener');
+    navigator.clipboard.writeText(txt).then(open).catch(() => dlg('Salin perintah ini', [{ m: txt }], open, 'Buka Gemini')); return;
+  }
+  if (d = on('vzci')) {
+    const a = vzArea(p, d); if (!a.src) return note('Foto survei belum termuat. Tunggu sebentar lalu coba lagi.');
+    Promise.resolve().then(() => navigator.clipboard.write([new ClipboardItem({ 'image/png': toPng(a.src) })])).then(() => note('Foto disalin. Tempel di Gemini.')).catch(() => note('Foto tidak bisa disalin di browser ini. Pakai Unduh foto.')); return;
+  }
+  if (d = on('vzps')) {
+    Promise.resolve().then(() => navigator.clipboard.read()).then(async its => {
+      for (const it of its) { const ty = it.types.find(x => x.startsWith('image/')); if (ty) return vzSave(p, d, await it.getType(ty), t); }
+      note('Belum ada gambar yang disalin. Salin gambar hasilnya di Gemini dulu.');
+    }).catch(() => note('Papan klip tidak bisa dibaca. Izinkan aksesnya, atau simpan gambarnya lalu Unggah hasil.')); return;
   }
   if (d = on('vzdl')) { const a = vzArea(p, d); if (a.src) JLP.saveBlob(d2b(a.src), 'foto-' + (a.a.name || 'area').replace(/[^\w ]+/g, '').trim() + '.jpg'); return; }
-  if (d = on('vzup')) {
-    const f = document.getElementById('vzu-' + d).files[0], a = vzArea(p, d), ide = gv('vzi-' + d).trim(), st = gv('vzs-' + d); if (!f) { note('Pilih gambar hasil dari Gemini dulu.'); return; }
-    t.disabled = true;
-    shrink(f).then(blobUrl).then(u => { p.vz = p.vz || {}; p.vz[d] = (p.vz[d] || []).concat([{ id: Date.now(), u, d: today(), src: a.i, st, ide }]); done('Mengunggah usulan visual: ' + (a.a ? a.a.name : 'Area')); }).catch(() => { t.disabled = false; note('Gambar tidak bisa dibaca. Gunakan JPG atau PNG.'); }); return;
-  }
+  if (d = on('vzup')) { const f = document.getElementById('vzu-' + d).files[0]; if (!f) return note('Pilih gambar hasil dari Gemini dulu.'); vzSave(p, d, f, t); return; }
   if (d = on('tmp')) { const b = Date.now(); p.tm = TMP[d].map((x, i) => ({ id: b + i, n: x[0], pc: x[1], at: x[2] })); return done('Mengatur termin pembayaran'); }
   if (t.id === 'tmadd') { p.tm.push({ id: Date.now(), n: 'Termin ' + (p.tm.length + 1), pc: 0, at: 100 }); return done(); }
   if (d = on('tmb')) return tmBill(p, d);
