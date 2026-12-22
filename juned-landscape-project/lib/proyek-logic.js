@@ -152,5 +152,95 @@
     return { start: ds(s0), end: ds(s1), plan, actual: progPoints(p.pgh), planToday: ISO.test(today || "") ? planAt(dn(today) + 1) : null, at: d => planAt(dn(d) + 1) };
   }
 
-  root.ProyekLogic = { progSnap, progPoints, sCurve, beforeAfter, templateFrom, fromTemplate, tasksFromPack, addRevision, syncRevStatus, changedSinceSent, contractValue, syncCco, svDrift, matchCatalog };
+  // ---------- Bibit, termin, belanja, laba, garansi ----------
+  const pos = v => { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : 0; };
+  // Rumus sama dengan kalkulator tanam di Katalog (pola segitiga lebih rapat).
+  function plantCount(area, spacingCm, { tri = false, extra = 0 } = {}) {
+    const a = pos(area), s = pos(spacingCm); if (!a || !s) return 0;
+    const base = Math.ceil(a / ((s / 100) ** 2 * (tri ? 0.8660254 : 1)) - 1e-9);
+    return Math.ceil(base * (1 + pos(extra) / 100) - 1e-9);
+  }
+
+  // Termin: { id, n, pc: persen kontrak, at: progres minimal }. Yang sudah ditagih memakai nilai tagihannya;
+  // sisanya membagi nilai kontrak yang belum ditagih, jadi tambah kurang di tengah jalan ikut terbagi dan total tidak pernah lebih.
+  function terms(p, progress) {
+    const list = (p.tm || []).slice().sort((a, b) => a.at - b.at || a.id - b.id), pn = p.pn || {};
+    const cv = contractValue(p), rab = (p.rab || []).reduce((a, x) => a + x.q * x.h, 0);
+    const base = cv || (pn.st ? pn.a || 0 : rab), open = cv > 0 || (!pn.st && rab > 0);
+    const owner = (p.inv || []).filter(i => i.t === 'owner'), total = list.reduce((a, t) => a + pos(t.pc), 0), ok = Math.abs(total - 100) < 0.01;
+    const invOf = t => owner.find(i => String(i.tm) === String(t.id));
+    const rest = list.filter(t => !invOf(t)), restPc = rest.reduce((a, t) => a + pos(t.pc), 0);
+    const left = Math.max(0, base - owner.reduce((a, i) => a + (i.a || 0), 0)); let used = 0;
+    const rows = list.map(t => {
+      const inv = invOf(t); if (inv) return { ...t, inv, a: inv.a, st: inv.st };
+      let a = !ok ? round(base * pos(t.pc) / 100) : t === rest[rest.length - 1] ? round(left) - used : round(left * pos(t.pc) / (restPc || 1));
+      used += a;
+      return { ...t, a, st: ok && open && a > 0 && progress >= t.at ? 'Bisa ditagih' : 'Menunggu' };
+    });
+    return { rows, total, ok, base, open, can: rows.filter(r => r.st === 'Bisa ditagih').reduce((a, r) => a + r.a, 0) };
+  }
+
+  // Baris penyesuaian memuat overhead dan profit: jangan tampil di dokumen untuk klien.
+  const isAdjust = x => /^Penyesuaian ke nilai penawaran/.test(x.n || '');
+
+  // Sisa belanja per pemasok. Item yang seluruh harganya upah (tarif tukang = harga) dan yang ditandai bukan belanja dilewati.
+  function shopping(p) {
+    const mat = p.mat || [], g = new Map();
+    (p.rab || []).forEach(x => {
+      if ((x.k !== 'Tanaman' && x.k !== 'Material') || x.nb || (x.h > 0 && x.tw === x.h)) return;
+      const got = mat.filter(m => String(m.rab) === String(x.id)), left = Math.round((x.q - got.reduce((a, m) => a + pos(m.q), 0)) * 100) / 100;
+      if (!(left > 0)) return;
+      const last = got.filter(m => m.sup).sort((a, b) => (a.d < b.d ? 1 : -1))[0], sup = String(x.sup || (last && last.sup) || '').trim();
+      const key = sup.toLowerCase(); if (!g.has(key)) g.set(key, { sup, items: [] });
+      g.get(key).items.push({ id: x.id, n: x.n, u: x.u, left });
+    });
+    return [...g.values()].sort((a, b) => !a.sup - !b.sup || a.sup.localeCompare(b.sup));
+  }
+
+  // Biaya yang benar-benar tercatat. wage = upah selesai menurut opname; tagihan tukang bisa lebih besar (upah harian), jadi ambil yang terbesar.
+  function costs(p, wage) {
+    const sum = (a, fn) => (a || []).reduce((t, x) => t + (fn(x) || 0), 0);
+    const mat = sum(p.mat, m => pos(m.q) * pos(m.h)), other = sum(p.inv, i => i.t === 'lain' && i.a);
+    const upah = Math.max(wage || 0, sum(p.inv, i => i.t === 'tukang' && i.a));
+    const dead = sum(p.dead, d => d.by === 'Kami' && d.st === 'Diganti' && pos(d.q) * pos(d.h));
+    return { mat, upah, other, dead, total: mat + upah + other + dead, noPrice: (p.mat || []).filter(m => !pos(m.h)).length };
+  }
+
+  const addDays = (d, n) => ds(dn(d) + n);
+  function addMonths(d, n) {
+    const [y, m, day] = d.split('-').map(Number), last = new Date(Date.UTC(y, m + n, 0)).getUTCDate();
+    return new Date(Date.UTC(y, m - 1 + n, Math.min(day, last))).toISOString().slice(0, 10);
+  }
+  // gr = { d: serah terima, cm: bulan perawatan, gm: bulan garansi, iv: jarak kunjungan (hari) }
+  function care(p) {
+    const g = p.gr; if (!g || !ISO.test(g.d || '')) return null;
+    const careEnd = addMonths(g.d, pos(g.cm)), warEnd = addMonths(g.d, pos(g.gm));
+    const last = (p.care || []).map(v => v.d).filter(d => ISO.test(d || '') && d >= g.d).sort().pop() || g.d;
+    const nx = addDays(last, pos(g.iv) || 14);
+    return { careEnd, warEnd, next: pos(g.cm) && nx <= careEnd ? nx : null };
+  }
+
+  function reminders(p, today) {
+    const out = [], add = (t, v, w) => out.push({ t, v, w: w ? 1 : 0 }), ago = d => dn(today) - dn(d), pn = p.pn || {};
+    if (pn.st === 'Dikirim') {
+      const rv = pn.rev && pn.rev[pn.rev.length - 1], sent = (rv && rv.d) || pn.sent;
+      if (ISO.test(pn.u || '') && pn.u < today) add('Masa berlaku penawaran habis', 'pn', 1);
+      else if (ISO.test(sent || '') && ago(sent) >= 3) add('Penawaran belum dijawab ' + ago(sent) + ' hari', 'pn');
+    }
+    (p.inv || []).forEach(i => {
+      if (i.t !== 'owner' || i.st === 'Dibayar' || !ISO.test(i.jt || '')) return;
+      const n = ago(i.jt), nm = 'Tagihan ' + (i.n || 'owner');
+      if (n > 0) add(nm + ' lewat jatuh tempo ' + n + ' hari', 'op', 1); else if (n >= -3) add(nm + ' jatuh tempo ' + (n ? -n + ' hari lagi' : 'hari ini'), 'op');
+    });
+    const lt = (p.tasks || []).filter(t => t.s < 2 && t.b && t.b < today).length; if (lt) add(lt + ' tugas terlambat', 'board', 1);
+    const c = care(p);
+    if (c) {
+      if (c.next && c.next <= today) add('Jadwal kunjungan perawatan ' + (c.next === today ? 'hari ini' : 'terlewat ' + ago(c.next) + ' hari'), 'gar', c.next < today);
+      const l = -ago(c.warEnd); if (l >= 0 && l <= 14 && c.warEnd > p.gr.d) add('Garansi tanaman berakhir ' + (l ? l + ' hari lagi' : 'hari ini'), 'gar');
+      const dead = (p.dead || []).filter(d => d.st !== 'Diganti').length; if (dead) add(dead + ' catatan tanaman mati belum diganti', 'gar', 1);
+    }
+    return out;
+  }
+
+  root.ProyekLogic = { plantCount, terms, isAdjust, shopping, costs, care, addMonths, reminders, progSnap, progPoints, sCurve, beforeAfter, templateFrom, fromTemplate, tasksFromPack, addRevision, syncRevStatus, changedSinceSent, contractValue, syncCco, svDrift, matchCatalog };
 })(typeof window !== 'undefined' ? window : globalThis);

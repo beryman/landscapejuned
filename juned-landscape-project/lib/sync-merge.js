@@ -2,7 +2,7 @@
    Bagian yang diubah di satu sisi diambil; bila sisi yang sama bentrok, lokal menang dan nilai lain dicatat. */
 (function (root) {
   'use strict';
-  const SECTION = { tasks: 'Tugas', rab: 'RAB', inv: 'Tagihan', rep: 'Laporan', mat: 'Material', vol: 'Volume', wk: 'Tukang', docs: 'Dokumen', sop: 'SOP', msgs: 'Chat', pn: 'Penawaran', att: 'Absen', areas: 'Area', fields: 'Bidang', items: 'Item', materials: 'Material' };
+  const SECTION = { tasks: 'Tugas', rab: 'RAB', inv: 'Tagihan', rep: 'Laporan', mat: 'Material', vol: 'Volume', wk: 'Tukang', docs: 'Dokumen', sop: 'SOP', msgs: 'Chat', pn: 'Penawaran', att: 'Absen', tm: 'Termin', care: 'Kunjungan', dead: 'Tanaman mati', gr: 'Garansi', bast: 'Berita acara', areas: 'Area', fields: 'Bidang', items: 'Item', materials: 'Material' };
   const FIELD = { q: 'jumlah', h: 'harga', u: 'satuan', n: 'nama', st: 'status', no: 'nomor', name: 'nama', client: 'klien', who: 'penanggung jawab', priceMaterial: 'harga material', priceLabor: 'harga upah' };
   const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
   const hasId = v => isObj(v) && v.id != null;

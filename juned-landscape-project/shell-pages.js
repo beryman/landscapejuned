@@ -54,7 +54,13 @@ async function renderHome() {
     h += '<div class="pipe" role="group" aria-label="Saring proyek per tahap">' + STAGES.map((n, i) =>
       '<button type="button" class="' + (homeStage === i ? 'on' : '') + '" aria-pressed="' + (homeStage === i) + '" ' + act(() => { homeStage = homeStage === i ? null : i; renderHome(); }) + '><b>' + counts[i] + '</b><span>' + n + '</span></button>').join('') + '</div>';
 
-    const todo = all.filter(p => p.nu).filter(p => homeStage === null || p.stg === homeStage);
+    const inStage = p => homeStage === null || p.stg === homeStage, today = todayISO(), rec = new Map(tk.projects.map(p => [String(p.id), p]));
+    const rem = all.filter(inStage).flatMap(p => ProyekLogic.reminders(rec.get(String(p.id)) || {}, today).map(r => ({ ...r, p }))).sort((a, b) => b.w - a.w);
+    if (rem.length) h += '<div class="sec">Pengingat</div><div class="list">' + rem.slice(0, 8).map(r =>
+      '<button type="button" class="item ' + (r.w ? 'warn' : '') + '" ' + act(open(r.p.id, r.v)) + '><span class="tag">' + STAGES[r.p.stg] + '</span><div><b>' + esc(r.t) + '</b><small>' + esc(r.p.name) + (r.p.client ? ', ' + esc(r.p.client) : '') + '</small></div><span class="go" aria-hidden="true">›</span></button>').join('') + '</div>' +
+      (rem.length > 8 ? '<div class="small" style="margin-top:8px">dan ' + (rem.length - 8) + ' pengingat lainnya.</div>' : '');
+    // tagihan tetap tampil di kedua daftar: pengingatnya soal jatuh tempo, tindakannya soal nilai yang bisa ditagih
+    const todo = all.filter(p => p.nu && inStage(p) && (p.nv === 'op' || !rem.some(r => r.p === p && r.v === p.nv)));
     h += '<div class="sec">Perlu tindakan</div>';
     h += todo.length ? '<div class="list">' + todo.slice(0, 8).map(p =>
       '<button type="button" class="item ' + (p.nw ? 'warn' : '') + '" ' + act(open(p.id, p.nv)) + '><span class="tag">' + STAGES[p.stg] + '</span><div><b>' + esc(p.nx) + '</b><small>' + esc(p.name) + (p.client ? ', ' + esc(p.client) : '') + '</small></div><span class="go" aria-hidden="true">›</span></button>').join('') + '</div>' +

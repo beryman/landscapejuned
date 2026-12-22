@@ -30,8 +30,8 @@ async function pickCatalog(opts = {}) {
     };
     function collect() {
       const items = [];
-      pb.plants.forEach(p => { const n = num(qty.get('p:' + p.id)); if (n > 0) items.push({ n: p.local || p.name, k: 'Tanaman', q: round2(n), u: p.unit || 'unit', h: num(p.price) }); });
-      pb.materials.forEach(x => { const n = num(qty.get('m:' + x.id)); if (n > 0) items.push(matItem(x.name, x.spec, x.unit, n, x.price, x.waste, x.labor)); });
+      pb.plants.forEach(p => { const n = num(qty.get('p:' + p.id)); if (n > 0) items.push({ n: p.local || p.name, k: 'Tanaman', q: round2(n), u: p.unit || 'unit', h: num(p.price), sup: p.supplier || '' }); });
+      pb.materials.forEach(x => { const n = num(qty.get('m:' + x.id)); if (n > 0) items.push({ ...matItem(x.name, x.spec, x.unit, n, x.price, x.waste, x.labor), sup: x.supplier || '' }); });
       const r = pb.rabs.find(z => String(z.id) === String(rabSel));
       if (r) {
         r.items.forEach(i => { if (num(i.qty) > 0) items.push(matItem(i.name || i.description, i.spec, i.unit, i.qty, i.price, i.waste, i.labor)); });
@@ -156,6 +156,19 @@ async function applyCatalogPrices(id, list) {
   return n;
 }
 
+// Luas bidang survei dan tanaman katalog untuk Hitung bibit di Proyek.
+async function plantData(sid) {
+  const [rec, pb] = await Promise.all([sid ? readSurvey(sid) : null, readPB()]), fields = [];
+  ((rec && rec.areas) || []).forEach(a => (a.fields || []).forEach(f => { const v = f.sign < 0 ? 0 : SurveiCalc.areaOf(f); if (v > 0) fields.push({ n: [a.name, f.name].filter(Boolean).join(', '), a: round2(v) }); }));
+  const plants = pb.plants.map(p => ({ n: p.local || p.name, s: num(p.spacing), h: num(p.price), u: p.unit || 'unit', sup: p.supplier || '' })).sort((a, b) => a.n.localeCompare(b.n));
+  return { fields, plants };
+}
+async function addSurveyItem(id, x) {
+  const rec = await readSurvey(id); if (!rec || !rec.rab || !Array.isArray(rec.rab.items)) return false;
+  rec.rab.items.push({ id: 'bb' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), description: x.n, unit: x.u, materialId: null, manualVolume: x.q, priceMaterial: x.h, priceLabor: 0, included: true, note: 'Dari hitung bibit' });
+  await writeSurvey(rec); return true;
+}
+
 function openSurvey(info) { state.sv = info || null; return go('survei'); }
 // Bentuk minimal yang diterima Survei; daftar material dan RAB bawaan diisi oleh Survei sendiri.
 async function createSurvey({ name, client, pack }) {
@@ -274,7 +287,7 @@ window.JLPShell = {
   moduleReady(win) { Object.keys(MODS).forEach(n => { const m = MODS[n]; if (m.frame && m.frame.contentWindow === win && m.resolve) m.resolve(win); }); },
   async listProjects() { await flushFrame('proyek'); const p = await kvJSON('tamankerja:v1', []); return (Array.isArray(p) ? p : []).map(x => ({ id: x.id, name: x.name, par: x.par || 0 })); },
   localChanged(k) { if (Object.values(SK).includes(k) || String(k).indexOf('landspace:') === 0) syncKick(4000); },
-  pickCatalog, listSurveys, surveyPhotos, openSurvey, createSurvey, setSurveyAgreed, catalogPrices, applyCatalogPrices, go, toast
+  pickCatalog, listSurveys, surveyPhotos, plantData, addSurveyItem, openSurvey, createSurvey, setSurveyAgreed, catalogPrices, applyCatalogPrices, go, toast
 };
 
 async function boot() {

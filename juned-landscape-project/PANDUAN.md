@@ -116,6 +116,17 @@ Aplikasi untuk memantau proyek lanskap dari **Survei, Penawaran, RAB, Opname, sa
 - **Cari cepat.** Tekan Ctrl+K (Cmd+K di Mac) dari menu mana pun, atau tombol *Cari* di menu samping dan Beranda. Mencari proyek, survei, tanaman, dan material sekaligus; Enter membuka hasil pertama.
 - Pemisah titik tengah di keterangan diganti koma sesuai DESIGN.md, termasuk di PDF dan Excel Survei.
 
+**Baru (versi 1.22.0): penawaran, penagihan, laba, dan perawatan**
+- **Hitung bibit.** Tombol di tab *Survei* dan *RAB*: luas bidang survei dibagi jarak tanam di Katalog, ditambah cadangan. Selama penawaran belum disetujui, hasilnya masuk ke RAB survei supaya ikut ke penawaran; sesudahnya langsung ke RAB proyek.
+- **Usulan visual tanpa kunci API.** Di *Foto area*, buka *Tanpa kunci API: buat di aplikasi Gemini*: salin perintah, unduh foto, buat gambarnya di aplikasi Gemini milik Anda, lalu unggah hasilnya. Gambar itu ikut tercetak di PDF klien.
+- **Lembar presentasi.** Tombol di tab *Penawaran*: foto sekarang, usulan visual terakhir tiap area, lingkup pekerjaan, nilai penawaran, dan termin dalam satu PDF. Harga per item tidak ditampilkan.
+- **Termin pembayaran.** Di tab *Opname*, pilih 30/40/30 atau 50/50 lalu ubah sesuai kesepakatan. *Tagih* aktif saat penawaran disetujui dan progresnya tercapai. Nilai termin yang belum ditagih dihitung dari sisa kontrak, jadi tagihan lama dan tambah kurang ikut diperhitungkan.
+- **Berita acara (PDF).** Di tab *Opname*: volume terpasang, progres, nilai, dan kolom tanda tangan dua pihak.
+- **Pengingat di Beranda.** Penawaran belum dijawab 3 hari atau lewat masa berlaku, tugas terlambat, tagihan mendekati atau lewat jatuh tempo, kunjungan perawatan, dan garansi yang akan berakhir. Muncul saat aplikasi dibuka, bukan notifikasi HP. Tagihan lama belum punya tanggal jatuh tempo; isi lewat *Edit* di Catatan tagihan.
+- **Laba.** Tab *Laba* tiap proyek dan tabel ringkas di daftar Proyek. Agar benar, isi *Harga beli satuan* di setiap surat jalan (tab *Material*) dan catat transport atau sewa alat sebagai *Biaya lain* di Catatan tagihan. Pengiriman tanpa harga beli diberi peringatan.
+- **Belanja sisa per pemasok.** Di tab *Material*: kebutuhan RAB dikurangi yang sudah terkirim, siap dikirim lewat WhatsApp. Item yang tidak perlu dibeli bisa ditandai *Bukan belanja*.
+- **Perawatan.** Tab baru setelah serah terima: jadwal kunjungan, masa garansi, serta tanaman mati dan siapa yang menanggung biayanya.
+
 **Perbaikan (versi 1.21.1): usulan visual**
 - Usulan visual tidak lagi langsung menyebut kunci "tidak valid" bila Google hanya menolak satu model gambar. Aplikasi kini menanyakan model gambar yang tersedia untuk kunci Anda, mencoba satu per satu, dan menampilkan pesan asli dari Google bila semuanya gagal.
 - Bila pesannya "belum punya akses ke model pembuat gambar" atau soal kuota, kunci Anda benar tetapi proyek Google-nya belum bisa membuat gambar: aktifkan billing di Google AI Studio untuk proyek kunci itu.
@@ -187,7 +198,7 @@ sync-setup.sql  SINKRON.md  ONEDRIVE.md
 shell-onedrive.js  shell-space.js
 manifest.webmanifest  sw.js  icons/  config.js  shell-gdrive.js  GOOGLE-DRIVE.md
 lib/ (kv.js, common.js, survei-calc.js, sync-merge.js, proyek-logic.js, gemini-plant.js, katalog-logic.js, gdrive-backup.js, login-logic.js, sketsa-field.js, embed.css, xlsx)
-apps/ proyek.html  tanaman.html  sketsa/ (tool sketsa)  survei/ (aplikasi Flutter web)
+apps/ proyek.html  proyek-fitur.js  tanaman.html  sketsa/ (tool sketsa)  survei/ (aplikasi Flutter web)
 test/ survei-calc, sync-merge, proyek-logic, gemini-plant, katalog-logic, login-logic, sketsa-field, gdrive-backup (*.test.js, jalankan dengan node)  sync-two-devices.js dan sync-scenarios.js (uji browser, hanya localhost)
 ```
 

@@ -24,37 +24,37 @@ Arah aplikasi: memantau setiap proyek dari **Survei, Penawaran, RAB, Opname, sam
 
 ### 2. Cara kerja
 5. ~~Revisi penawaran.~~ **Selesai di versi 1.7.0.**
-6. **Termin pembayaran.** Atur termin di awal (misalnya DP 30%, 40%, 30%) dan picu pengingat tagih saat progres tercapai.
+6. ~~Termin pembayaran.~~ **Selesai di versi 1.22.0** (tab Opname).
 7. ~~Pekerjaan tambah kurang (CCO).~~ **Selesai di versi 1.7.0**, termasuk peringatan saat survei berubah setelah RAB dibuat dan nilai nego ke PDF dan Excel.
 8. ~~Harga Survei dari Katalog.~~ **Selesai di versi 1.7.0** (pencocokan per nama, yang ragu dilewati).
-9. **Berita acara opname.** PDF per termin yang siap ditandatangani owner.
+9. ~~Berita acara opname.~~ **Selesai di versi 1.22.0**.
 
 ### 3. Lapangan dan kepraktisan
 10. ~~Laporan harian 30 detik.~~ **Selesai di versi 1.7.0** (Laporan cepat, volume langsung masuk opname). Paket pekerjaan satu ketukan di Papan juga selesai.
 11. ~~Foto sebelum dan sesudah per area.~~ **Selesai di versi 1.17.0**, bersama template proyek dan riwayat harga Katalog.
 11b. **Pembaruan langsung antar perangkat (belum dikerjakan).** Orang yang sedang membuka Proyek masih harus menekan *Terapkan*. Menyegarkan modul tanpa memuat ulang berisiko menghapus isian yang sedang diketik, jadi perlu dikerjakan hati-hati.
 11c. **Survei batu alam dan tekstur: kebutuhan bahan dan keterangan per bidang.** Angka per m² dan paketnya sudah ada, tetapi pilihan jenis batu, pola pasang, dan kondisi dinding per bidang belum.
-12. **Pengingat otomatis:** penawaran belum dijawab 3 hari, tugas terlambat, sesi OneDrive habis.
+12. ~~Pengingat otomatis di Beranda.~~ **Selesai di versi 1.22.0**. Notifikasi ke HP saat aplikasi tertutup dan sesi OneDrive habis belum.
 13. **Tautan pantau untuk klien.** Halaman baca-saja berisi progres dan foto, tanpa harga internal.
 
 ### 4. Efektivitas dan laporan
-14. **Laba per proyek:** nilai kontrak dikurangi material terkirim dan upah.
+14. ~~Laba per proyek.~~ **Selesai di versi 1.22.0**, perlu harga beli di surat jalan.
 15. **Rasio menang penawaran** dan rata-rata lama tiap tahap, untuk melihat di mana proyek sering tertahan.
-16. **Perbandingan RAB dan realisasi** per jenis pekerjaan, untuk memperbaiki harga penawaran berikutnya.
+16. ~~Perbandingan RAB dan realisasi.~~ **Selesai di versi 1.22.0** per item. Rangkuman lintas proyek per jenis pekerjaan belum.
 
 ### 5. Teknis
 17. ~~Satukan Survei ke Proyek.~~ **Selesai di versi 1.6.0.** Sisa istilah Inggris kecil: Undo, Redo, Reset, dan nama sheet Excel "Data Survey".
 18. **Satu nomor versi**, dan uji otomatis alur utama sebelum rilis.
 
 ### 6. Usulan Desember 2026
-19. **Kebutuhan bibit otomatis.** Luas area Survei dibagi jarak tanam di Katalog menjadi jumlah bibit per jenis, langsung ke RAB.
-20. **Daftar belanja sisa.** Kebutuhan material di RAB dikurangi yang sudah terkirim, per supplier.
+19. ~~Kebutuhan bibit otomatis.~~ **Selesai di versi 1.22.0**.
+20. ~~Daftar belanja sisa.~~ **Selesai di versi 1.22.0** (tab Material).
 21. ~~Kurva S rencana dan realisasi.~~ **Selesai di versi 1.19.0** (tab Opname).
-22. **Masa pemeliharaan dan garansi tanaman.** Jadwal siram dan pupuk setelah serah terima, catatan tanaman mati selama garansi dan biaya penggantinya.
+22. ~~Masa pemeliharaan dan garansi tanaman.~~ **Selesai di versi 1.22.0** (tab Perawatan).
 23. ~~Cari cepat (Ctrl+K).~~ **Selesai di versi 1.19.0**, bersama perapian pemisah titik tengah sesuai DESIGN.md.
 
 24. ~~Bantuan lapangan Survei (sesi foto bersudut, GPS, daftar periksa, eksisting bongkar ke RAB, dikte suara).~~ **Selesai di versi 1.20.0.** Belum diuji di HP sungguhan: kamera, izin lokasi, dan mikrofon.
-25. **Lembar presentasi untuk klien.** Satu halaman berisi foto kondisi sekarang, sketsa usulan, dan ringkasan biaya, siap dikirim lewat WhatsApp.
+25. ~~Lembar presentasi untuk klien.~~ **Selesai di versi 1.22.0** (tab Penawaran).
 26. **Sketsa di atas foto.** Gambar batas taman atau jalur di atas foto lokasi; luasnya memakai kalibrasi yang sudah ada.
 
 ## Keputusan yang menunggu pemilik

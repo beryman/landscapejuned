@@ -202,4 +202,56 @@ t("kurva S: rencana mengikuti tanggal tugas terkait, item tanpa tugas sepanjang 
   const all = L.sCurve({ tasks: p.tasks, rab: [{ q: 1, h: 100 }] }, "2026-01-10");
   assert.strictEqual(all.planToday, 50);
 });
+
+t('bibit: luas dibagi jarak tanam, pola segitiga lebih rapat, cadangan dibulatkan ke atas', () => {
+  assert.strictEqual(L.plantCount(10, 50), 40);
+  assert.strictEqual(L.plantCount(10, 50, { extra: 5 }), 42);
+  assert.strictEqual(L.plantCount(10, 50, { tri: true }), 47);
+  assert.strictEqual(L.plantCount(0.27, 30), 3);
+  assert.strictEqual(L.plantCount(10, 0), 0);
+  assert.strictEqual(L.plantCount('', 50), 0);
+});
+
+t('termin: jumlahnya pas dengan kontrak, tidak bisa ditagih sebelum disetujui atau sebelum progres', () => {
+  const tm = [{ id: 1, n: 'DP', pc: 30, at: 0 }, { id: 2, n: 'T2', pc: 40, at: 50 }, { id: 3, n: 'Lunas', pc: 30, at: 100 }];
+  const p = { tm, pn: { st: 'Disetujui', a: 1000001 } };
+  let r = L.terms(p, 0);
+  assert.strictEqual(r.rows.reduce((a, x) => a + x.a, 0), 1000001);
+  assert.deepStrictEqual(r.rows.map(x => x.st), ['Bisa ditagih', 'Menunggu', 'Menunggu']);
+  assert.strictEqual(r.can, 300000);
+  assert.strictEqual(L.terms({ tm, pn: { st: 'Dikirim', a: 1000 } }, 100).can, 0);
+  p.inv = [{ id: 'tm1', t: 'owner', tm: 1, a: 300000, st: 'Dibayar' }];
+  p.cco = [{ id: 9, a: 700000, st: 'Disetujui' }];   // tambahan setelah DP: terbagi ke sisa termin
+  r = L.terms(p, 60);
+  assert.strictEqual(r.rows[0].st, 'Dibayar');
+  assert.strictEqual(r.rows.reduce((a, x) => a + x.a, 0), 1700001);
+  assert.strictEqual(r.can, r.rows[1].a);
+  assert.strictEqual(L.terms({ tm: tm.slice(0, 2), pn: p.pn }, 100).can, 0, 'persen belum 100: tidak bisa ditagih');
+  assert.strictEqual(L.terms({ tm, pn: p.pn, inv: [{ t: 'owner', a: 5000000, st: 'Ditagih' }] }, 100).can, 0, 'tidak menagih melebihi kontrak');
+});
+
+t('belanja sisa: per pemasok, dikurangi yang terkirim, tanpa upah dan jasa', () => {
+  const p = { rab: [{ id: 1, n: 'Pucuk merah', k: 'Tanaman', q: 40, u: 'pot', h: 5, sup: 'Nursery A' }, { id: 2, n: 'Batu', k: 'Material', q: 10, u: 'm2', h: 9 },
+    { id: 3, n: 'Tukang', k: 'Upah', q: 1, h: 9 }, { id: 4, n: 'Bongkar', k: 'Material', q: 2, h: 50, tw: 50 }, { id: 5, n: 'Pasir', k: 'Material', q: 3, h: 1, nb: 1 }, { id: 6, n: 'Pot', k: 'Material', q: 1, h: 1 }],
+    mat: [{ rab: '1', q: 15, d: '2026-01-01' }, { rab: '2', q: 4, sup: 'Toko B', d: '2026-01-02' }, { rab: '6', q: 1, d: '2026-01-02' }] };
+  assert.deepStrictEqual(L.shopping(p).map(g => [g.sup, g.items.map(i => i.n + ':' + i.left).join()]), [['Nursery A', 'Pucuk merah:25'], ['Toko B', 'Batu:6']]);
+});
+
+t('biaya: harga beli kosong dihitung sebagai belum lengkap, garansi hanya yang ditanggung sendiri', () => {
+  const c = L.costs({ mat: [{ q: 2, h: 100 }, { q: 5 }], inv: [{ t: 'tukang', a: 300 }, { t: 'lain', a: 50 }, { t: 'owner', a: 999 }],
+    dead: [{ q: 2, h: 10, by: 'Kami', st: 'Diganti' }, { q: 9, h: 10, by: 'Supplier', st: 'Diganti' }, { q: 9, h: 10, by: 'Kami', st: 'Belum' }] }, 250);
+  assert.deepStrictEqual(c, { mat: 200, upah: 300, other: 50, dead: 20, total: 570, noPrice: 1 });
+});
+
+t('perawatan dan pengingat', () => {
+  assert.strictEqual(L.addMonths('2026-01-31', 1), '2026-02-28');
+  assert.strictEqual(L.addMonths('2026-11-15', 3), '2027-02-15');
+  const p = { gr: { d: '2026-01-01', cm: 3, gm: 1, iv: 14 }, care: [{ d: '2026-01-10' }], dead: [{ st: 'Belum' }] };
+  assert.strictEqual(L.care(p).next, '2026-01-24');
+  assert.deepStrictEqual(L.reminders(p, '2026-01-26').map(r => r.t), ['Jadwal kunjungan perawatan terlewat 2 hari', 'Garansi tanaman berakhir 6 hari lagi', '1 catatan tanaman mati belum diganti']);
+  assert.strictEqual(L.care({ ...p, care: [{ d: '2026-03-25' }] }).next, null, 'lewat masa perawatan');
+  const q = { pn: { st: 'Dikirim', sent: '2026-01-01', u: '2026-02-01' }, tasks: [{ s: 1, b: '2026-01-02' }], inv: [{ t: 'owner', n: 'DP', st: 'Ditagih', jt: '2026-01-03' }, { t: 'owner', n: 'T2', st: 'Ditagih', jt: '2026-01-07' }, { t: 'owner', st: 'Dibayar', jt: '2026-01-01' }, { t: 'owner', st: 'Ditagih' }] };
+  assert.deepStrictEqual(L.reminders(q, '2026-01-05').map(r => r.t), ['Penawaran belum dijawab 4 hari', 'Tagihan DP lewat jatuh tempo 2 hari', 'Tagihan T2 jatuh tempo 2 hari lagi', '1 tugas terlambat']);
+  assert.deepStrictEqual(L.reminders({}, '2026-01-05'), []);
+});
 console.log('proyek-logic OK');
