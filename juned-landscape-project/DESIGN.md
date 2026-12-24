@@ -54,6 +54,10 @@ Survei memakai **Roboto bawaan Flutter**. Alasannya: ikut terbundel di aplikasi 
 - Tidak ada ikon hiasan di kartu angka dan kartu proyek; keadaan kosong memakai satu ikon polos tanpa kotak. Ikon dipakai untuk aksi (tombol) dan status (galat).
 - Kepadatan HP (lebar < 600 px): huruf 92%, kontrol kompak, bilah menu 58 px. Baris tabel desktop 44 px agar area ketuk tidak sempit. Di Kalkulasi pengguna boleh memilih baris Rapat (34 px, untuk mouse) atau Lega (54 px); bawaannya tetap 44 px.
 
+## Dokumen PDF
+
+Selalu kertas putih, juga saat tema gelap. Dua template dengan isi yang sama: **Studio** (satu blok hijau di kepala halaman pertama, judul bagian hijau) dan **Surat resmi** (kop surat dengan garis hijau, judul hitam). Tabel hanya memakai garis mendatar tipis. Tanda Gastudio tampil hanya bila nama usaha dan logo belum diisi. Kode: `apps/proyek-fitur.js` (`docHtml`) dan `lib/io/pdf_export.dart` di sumber Survei.
+
 ## Aturan teks
 
 - Tanpa em dash. Gunakan koma, titik dua, titik, atau tanda kurung. Nilai kosong ditulis `-`. Dijaga uji `test/design_rules_test.dart`.

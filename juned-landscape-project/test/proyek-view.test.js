@@ -27,4 +27,12 @@ assert.ok(!/overhead|profit/i.test(wa.waRab(P) + wa.waOp(P)), 'rincian margin ti
 assert.ok(wa.waOp(P).includes('4,5 / 42,56 m² (62,5%)'), 'angka opname');
 assert.ok(wa.waPn(P).includes('Berlaku sampai: tgl 2027-01-10') && wa.waPn(P).includes('Dikirim dari Gastudio Project'), 'penawaran');
 S.cfg.co = 'CV Contoh'; assert.ok(wa.waPn(P).includes('Dikirim dari CV Contoh'), 'nama usaha dipakai');
+// Kepala dokumen: dua template, identitas usaha, dan teks pengguna di-escape.
+const fit = fs.readFileSync(path.join(__dirname, '../apps/proyek-fitur.js'), 'utf8'), esc = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const S2 = { cfg: {} }, html2 = new Function('S', 'E', 'sender', 'document', 'saveCfg', 'opts', fit.slice(fit.indexOf('const TPL ='), fit.indexOf('const doc = (')) + 'return { docHtml, tplOf, setTpl }')(S2, esc, () => 'CV <Contoh>', { addEventListener() {} }, () => {}, () => '');
+const O = { jenis: 'Laporan', judul: 'Taman <b>', info: [['Klien', ''], ['Nomor', '1']] }, U = { co: 'CV', ad: 'Jl. A', logo: '' };
+assert.ok(html2.docHtml('wk', O, '', U).includes('<h1>Taman &lt;b></h1>') && html2.docHtml('bast', O, '', U).includes('<h1>Laporan</h1>'), 'susunan judul per template');
+assert.ok(!html2.docHtml('wk', O, '', U).includes('mark-') && html2.docHtml('wk', O, '', { co: '', ad: '', logo: '' }).includes('mark-cream.png'), 'tanda Gastudio hanya tanpa nama usaha');
+assert.ok(!html2.docHtml('wk', O, '', U).includes('Klien') && html2.docHtml('wk', O, '', U).includes('CV &lt;Contoh>'), 'info kosong dilewati, nama di-escape');
+html2.setTpl('wk', 'surat'); html2.setTpl('wk', 'ngawur'); assert.strictEqual(html2.tplOf('wk'), 'surat', 'pilihan diingat, nilai asing ditolak');
 console.log('proyek-view: ok');

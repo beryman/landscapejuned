@@ -82,16 +82,42 @@ async function renderHome() {
 }
 
 /* ========================== PENGATURAN ========================== */
+// Identitas usaha untuk semua dokumen. Tersimpan di pengaturan Survei (landspace:cfg) yang sudah ikut sinkron; Proyek membacanya juga.
+async function usahaCfg() {
+  const c = await kvJSON('landspace:cfg', null) || {}, logo = c.logoFile ? await kvJSON('landspace:photo:' + c.logoFile, null) : null;
+  return { co: c.company || (await kvJSON('tk:cfg', null) || {}).co || '', ad: c.companyAddress || '', logo: logo ? logo.data : '' };
+}
+let usQ = Promise.resolve();   // antre, supaya dua isian yang disimpan berdekatan tidak saling menimpa
+const saveUsaha = ch => (usQ = usQ.catch(() => {}).then(() => writeUsaha(ch)));
+async function writeUsaha(ch) {
+  await flushFrame('survei'); await flushFrame('proyek');
+  await KV.set('landspace:cfg', JSON.stringify(Object.assign(await kvJSON('landspace:cfg', null) || {}, ch, { id: 'cfg' })));
+  await KV.flush();
+  unloadFrame('survei'); unloadFrame('proyek');   // keduanya menyimpan salinan pengaturan di memori
+  syncKick(1500);
+}
+async function saveLogo(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await loadImg(url), sc = Math.min(1, 480 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(img.naturalWidth * sc)); c.height = Math.max(1, Math.round(img.naturalHeight * sc));
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    const rel = 'branding/logo-' + Date.now() + '.png';
+    await KV.set('landspace:photo:' + rel, JSON.stringify({ id: rel, data: c.toDataURL('image/png') }));
+    await saveUsaha({ logoFile: rel });
+  } finally { URL.revokeObjectURL(url); }
+}
 async function renderSettings() {
   const body = $('#setelanBody');
   const lb = await lastBackupDate();
   let usage = '', persisted = '–';
   try { const e = await navigator.storage.estimate(); usage = (e.usage / 1048576).toFixed(1) + ' MB dari ± ' + (e.quota / 1048576 >= 1024 ? (e.quota / 1073741824).toFixed(1) + ' GB' : Math.round(e.quota / 1048576) + ' MB'); } catch (_) { usage = 'tidak diketahui'; }
   try { persisted = (await navigator.storage.persisted()) ? 'Ya' : 'Belum'; } catch (_) {}
-  const inst = JLP.isStandalone(), who = (await KV.get('tk:me')) || '', gm = await gmCfg();
+  const inst = JLP.isStandalone(), who = (await KV.get('tk:me')) || '', gm = await gmCfg(), us = await usahaCfg();
   body.innerHTML = '<div class="ph"><div><h1>Pengaturan</h1><p>Gastudio Project, versi ' + APP_VERSION + '</p></div></div>' +
     '<div class="split">' +
     '<div class="card"><h3>Tampilan</h3><p class="small">Tema gelap mengurangi silau di ruangan redup. Berlaku untuk semua menu di perangkat ini saja.</p><div class="thm" role="group" aria-label="Tema">' + [['light', 'Terang'], ['dark', 'Gelap'], ['auto', 'Ikuti perangkat']].map(t => '<button type="button" class="btn ghost sm" data-thm="' + t[0] + '" aria-pressed="' + (JLPTheme.get() === t[0]) + '">' + t[1] + '</button>').join('') + '</div></div>' +
+    '<div class="card"><h3>Identitas usaha</h3><p class="small">Tampil di semua PDF dan pesan WhatsApp dari Proyek dan Survei.</p><label class="f"><span>Nama usaha</span><input type="text" id="usCo" value="' + esc(us.co) + '" autocomplete="organization"></label><label class="f"><span>Alamat dan kontak</span><textarea id="usAd" rows="2">' + esc(us.ad) + '</textarea></label><div class="row">' + (us.logo ? '<img src="' + esc(us.logo) + '" alt="Logo usaha" style="height:44px;max-width:140px;object-fit:contain;background:#fff;border-radius:6px">' : '') + '<label class="btn ghost" style="cursor:pointer">' + (us.logo ? 'Ganti logo' : 'Pilih logo') + '<input type="file" id="usLg" accept="image/png,image/jpeg,image/webp" hidden></label>' + (us.logo ? '<button type="button" class="btn ghost" id="usLx">Hapus logo</button>' : '') + '</div></div>' +
     '<div class="card"><h3>Nama di perangkat ini</h3><p class="small">Semua perangkat memakai akun yang sama. Nama ini yang tercatat di riwayat aktivitas proyek, jadi jelas siapa mengubah apa.</p><label class="f"><span>Nama</span><input type="text" id="stMe" value="' + esc(who === 'Anggota' ? '' : who) + '" placeholder="mis. Pak Agus, Mandor Budi" autocomplete="name"></label></div>' +
     '<div class="card"><h3>Pasang aplikasi</h3><p class="small">' + (inst ? 'Aplikasi berjalan sebagai aplikasi terpasang.' : 'Pasang agar muncul di layar utama / Dock, tampil layar penuh, dan bisa dipakai offline.') + '</p>' + (inst ? '' : '<div class="row"><button type="button" class="btn" id="stInstall">' + (state.deferredPrompt ? 'Pasang sekarang' : 'Lihat cara memasang') + '</button></div>' + (state.deferredPrompt ? '' : installHelpHTML())) + '</div>' +
     '<div class="card"><h3>Cadangan &amp; pemulihan</h3><p class="small">Satu file mencakup semua data, termasuk data keuangan lama yang tersimpan di perangkat ini.<br>Cadangan terakhir: <b>' + (lb ? lb.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : 'belum pernah') + '</b></p>' +
@@ -108,6 +134,10 @@ async function renderSettings() {
   const on = (id, fn) => { const el = $('#' + id); if (el) el.onclick = fn; };
   const me = $('#stMe');
   me.onchange = () => { const w = frameWin('proyek'); (w && w.KV ? w.KV : KV).ls.setItem('tk:me', me.value.trim() || 'Anggota'); toast('Nama disimpan'); };
+  $('#usCo').onchange = async e => { await saveUsaha({ company: e.target.value.trim() }); toast('Nama usaha disimpan'); };
+  $('#usAd').onchange = async e => { await saveUsaha({ companyAddress: e.target.value.trim() }); toast('Alamat usaha disimpan'); };
+  $('#usLg').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { await saveLogo(f); toast('Logo disimpan'); renderSettings(); } catch (_) { toast('Logo tidak bisa dibaca. Pilih file PNG atau JPG lain.'); } };
+  on('usLx', async () => { await saveUsaha({ logoFile: null }); toast('Logo dihapus'); renderSettings(); });
   on('stInstall', () => doInstall());
   on('stBackup', () => makeBackupDownload());
   const rf = $('#stRestore'); if (rf) rf.onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) restoreFromFile(f); };

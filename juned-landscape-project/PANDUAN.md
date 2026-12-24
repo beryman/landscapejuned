@@ -116,6 +116,12 @@ Aplikasi untuk memantau proyek lanskap dari **Survei, Penawaran, RAB, Opname, sa
 - **Cari cepat.** Tekan Ctrl+K (Cmd+K di Mac) dari menu mana pun, atau tombol *Cari* di menu samping dan Beranda. Mencari proyek, survei, tanaman, dan material sekaligus; Enter membuka hasil pertama.
 - Pemisah titik tengah di keterangan diganti koma sesuai DESIGN.md, termasuk di PDF dan Excel Survei.
 
+**Baru (versi 1.26.0)** template dokumen:
+
+- **Dua template PDF:** Studio (kepala hijau, ringkas) dan Surat resmi (kop surat). Pilih sebelum membuat PDF di Proyek atau di Survei > Ekspor. Pilihan terakhir diingat. Berita acara memakai Surat resmi kecuali Anda menggantinya.
+- **Identitas usaha:** isi nama, alamat, dan logo sekali di Pengaturan. Dipakai semua PDF Proyek dan Survei. Bila nama usaha kosong, dokumen memakai Gastudio Project.
+- **Penawaran Survei untuk klien:** overhead dan profit sudah masuk harga satuan, jadi tidak tampil sebagai baris sendiri. Total tidak berubah. File Excel tetap menampilkan rinciannya, jadi pakai Excel untuk internal.
+
 **Baru (versi 1.25.2)** perbaikan hasil PDF dan WhatsApp:
 
 - **Teks WhatsApp Proyek:** angka memakai format Indonesia (42,56), tanggal memakai tahun, dan pengirim memakai nama usaha Anda. Baris selisih penawaran di RAB kini tertulis "Penyesuaian harga", tanpa menyebut overhead dan profit.

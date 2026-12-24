@@ -74,8 +74,37 @@ function vzArea(p, id) {
 }
 
 /* ---------- Dokumen untuk klien ---------- */
-const DOC_CSS = 'body{font:13px/1.5 system-ui,Segoe UI,Arial,sans-serif;color:#1c2b22;margin:0}h1{font-size:22px;margin:0 0 2px;color:#244d3b}h2{font-size:15px;margin:20px 0 6px;color:#244d3b}.m{color:#5c675e}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid #d9e2dc}th{background:#eef3ef}.n{text-align:right;white-space:nowrap}.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;break-inside:avoid;margin-bottom:12px}.g p{margin:0 0 4px}.g img{width:100%;height:230px;object-fit:cover;border-radius:6px}.t{font-size:22px;font-weight:700;color:#244d3b}.k{break-inside:avoid}.ttd{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:36px;break-inside:avoid;text-align:center}.ttd span{display:block;margin-top:70px;border-top:1px solid #1c2b22;padding-top:4px;min-height:22px}@page{size:A4;margin:14mm}';
-const doc = (title, body) => printDoc('<!doctype html><html lang="id"><head><meta charset="utf-8"><title>' + E(title) + '</title><style>' + DOC_CSS + '</style></head><body>' + body + '</body></html>');
+// Dua template dengan susunan yang sama; yang berbeda hanya kepala dokumen dan gaya tabel.
+const TPL = [['studio', 'Studio'], ['surat', 'Surat resmi']];
+const DOC_CSS = `body{font:13px/1.5 system-ui,Segoe UI,Arial,sans-serif;color:#1f2a22;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}h1,h2,p{margin:0}h1{font-size:27px;line-height:1.2}h2{font-size:15px;margin:24px 0 6px;color:#244d3b;break-after:avoid}ul{margin:4px 0 0 18px;padding:0}.m{color:#5c675e}.late{color:#b54845}
+.tp{display:flex;justify-content:space-between;align-items:center;gap:24px}.br{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700}.br img{height:40px}.br img.u{height:46px;max-width:160px;object-fit:contain;background:#fff;border-radius:6px}.ad{white-space:pre-line;font-size:11px;text-align:right}
+.inf{display:grid;margin:16px 0 0}.inf span{color:#5c675e}.inf b{font-weight:400}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:7px 0;border-bottom:1px solid #d8ddd6}th+th,td+td{padding-left:16px}tr{break-inside:avoid}thead,thead tr{break-after:avoid}.n{text-align:right;white-space:nowrap}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;break-inside:avoid;margin-bottom:14px}.g p{margin:0 0 4px}.g img{width:100%;height:230px;object-fit:cover}.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.ph img{width:100%;height:130px;object-fit:cover}
+.rp{break-inside:avoid;border-bottom:1px solid #d8ddd6;padding:10px 0 12px}.rp p{white-space:pre-wrap}.t{font-size:24px;font-weight:700;color:#244d3b}.k{break-inside:avoid}.ttd{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:36px;break-inside:avoid;text-align:center}.ttd span{display:block;margin-top:70px;border-top:1px solid #1f2a22;padding-top:4px;min-height:22px}@page{size:A4;margin:14mm}`;
+const TPL_CSS = {
+  studio: `.hd{background:#244d3b;color:#f4f1e8;border-radius:8px;padding:18px 22px 22px}.jd{margin-top:30px}.jd p{color:#d9b86c}.inf{grid-template-columns:1fr 1fr;gap:10px 24px}.inf span{display:block;font-size:12px}th{color:#244d3b;border-bottom:1.5px solid #244d3b}`,
+  surat: `.tp{border-bottom:2px solid #244d3b;padding-bottom:12px}.ad{color:#5c675e}.jd{margin-top:22px}h1{font-size:21px}h2{color:#1f2a22}.jd p{color:#5c675e}.inf{grid-template-columns:130px 1fr;gap:3px 0}.inf div{display:contents}th{border-top:1px solid #1f2a22;border-bottom:1px solid #1f2a22}.t{color:#1f2a22}`
+};
+const tplOf = k => (S.cfg.tp || {})[k] || (k === 'bast' ? 'surat' : 'studio');
+const setTpl = (k, v) => { if (TPL_CSS[v] && v !== tplOf(k)) { S.cfg.tp = Object.assign({}, S.cfg.tp, { [k]: v }); saveCfg(); } };
+const tplSel = k => '<select data-tpl="' + k + '" aria-label="Template dokumen">' + opts(TPL.map(t => [t[0], 'Template ' + t[1]]), tplOf(k)) + '</select>';
+const tplField = k => ({ l: 'Template', o: TPL.slice().sort((a, b) => (b[0] === tplOf(k)) - (a[0] === tplOf(k))) });
+document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.tpl; if (k) setTpl(k, e.target.value); });
+// Nama, alamat, dan logo usaha satu sumber dengan Survei (landspace:cfg), diisi di Pengaturan.
+async function identitas() {
+  const c = JSON.parse(await KV.get('landspace:cfg') || '{}'), raw = c.logoFile ? await KV.get('landspace:photo:' + c.logoFile) : null;
+  return S.us = { co: (c.company || '').trim(), ad: (c.companyAddress || '').trim(), logo: raw ? JSON.parse(raw).data : '' };
+}
+function docHtml(k, o, body, u) {
+  const T = tplOf(k), st = T === 'studio', co = u.co || S.cfg.co;
+  // Tanda Gastudio hanya dipakai bila nama usaha belum diisi, supaya tidak tampil di dokumen usaha lain.
+  const img = u.logo ? '<img class="u" src="' + E(u.logo) + '" alt="">' : co ? '' : '<img src="../icons/mark-' + (st ? 'cream' : 'green') + '.png" alt="">';
+  const jd = st ? '<p>' + E(o.jenis) + '</p><h1>' + E(o.judul) + '</h1>' : '<h1>' + E(o.jenis) + '</h1><p>' + E(o.judul) + '</p>';
+  return '<!doctype html><html lang="id"><head><meta charset="utf-8"><title>' + E(o.jenis + ' ' + o.judul) + '</title><style>' + DOC_CSS + TPL_CSS[T] + '</style></head><body><div class="hd"><div class="tp"><div class="br">' + img + '<span>' + E(sender()) + '</span></div><div class="ad">' + E(u.ad) + '</div></div><div class="jd">' + jd + '</div></div>' +
+    '<div class="inf">' + o.info.filter(r => r[1]).map(r => '<div><span>' + r[0] + '</span><b>' + E(r[1]) + '</b></div>').join('') + '</div>' + body + '</body></html>';
+}
+const doc = (k, o, body) => identitas().then(u => printDoc(docHtml(k, o, body, u))).catch(() => note('Dokumen gagal dibuat. Coba lagi.'));
 const setCo = v => { if (v && v !== S.cfg.co) { S.cfg.co = v; saveCfg(); } };
 
 function presentation(p) {
@@ -84,31 +113,31 @@ function presentation(p) {
   return Promise.all([svs, ph]).then(() => {
     const n = p.pn || {}, s = svOf(p), items = (s && s.items.length ? s.items : p.rab || []).filter(x => !ProyekLogic.isAdjust(x) && !x.cco);
     const areas = p.sv && S.sph && S.sph.rec ? ProyekLogic.beforeAfter(S.sph.rec, p.ba) : [];
-    let h = '<h1>' + E(p.name) + '</h1><div class="m">' + (p.client ? 'Untuk ' + E(p.client) + '. ' : '') + (S.cfg.co ? 'Disiapkan oleh ' + E(S.cfg.co) + '. ' : '') + fdY(today()) + '</div>', ai = false;
+    let h = '', ai = false;
     areas.forEach(a => {
       const bf = a.before.filter(x => S.sph.data[x.file]), v = ((p.vz || {})[a.id] || []).slice(-1)[0], b = bf[v ? v.src : 0] || bf[0]; if (!b && !v) return;
       if (v) ai = true;
       h += '<h2>' + E(a.name) + '</h2>' + (v && v.ide ? '<div class="m">' + E(v.ide) + '</div>' : '') + '<div class="g">' + (b ? '<div><p class="m">Kondisi sekarang</p><img src="' + E(S.sph.data[b.file]) + '" alt=""></div>' : '') + (v ? '<div><p class="m">Usulan</p><img src="' + E(v.u) + '" alt=""></div>' : '') + '</div>';
     });
     if (ai) h += '<p class="m">Gambar usulan dibuat dengan AI sebagai gambaran. Hasil akhir mengikuti gambar kerja dan penawaran.</p>';
-    if (items.length) h += '<h2>Lingkup pekerjaan</h2><table><tr><th>Pekerjaan</th><th class="n">Volume</th></tr>' + items.map(x => '<tr><td>' + E(x.n) + '</td><td class="n">' + qn(x.q) + ' ' + E(x.u) + '</td></tr>').join('') + '</table>';
-    h += '<div class="k"><h2>Nilai penawaran</h2><div class="t">' + rp(n.a || 0) + '</div><div class="m">' + (n.no ? 'Nomor ' + E(n.no) + '. ' : '') + (n.u ? 'Berlaku sampai ' + fdY(n.u) + '.' : '') + '</div>';
+    if (items.length) h += '<h2>Lingkup pekerjaan</h2><table><thead><tr><th>Pekerjaan</th><th class="n">Volume</th></tr></thead><tbody>' + items.map(x => '<tr><td>' + E(x.n) + '</td><td class="n">' + qn(x.q) + ' ' + E(x.u) + '</td></tr>').join('') + '</table>';
+    h += '<div class="k"><h2>Nilai penawaran</h2><div class="t">' + rp(n.a || 0) + '</div>';
     const T = ProyekLogic.terms(p, 0); if (T.ok && T.rows.length) h += '<h2>Termin pembayaran</h2><table>' + T.rows.map(t => '<tr><td>' + E(t.n) + '</td><td>' + termWhen(t) + '</td><td class="n">' + qn(t.pc) + '%</td></tr>').join('') + '</table>';
-    doc('Presentasi ' + p.name, h + '</div>');
+    return doc('pres', { jenis: 'Presentasi penawaran', judul: p.name, info: [['Klien', p.client], ['Tanggal', fdY(today())], ['Nomor', n.no], ['Berlaku sampai', n.u && fdY(n.u)]] }, h + '</div>');
   });
 }
 
 function beritaAcara(p) {
   const no = 'BA-' + today().replace(/-/g, '').slice(0, 6) + '-' + String((p.bast || []).length + 1).padStart(2, '0');
-  dlg('Berita acara opname', [{ l: 'Nomor', v: no }, { l: 'Tanggal', v: today(), t: 'date' }, { l: 'Pihak pertama (pemberi tugas)', v: p.client || '' }, { l: 'Pihak kedua (pelaksana)', v: S.cfg.co || '' }, { l: 'Lokasi pekerjaan', v: p.lok || (svOf(p) || {}).address || '' }], v => {
+  dlg('Berita acara opname', [{ l: 'Nomor', v: no }, { l: 'Tanggal', v: today(), t: 'date' }, { l: 'Pihak pertama (pemberi tugas)', v: p.client || '' }, { l: 'Pihak kedua (pelaksana)', v: (S.us || {}).co || S.cfg.co || '' }, { l: 'Lokasi pekerjaan', v: p.lok || (svOf(p) || {}).address || '' }, tplField('bast')], v => {
     if (!v[1]) { note('Isi tanggal berita acara.'); return; }
     const t = opT(p), R = (p.rab || []).filter(x => !ProyekLogic.isAdjust(x) && x.q * x.h > 0);
-    setCo(v[3].trim()); p.lok = v[4].trim(); p.bast = (p.bast || []).concat([{ id: Date.now(), no: v[0], d: v[1], pc: t.pc }]); lg(p, 'Berita acara opname ' + v[0] + ', progres ' + t.pc + '%'); save(); render();
+    setTpl('bast', v[5]); setCo(v[3].trim()); p.lok = v[4].trim(); p.bast = (p.bast || []).concat([{ id: Date.now(), no: v[0], d: v[1], pc: t.pc }]); lg(p, 'Berita acara opname ' + v[0] + ', progres ' + t.pc + '%'); save(); render();
     const kv = a => '<table>' + a.map(r => '<tr><td>' + r[0] + '</td><td class="n">' + r[1] + '</td></tr>').join('') + '</table>';
-    doc('Berita acara ' + v[0], '<h1>Berita Acara Opname Pekerjaan</h1><div class="m">Nomor ' + E(v[0]) + '</div><p>Pada tanggal ' + fdY(v[1]) + ' telah dilakukan pemeriksaan bersama atas pekerjaan <b>' + E(p.name) + '</b>' + (p.lok ? ' di ' + E(p.lok) : '') + ', antara <b>' + E(v[2] || '-') + '</b> selaku pihak pertama dan <b>' + E(v[3] || '-') + '</b> selaku pihak kedua, dengan hasil sebagai berikut.</p>' +
-      '<table><tr><th>Pekerjaan</th><th class="n">Volume kontrak</th><th class="n">Terpasang</th><th class="n">Progres</th></tr>' + R.map(x => '<tr><td>' + E(x.n) + '</td><td class="n">' + qn(x.q) + ' ' + E(x.u) + '</td><td class="n">' + qn(+volOf(p, x).toFixed(2)) + ' ' + E(x.u) + '</td><td class="n">' + qn(pctOf(p, x)) + '%</td></tr>').join('') + '</table>' +
+    doc('bast', { jenis: 'Berita acara opname pekerjaan', judul: p.name, info: [['Nomor', v[0]], ['Tanggal', fdY(v[1])], ['Lokasi', p.lok]] }, '<p style="margin:18px 0 14px">Pada tanggal ' + fdY(v[1]) + ' telah dilakukan pemeriksaan bersama atas pekerjaan <b>' + E(p.name) + '</b>, antara <b>' + E(v[2] || '-') + '</b> selaku pihak pertama dan <b>' + E(v[3] || '-') + '</b> selaku pihak kedua, dengan hasil sebagai berikut.</p>' +
+      '<table><thead><tr><th>Pekerjaan</th><th class="n">Volume kontrak</th><th class="n">Terpasang</th><th class="n">Progres</th></tr></thead><tbody>' + R.map(x => '<tr><td>' + E(x.n) + '</td><td class="n">' + qn(x.q) + ' ' + E(x.u) + '</td><td class="n">' + qn(+volOf(p, x).toFixed(2)) + ' ' + E(x.u) + '</td><td class="n">' + qn(pctOf(p, x)) + '%</td></tr>').join('') + '</table>' +
       '<div class="k"><h2>Rekapitulasi</h2>' + kv([['Nilai kontrak', rp(kontrak(p))], ['Progres terbobot', t.pc + '%'], ['Nilai pekerjaan terpasang', rp(t.e)], ['Sudah ditagih', rp(t.ob)], ['Sudah dibayar', rp(t.op)]]) + '</div>' +
-      '<p>Demikian berita acara ini dibuat dan disetujui kedua belah pihak sebagai dasar penagihan.</p><div class="ttd"><div>Pihak pertama<span>' + E(v[2] || '') + '</span></div><div>Pihak kedua<span>' + E(v[3] || '') + '</span></div></div>');
+      '<p style="margin-top:14px">Demikian berita acara ini dibuat dan disetujui kedua belah pihak sebagai dasar penagihan.</p><div class="ttd"><div>Pihak pertama<span>' + E(v[2] || '') + '</span></div><div>Pihak kedua<span>' + E(v[3] || '') + '</span></div></div>');
   }, 'Buat PDF');
 }
 
@@ -185,7 +214,7 @@ document.addEventListener('click', e => {
   if (t.id === 'bbx') { S.bb = null; return render(); }
   if (t.id === 'bbadd') return bbAdd(p, t);
   if (t.id === 'pres' && !((p.pn || {}).a > 0)) return note('Isi nilai penawaran dulu, lalu simpan.');
-  if (t.id === 'pres') return dlg('Lembar presentasi klien', [{ m: 'Berisi foto sekarang, usulan visual terakhir tiap area, lingkup pekerjaan, dan nilai penawaran. Harga per item tidak ditampilkan. Pilih "Simpan sebagai PDF" di dialog cetak, lalu kirim lewat WhatsApp.' }, { l: 'Nama perusahaan Anda', v: S.cfg.co || '' }], v => { setCo(v[v.length - 1].trim()); presentation(p).catch(() => note('Lembar presentasi gagal dibuat. Coba lagi.')); }, 'Buat PDF');
+  if (t.id === 'pres') return dlg('Lembar presentasi klien', [{ m: 'Berisi foto sekarang, usulan visual terakhir tiap area, lingkup pekerjaan, dan nilai penawaran. Harga per item tidak ditampilkan. Pilih "Simpan sebagai PDF" di dialog cetak, lalu kirim lewat WhatsApp.' }, tplField('pres')], v => { setTpl('pres', v[0]); presentation(p).catch(() => note('Lembar presentasi gagal dibuat. Coba lagi.')); }, 'Buat PDF');
   if (t.id === 'bast') return beritaAcara(p);
   if (d = on('vzsh')) {
     const a = vzArea(p, d), txt = vzPrompt(d); if (!a.src) return note('Foto survei belum termuat. Tunggu sebentar lalu coba lagi.');
@@ -213,7 +242,7 @@ document.addEventListener('click', e => {
   if (d = on('tmp')) { const b = Date.now(); p.tm = TMP[d].map((x, i) => ({ id: b + i, n: x[0], pc: x[1], at: x[2] })); return done('Mengatur termin pembayaran'); }
   if (t.id === 'tmadd') { p.tm.push({ id: Date.now(), n: 'Termin ' + (p.tm.length + 1), pc: 0, at: 100 }); return done(); }
   if (d = on('tmb')) return tmBill(p, d);
-  if (d = on('tmw')) { const i = p.inv.find(x => String(x.tm) === d); if (i) waOpen(['*TAGIHAN*', p.name, ''].concat(p.client ? ['Yth. ' + p.client + ','] : [], ['Berikut tagihan pekerjaan:', i.n + ': *' + rp(i.a) + '*'], i.jt ? ['Jatuh tempo: ' + fdY(i.jt)] : [], ['', 'Terima kasih.'], S.cfg.co ? [S.cfg.co] : [])); return; }
+  if (d = on('tmw')) { const i = p.inv.find(x => String(x.tm) === d); if (i) waOpen(['*TAGIHAN*', p.name, ''].concat(p.client ? ['Yth. ' + p.client + ','] : [], ['Berikut tagihan pekerjaan:', i.n + ': *' + rp(i.a) + '*'], i.jt ? ['Jatuh tempo: ' + fdY(i.jt)] : [], ['', 'Terima kasih.'], [sender()])); return; }
   if (d = on('shw')) { const g = ProyekLogic.shopping(p)[+d]; if (g) waOpen(['*PESANAN MATERIAL*', p.name, ''].concat(g.sup ? ['Kepada: ' + g.sup, ''] : [], g.items.map(x => '- ' + x.n + ': ' + qn(x.left) + ' ' + x.u), ['', 'Mohon info harga dan ketersediaannya. Terima kasih.'])); return; }
   if (d = on('nb')) { const x = p.rab.find(y => String(y.id) === d); if (x) { x.nb = x.nb ? 0 : 1; done(); } return; }
   if (t.id === 'grset') {
