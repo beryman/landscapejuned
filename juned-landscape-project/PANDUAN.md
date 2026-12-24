@@ -116,6 +116,15 @@ Aplikasi untuk memantau proyek lanskap dari **Survei, Penawaran, RAB, Opname, sa
 - **Cari cepat.** Tekan Ctrl+K (Cmd+K di Mac) dari menu mana pun, atau tombol *Cari* di menu samping dan Beranda. Mencari proyek, survei, tanaman, dan material sekaligus; Enter membuka hasil pertama.
 - Pemisah titik tengah di keterangan diganti koma sesuai DESIGN.md, termasuk di PDF dan Excel Survei.
 
+**Baru (versi 1.27.0)** jadwal tukang:
+
+- **Jadwal tukang.** Di Proyek, tab *Jadwal tukang*: siapa bekerja di mana selama 7 hari, dari semua proyek. Tukang yang dijadwalkan di dua proyek pada hari yang sama ditandai *Bentrok*. Nama, tanggal, dan jam mulai diambil dari tugas di *Papan*. Beberapa tukang dalam satu tugas dipisah dengan koma.
+- **Pesan WhatsApp terjadwal.** Isi nomor tukang sekali, lalu tekan *Kirim WhatsApp*: pesannya sudah terisi tanggal, jam, pekerjaan, dan lokasi. Di WhatsApp, tahan tombol kirim lalu pilih waktunya. Pilihan ini berasal dari WhatsApp dan belum tentu ada di semua HP atau di WhatsApp Business. Bila belum ada, kirim pesannya langsung.
+- **Status.** Setelah tombol ditekan, tukang ditandai *Sudah dikabari*. Aplikasi tidak bisa memeriksa apakah pesannya benar terkirim, jadi ubah statusnya bila batal. Tandai *Bisa* atau *Tidak bisa* sesuai balasannya. Bila tanggal atau jam berubah, aplikasi meminta tukang dikabari ulang. Pesan lama yang masih terjadwal harus dihapus sendiri di WhatsApp.
+- **Alarm.** *Ke kalender* membuat berkas untuk kalender HP, dengan pengingat sehari dan satu jam sebelum mulai. Bila jadwal berubah, buat lagi berkasnya. Bila acara lama masih ada di kalender, hapus sendiri.
+- **Beranda** menampilkan tukang yang mulai hari ini dan besok beserta statusnya.
+- **Pengumuman.** Tulis satu pesan, buka WhatsApp, lalu pilih grup tukang.
+
 **Baru (versi 1.26.0)** template dokumen:
 
 - **Dua template PDF:** Studio (kepala hijau, ringkas) dan Surat resmi (kop surat). Pilih sebelum membuat PDF di Proyek atau di Survei > Ekspor. Pilihan terakhir diingat. Berita acara memakai Surat resmi kecuali Anda menggantinya.

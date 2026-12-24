@@ -242,5 +242,73 @@
     return out;
   }
 
-  root.ProyekLogic = { plantCount, terms, isAdjust, shopping, costs, care, addMonths, reminders, progSnap, progPoints, sCurve, beforeAfter, templateFrom, fromTemplate, tasksFromPack, addRevision, syncRevStatus, changedSinceSent, contractValue, syncCco, svDrift, matchCatalog };
+  // ---------- Jadwal tukang ----------
+  // Tugas menyimpan nama tukang di who (boleh beberapa), jam mulai di jm, dan kb = { nama: { d, j, st } }:
+  // jadwal yang terakhir dikabarkan. Bila tanggal atau jam tugas berbeda dari kb, tukang perlu dikabari ulang.
+  const JAM = /^([01]\d|2[0-3]):[0-5]\d$/;
+  function crew(who) {
+    const seen = new Set();
+    return String(who || '').split(/[,;&+\/\n]|\s+dan\s+/i).map(s => s.trim().replace(/\s+/g, ' ')).filter(n => n && !seen.has(n.toLowerCase()) && seen.add(n.toLowerCase()));
+  }
+  // Satu baris per tukang per tugas yang belum selesai. x = proyek lain yang bertabrakan harinya; sub-proyek dianggap satu lokasi.
+  function crewPlan(projects, jam) {
+    const out = [], nm = new Map();   // nm: penulisan pertama dipakai, jadi "budi" dan "Budi" tampil sama
+    (projects || []).forEach(p => (p.tasks || []).forEach(t => {
+      if (t.s >= 2 || !ISO.test(t.a || '')) return;
+      const names = crew(t.who), b = ISO.test(t.b || '') && t.b >= t.a ? t.b : t.a, jm = JAM.test(t.jm || '') ? t.jm : jam || '08:00';
+      (names.length ? names : ['']).forEach(n => {
+        const key = n.toLowerCase(); if (!nm.has(key)) nm.set(key, n);
+        const k = t.kb && t.kb[key];
+        out.push({ n: nm.get(key), key, pid: p.id, root: String(p.par || p.id), p, id: t.id, t: t.t, a: t.a, b, jm, st: !k || !k.st ? '' : k.d !== t.a || k.j !== jm ? 'ubah' : k.st });
+      });
+    }));
+    out.forEach(e => { e.x = !e.key ? [] : [...new Set(out.filter(o => o.key === e.key && o.root !== e.root && o.a <= e.b && o.b >= e.a).map(o => o.p.name))]; });
+    return out;
+  }
+  // Yang mulai bekerja di rentang tanggal: satu kelompok (satu pesan) per tukang per tanggal.
+  function crewStarts(plan, from, to) {
+    const g = new Map();
+    plan.filter(e => e.a >= from && e.a <= to).forEach(e => {
+      const k = e.a + '|' + e.key; if (!g.has(k)) g.set(k, { k, n: e.n, key: e.key, a: e.a, items: [] });
+      g.get(k).items.push(e);
+    });
+    return [...g.values()].map(o => {
+      const st = new Set(o.items.map(e => e.st));
+      return { ...o, jm: o.items.map(e => e.jm).sort()[0], x: [...new Set(o.items.flatMap(e => e.x))], st: st.has('ubah') || (st.has('') && st.size > 1) ? 'ubah' : [...st][0] };
+    }).sort((a, b) => a.a.localeCompare(b.a) || !a.key - !b.key || a.jm.localeCompare(b.jm) || a.n.localeCompare(b.n));
+  }
+  function crewMark(projects, g, st) {
+    g.items.forEach(e => {
+      const p = projects.find(x => x.id === e.pid), t = p && p.tasks.find(x => x.id === e.id); if (!t) return;
+      t.kb = { ...t.kb, [g.key]: { d: e.a, j: e.jm, st } };
+    });
+  }
+  // Nomor untuk wa.me: angka saja dengan kode negara. Kosong bila tidak masuk akal.
+  function waNum(s) {
+    s = String(s || '').trim(); let d = s.replace(/\D/g, '');
+    if (s[0] !== '+') d = d.startsWith('00') ? d.slice(2) : d[0] === '0' ? '62' + d.slice(1) : d[0] === '8' ? '62' + d : d;
+    return d.length >= 10 && d.length <= 15 ? d : '';
+  }
+  const hari = d => new Date(d + 'T00:00:00').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  // Tanggal ditulis lengkap, tanpa kata "besok": pesan bisa dijadwalkan terkirim di hari lain.
+  function crewMsg(g, sender) {
+    const jobs = g.items.flatMap(e => ['', 'Pekerjaan: ' + e.t, 'Lokasi: ' + e.p.name + (e.loc ? ', ' + e.loc : '')].concat(g.items.length > 1 ? ['Jam: ' + e.jm.replace(':', '.')] : []));
+    return ['Halo ' + g.n + ',', ''].concat(g.st === 'ubah' ? ['*PERUBAHAN JADWAL*', 'Jadwal di pesan sebelumnya tidak berlaku.', ''] : [], ['Jadwal mulai kerja Anda:', '*' + hari(g.a) + ', pukul ' + g.jm.replace(':', '.') + '*'], jobs, ['', 'Mohon balas BISA atau TIDAK. Terima kasih.', sender]).join('\n');
+  }
+  // Kalender (.ics) untuk alarm di HP pemakai: jam setempat, alarm sehari dan satu jam sebelumnya. UID tetap agar impor ulang memperbarui acara.
+  function crewIcs(groups, now) {
+    const ev = new Map(), esc = s => String(s).replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1');
+    groups.forEach(g => g.items.forEach(e => { const k = e.pid + '-' + e.id; if (!ev.has(k)) ev.set(k, { e, a: g.a, jm: e.jm || g.jm, who: [] }); if (g.n) ev.get(k).who.push(g.n); }));
+    const st = now.toISOString().replace(/[-:]|\.\d+/g, ''), L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Gastudio Project//Jadwal tukang//ID', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+    ev.forEach(({ e, a, jm, who }, k) => {
+      const end = new Date(Date.parse(a + 'T' + jm + ':00Z') + 36e5).toISOString(), loc = e.p.name + (e.loc ? ', ' + e.loc : ''), sum = esc('Mulai: ' + e.t + (who.length ? ' (' + who.join(', ') + ')' : ''));
+      L.push('BEGIN:VEVENT', 'UID:jlp-' + k + '@gastudio-project', 'DTSTAMP:' + st, 'SEQUENCE:' + Math.floor(now / 6e4), 'DTSTART:' + (a + 'T' + jm + '00').replace(/[-:]/g, ''), 'DTEND:' + end.slice(0, 19).replace(/[-:]/g, ''), 'SUMMARY:' + sum, 'LOCATION:' + esc(loc));
+      ['-P1D', '-PT1H'].forEach(x => L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:' + x, 'DESCRIPTION:' + sum, 'END:VALARM'));
+      L.push('END:VEVENT');
+    });
+    // Baris maksimal 75 bita; 24 huruf aman sampai 3 bita per huruf.
+    return L.concat('END:VCALENDAR').map(l => l.length <= 72 && /^[ -~]*$/.test(l) ? l : l.match(/.{1,24}/gu).join('\r\n ')).join('\r\n') + '\r\n';
+  }
+
+  root.ProyekLogic = { crew, crewPlan, crewStarts, crewMark, crewMsg, crewIcs, waNum, plantCount, terms, isAdjust, shopping, costs, care, addMonths, reminders, progSnap, progPoints, sCurve, beforeAfter, templateFrom, fromTemplate, tasksFromPack, addRevision, syncRevStatus, changedSinceSent, contractValue, syncCco, svDrift, matchCatalog };
 })(typeof window !== 'undefined' ? window : globalThis);

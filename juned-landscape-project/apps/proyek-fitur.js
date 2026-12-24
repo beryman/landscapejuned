@@ -205,6 +205,81 @@ function garV(p) {
   return h + (D.length ? '<div style="overflow-x:auto"><table><tr><th>Tanggal</th><th>Tanaman</th><th class="n">Jumlah</th><th>Ditanggung</th><th class="n">Biaya</th><th>Status</th><th></th></tr>' + D.map(x => '<tr><td>' + fd(x.d) + (x.d > c.warEnd ? '<br><span class="late">di luar garansi</span>' : '') + '</td><td>' + E(x.n) + '</td><td class="n">' + x.q + '</td><td>' + E(x.by) + '</td><td class="n">' + rp(x.q * x.h) + '</td><td>' + (x.st === 'Diganti' ? '<span class="bd ok">Diganti</span>' : '<button data-dds="' + x.id + '">Tandai diganti</button>') + '</td><td><button class="g" data-xd="dead:' + x.id + '" aria-label="Hapus catatan ' + E(x.n) + '">Hapus</button></td></tr>').join('') + '</table></div>' : '<div class="m">Belum ada tanaman mati yang dicatat.</div>') + '</div>';
 }
 
+/* ---------- Jadwal tukang ---------- */
+// Kontak tukang berlaku untuk semua proyek: S.cfg.tkg = [{ n, hp, k: keahlian }], dicocokkan dengan nama di tugas dan absen.
+const tkJam = () => S.cfg.jm || '08:00';
+const tkOf = n => (S.cfg.tkg || []).find(x => x.n.toLowerCase() === n.toLowerCase());
+const tkNames = () => { const m = new Map(); S.p.flatMap(p => (p.wk || []).map(w => w.n).concat((p.tasks || []).flatMap(t => ProyekLogic.crew(t.who)))).concat((S.cfg.tkg || []).map(x => x.n)).forEach(n => { const k = String(n || '').trim().toLowerCase(); if (k && !m.has(k)) m.set(k, String(n).trim()); }); return [...m.values()].sort((a, b) => a.localeCompare(b)); };
+function tkSet(n, ch) {
+  const L = S.cfg.tkg = S.cfg.tkg || [], x = tkOf(n);
+  if (x) Object.assign(x, ch); else L.push(Object.assign({ n, hp: '', k: '' }, ch));
+  saveCfg();
+}
+const JST = [['', 'Belum dikabari'], ['kirim', 'Sudah dikabari'], ['bisa', 'Bisa'], ['tidak', 'Tidak bisa']];
+const jam = s => s.replace(':', '.');
+const hariP = d => new Date(d + 'T00:00:00').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' });
+const jadGroups = () => { const g = ProyekLogic.crewStarts(ProyekLogic.crewPlan(S.p, tkJam()), today(), addd(today(), 14)); g.forEach(x => x.items.forEach(e => { e.loc = (svOf(e.p) || {}).address || e.p.lok || ''; })); return g; };
+function jadV() {
+  if (!S.svs) loadSv();   // alamat proyek diambil dari survei
+  const plan = ProyekLogic.crewPlan(S.p, tkJam()), ds = wk7(addd(today(), 7 * (S.jw || 0))), wk = plan.filter(e => e.a <= ds[6] && e.b >= ds[0]);
+  const rows = [...new Map(wk.map(e => [e.key, e.n])).entries()].sort((a, b) => !a[0] - !b[0] || a[0].localeCompare(b[0]));
+  let h = '<div class="nf"><div class="add" style="align-items:center"><button class="g" data-jw="-1" aria-label="7 hari sebelumnya">&larr;</button><b>' + fd(ds[0]) + ' - ' + fd(ds[6]) + '</b><button class="g" data-jw="1" aria-label="7 hari berikutnya">&rarr;</button>' + (S.jw ? '<button class="g" data-jw="0">Mulai hari ini</button>' : '') + '</div>';
+  h += rows.length ? '<div class="jd"><table><tr><th>Tukang</th>' + ds.map(d => '<th' + (d === today() ? ' class="now" aria-current="date"' : '') + '>' + new Date(d + 'T00:00:00').toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric' }) + '</th>').join('') + '</tr>' +
+    rows.map(r => '<tr><td>' + (r[0] ? E(r[1]) : '<span class="late">Belum ada tukang</span>') + '</td>' + ds.map(d => {
+      const L = wk.filter(e => e.key === r[0] && e.a <= d && e.b >= d), bx = r[0] && new Set(L.map(e => e.root)).size > 1;
+      return '<td>' + (bx ? '<div class="late" style="font-size:13px;margin-bottom:4px">Bentrok</div>' : '') + L.map(e => '<button class="g' + (bx ? ' bx' : '') + '" data-jt="' + e.pid + '|' + e.id + '">' + (e.a === d ? jam(e.jm) + ' ' : '') + E(e.t) + '<br><span class="m">' + E(e.p.name) + '</span></button>').join('') + '</td>';
+    }).join('') + '</tr>').join('') + '</table></div>' : '<div class="empty">Tidak ada pekerjaan terjadwal di 7 hari ini. Isi tukang dan tanggal mulai di menu Papan tiap proyek.</div>';
+  const G = jadGroups();
+  h += '<h3 class="sec">Mulai bekerja dalam 14 hari</h3><p class="m">Tekan Kirim WhatsApp. Di WhatsApp, tahan tombol kirim lalu pilih waktu yang tertulis di kartu. Bila pilihan jadwal belum ada di WhatsApp Anda, kirim pesannya pada waktu itu.</p>' +
+    (G.length ? '<div class="add"><button class="g" id="jics">Semua ke kalender</button></div>' + G.map(jadCard).join('') : '<div class="empty">Belum ada pekerjaan yang mulai dalam 14 hari.</div>');
+  h += '<details class="rp"' + (S.jo === 'ann' ? ' open' : '') + '><summary><b>Pengumuman untuk grup tukang</b></summary><div class="fg" style="margin:8px 0"><label>Proyek<select id="jap">' + opts([['', 'Semua proyek']].concat(S.p.map(p => [p.id, p.name])), '') + '</select></label></div><textarea id="jat" aria-label="Isi pengumuman" placeholder="Misal: besok libur karena hujan, masuk lagi hari Senin"></textarea><div class="add" style="margin:8px 0 0"><button id="jas">Buka WhatsApp</button></div></details>';
+  const N = tkNames(), upah = n => { for (const p of S.p) { const w = (p.wk || []).find(x => x.n.trim().toLowerCase() === n.toLowerCase()); if (w && w.r) return rp(w.r) + ' per hari'; } return ''; };
+  h += '<details class="rp"' + (S.jo === 'tkg' ? ' open' : '') + ' id="jkt"><summary><b>Kontak tukang (' + N.length + ')</b></summary>' + N.map(n => {
+    const x = tkOf(n) || {}, u = upah(n);
+    return '<div class="ln" style="flex-wrap:wrap;align-items:flex-end"><span style="flex:1 1 140px"><b>' + E(n) + '</b>' + (u ? '<br><span class="m">' + u + '</span>' : '') + '</span>' + hpInp(n, x.hp) + '<label class="m">Keahlian<br><input type="text" data-tkk="' + E(n) + '" value="' + E(x.k || '') + '" style="width:160px"></label>' + (tkOf(n) ? '<button class="g" data-tkx="' + E(n) + '" aria-label="Hapus kontak ' + E(n) + '">Hapus</button>' : '') + '</div>';
+  }).join('') + '<div class="add" style="margin:12px 0 0"><input type="text" id="tkn" placeholder="Nama tukang baru" aria-label="Nama tukang baru"><button id="tka">Tambah</button></div></details>';
+  return h + '<label class="m">Jam mulai bila tugas belum diisi jamnya<br><input type="time" id="jjm" value="' + E(tkJam()) + '"></label></div>';
+}
+const hpInp = (n, v) => '<label class="m">Nomor WhatsApp<br><input type="tel" inputmode="tel" data-tkh="' + E(n) + '" value="' + E(v || '') + '" placeholder="0812..." style="width:170px"></label>';
+function jadCard(g) {
+  if (!g.key) return g.items.map(e => '<div class="rp" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><span style="flex:1 1 220px"><b class="late">Belum ada tukang</b><br>' + E(e.t) + '<br><span class="m">' + E(e.p.name) + ', mulai ' + hariP(e.a) + '</span></span><button data-jt="' + e.pid + '|' + e.id + '">Pilih tukang</button></div>').join('');
+  const hp = (tkOf(g.n) || {}).hp, ok = ProyekLogic.waNum(hp), h1 = addd(g.a, -1), late = new Date(h1 + 'T18:00:00') <= new Date();
+  return '<div class="rp"><div style="display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between"><b>' + E(g.n) + '</b><span>' + hariP(g.a) + ', ' + jam(g.jm) + '</span></div>' +
+    g.items.map(e => '<div>' + E(e.t) + ', <span class="m">' + E(e.p.name) + '</span></div>').join('') +
+    (g.x.length ? '<div class="late">Bentrok dengan ' + E(g.x.join(', ')) + '</div>' : '') +
+    (g.st === 'ubah' ? '<div class="late">Jadwal berubah setelah dikabari. Hapus pesan lama yang masih terjadwal di WhatsApp, lalu kirim lagi.</div>' : '') +
+    (g.st === 'tidak' ? '<div class="late">Tidak bisa datang. Pilih tukang pengganti di tugasnya.</div>' : '') +
+    (g.st === '' || g.st === 'ubah' ? '<div class="m">' + (late ? 'Kirim sekarang' : 'Jadwalkan terkirim ' + hariP(h1) + ' pukul 18.00') + '</div>' : '') +
+    '<div class="add" style="margin:10px 0 0;align-items:flex-end">' + (ok ? '' : hpInp(g.n, hp)) + '<label class="m">Status<br><select data-jst="' + E(g.k) + '">' + opts((g.st === 'ubah' ? [['ubah', 'Perlu dikabari ulang']] : []).concat(JST), g.st) + '</select></label>' +
+    (ok ? '<button' + (g.st === '' || g.st === 'ubah' ? '' : ' class="g"') + ' data-jwa="' + E(g.k) + '">Kirim WhatsApp</button>' : '') + '<button class="g" data-jc="' + E(g.k) + '">Ke kalender</button><button class="g" data-jt="' + g.items[0].pid + '|' + g.items[0].id + '">Ubah tugas</button></div></div>';
+}
+const waGo = (num, txt) => { let w = null; try { w = window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(txt), '_blank'); } catch (_) {} if (!w) note('WhatsApp tidak bisa dibuka. Izinkan pop-up untuk aplikasi ini, lalu coba lagi.'); return !!w; };
+const icsGo = G => JLP.saveBlob(new Blob([ProyekLogic.crewIcs(G, new Date())], { type: 'text/calendar;charset=utf-8' }), 'jadwal-tukang.ics').then(ok => { if (ok !== false) note('Buka berkas jadwal-tukang.ics untuk memasukkannya ke kalender.'); }).catch(() => note('Berkas kalender gagal dibuat. Coba lagi.'));
+document.addEventListener('click', e => {
+  const b = !cur() && S.hv === 'jad' && e.target.closest('button'); if (!b) return;
+  const D = b.dataset, find = k => jadGroups().find(g => g.k === k); let g;
+  if (D.jw != null) { S.jw = +D.jw ? (S.jw || 0) + +D.jw : 0; return render(); }
+  if (D.jt) { const q = D.jt.split('|'), p = S.p.find(x => String(x.id) === q[0]), t = p && p.tasks.find(x => String(x.id) === q[1]); if (t) { S.cur = p.id; S.v = 'board'; S.o = t.id; render(); scrollTo(0, 0); } return; }
+  if (D.jwa && (g = find(D.jwa))) {
+    if (S.svBusy) return note('Alamat proyek masih dimuat. Coba lagi sebentar.');
+    if (waGo(ProyekLogic.waNum((tkOf(g.n) || {}).hp), ProyekLogic.crewMsg(g, sender())) && (g.st === '' || g.st === 'ubah')) { ProyekLogic.crewMark(S.p, g, 'kirim'); save(); render(); }
+    return;
+  }
+  if (D.jc && (g = find(D.jc))) return icsGo([g]);
+  if (b.id === 'jics') return icsGo(jadGroups());
+  if (b.id === 'jas') { const t = gv('jat').trim(), p = S.p.find(x => String(x.id) === gv('jap')); if (!t) return note('Tulis isi pengumuman dulu.'); return waGo('', ['*PENGUMUMAN*'].concat(p ? [p.name] : [], ['', t, '', sender()]).join('\n')); }
+  if (b.id === 'tka') { const n = ProyekLogic.crew(gv('tkn')); if (!n.length) return note('Isi nama tukang.'); n.forEach(x => tkSet(x, {})); S.jo = 'tkg'; return render(); }
+  if (D.tkx) return sure('Hapus nomor dan keahlian ' + D.tkx + '?', () => { S.cfg.tkg = S.cfg.tkg.filter(x => x.n.toLowerCase() !== D.tkx.toLowerCase()); saveCfg(); S.jo = 'tkg'; render(); });
+});
+document.addEventListener('change', e => {
+  if (cur() || S.hv !== 'jad') return;
+  const t = e.target, D = t.dataset;
+  if (D.jst != null) { const g = jadGroups().find(x => x.k === D.jst); if (g && t.value !== 'ubah') { ProyekLogic.crewMark(S.p, g, t.value); save(); render(); } }
+  if (D.tkh) { if (t.value.trim() && !ProyekLogic.waNum(t.value)) return note('Nomor WhatsApp tidak lengkap. Contoh: 0812 3456 7890.'); tkSet(D.tkh, { hp: t.value.trim() }); S.jo = t.closest('#jkt') ? 'tkg' : ''; render(); }
+  if (D.tkk) tkSet(D.tkk, { k: t.value.trim() });
+  if (t.id === 'jjm' && t.value) { S.cfg.jm = t.value; saveCfg(); render(); }
+});
+
 /* ---------- Aksi ---------- */
 document.addEventListener('click', e => {
   const t = e.target, p = cur(), on = a => { const x = t.closest && t.closest('[data-' + a + ']'); return x ? x.dataset[a] : null; }; let d;

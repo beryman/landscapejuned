@@ -54,6 +54,13 @@ async function renderHome() {
     h += '<div class="pipe" role="group" aria-label="Saring proyek per tahap">' + STAGES.map((n, i) =>
       '<button type="button" class="' + (homeStage === i ? 'on' : '') + '" aria-pressed="' + (homeStage === i) + '" ' + act(() => { homeStage = homeStage === i ? null : i; renderHome(); }) + '><b>' + counts[i] + '</b><span>' + n + '</span></button>').join('') + '</div>';
 
+    // Tukang yang mulai hari ini dan besok; pesan dan statusnya diatur di Proyek > Jadwal tukang.
+    const t0 = todayISO(), bsk = new Date(); bsk.setDate(bsk.getDate() + 1);
+    const crew = homeStage === null ? ProyekLogic.crewStarts(ProyekLogic.crewPlan(tk.projects, (await kvJSON('tk:cfg', null) || {}).jm), t0, todayISO(bsk)) : [];
+    if (my !== homeTok) return;
+    const jad = act(() => go('proyek', w => w.JLP.openJadwal())), CST = { '': 'Belum dikabari', ubah: 'Kabari ulang', kirim: 'Dikabari', bisa: 'Bisa', tidak: 'Tidak bisa' };
+    if (crew.length) h += '<div class="sec">Tukang mulai hari ini dan besok</div><div class="list">' + crew.slice(0, 8).map(g => '<button type="button" class="item ' + (['kirim', 'bisa'].includes(g.st) && g.key && !g.x.length ? '' : 'warn') + '" ' + jad + '><span class="tag">' + (g.key ? CST[g.st] : 'Pilih') + '</span><div><b>' + esc(g.n || 'Belum ada tukang') + ', ' + (g.a === t0 ? 'hari ini ' : 'besok ') + g.jm.replace(':', '.') + '</b><small>' + esc(g.items.map(e => e.t + ', ' + e.p.name).join('; ')) + (g.x.length ? '. Bentrok dengan ' + esc(g.x.join(', ')) : '') + '</small></div><span class="go" aria-hidden="true">›</span></button>').join('') + '</div>' + (crew.length > 8 ? '<div class="small" style="margin-top:8px">dan ' + (crew.length - 8) + ' tukang lainnya.</div>' : '');
+
     const inStage = p => homeStage === null || p.stg === homeStage, today = todayISO(), rec = new Map(tk.projects.map(p => [String(p.id), p]));
     const rem = all.filter(inStage).flatMap(p => ProyekLogic.reminders(rec.get(String(p.id)) || {}, today).map(r => ({ ...r, p }))).sort((a, b) => b.w - a.w);
     if (rem.length) h += '<div class="sec">Pengingat</div><div class="list">' + rem.slice(0, 8).map(r =>

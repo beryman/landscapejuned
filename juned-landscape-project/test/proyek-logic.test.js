@@ -254,4 +254,48 @@ t('perawatan dan pengingat', () => {
   assert.deepStrictEqual(L.reminders(q, '2026-01-05').map(r => r.t), ['Penawaran belum dijawab 4 hari', 'Tagihan DP lewat jatuh tempo 2 hari', 'Tagihan T2 jatuh tempo 2 hari lagi', '1 tugas terlambat']);
   assert.deepStrictEqual(L.reminders({}, '2026-01-05'), []);
 });
+
+t('jadwal tukang: nama dipisah, bentrok antar lokasi, status dikabari ikut perubahan jadwal', () => {
+  assert.deepStrictEqual(L.crew('Budi, Slamet dan  budi & Ramadan'), ['Budi', 'Slamet', 'Ramadan']);
+  assert.deepStrictEqual(L.crew(null), []);
+  const P = [
+    { id: 1, name: 'Taman A', tasks: [{ id: 1, t: 'Rumput', who: 'Budi, Slamet', a: '2026-12-25', b: '2026-12-27', s: 0 }, { id: 2, t: 'Batu', who: 'budi', a: '2026-12-25', b: '', s: 0, jm: '07:30' },
+      { id: 3, t: 'Selesai', who: 'Budi', a: '2026-12-25', b: '2026-12-26', s: 2 }, { id: 4, t: 'Tanpa tanggal', who: 'Budi', a: '', b: '', s: 0 }] },
+    { id: 2, name: 'Kolam B', tasks: [{ id: 1, t: 'Gali', who: 'BUDI', a: '2026-12-27', b: '2026-12-28', s: 1 }, { id: 5, t: 'Pasir', who: '', a: '2026-12-26', b: '2026-12-26', s: 0 }] },
+    { id: 3, par: 1, name: 'Taman A tahap 2', tasks: [{ id: 1, t: 'Pagar', who: 'Slamet', a: '2026-12-26', b: '2026-12-26', s: 0 }] }];
+  const R = L.crewPlan(P, '08:00'), of = (n, x) => R.filter(e => e.key === n && e.t === x)[0];
+  assert.strictEqual(R.length, 6);
+  assert.deepStrictEqual(of('budi', 'Rumput').x, ['Kolam B']);
+  assert.deepStrictEqual(of('budi', 'Batu').x, [], 'tugas satu hari tidak bentrok dengan hari lain');
+  assert.deepStrictEqual(of('slamet', 'Rumput').x, [], 'sub-proyek dianggap satu lokasi');
+  assert.strictEqual(of('', 'Pasir').n, '');
+  assert.ok(R.filter(e => e.key === 'budi').every(e => e.n === 'Budi'), 'penulisan nama disamakan');
+  const G = L.crewStarts(R, '2026-12-25', '2026-12-26');
+  assert.deepStrictEqual(G.map(g => [g.n, g.a, g.jm, g.items.length, g.st]), [['Budi', '2026-12-25', '07:30', 2, ''], ['Slamet', '2026-12-25', '08:00', 1, ''], ['Slamet', '2026-12-26', '08:00', 1, ''], ['', '2026-12-26', '08:00', 1, '']]);
+  L.crewMark(P, G[0], 'bisa');
+  const again = () => L.crewStarts(L.crewPlan(P, '08:00'), '2026-12-25', '2026-12-31').filter(g => g.key === 'budi')[0].st;
+  assert.strictEqual(again(), 'bisa');
+  P[0].tasks[1].jm = '09:00'; assert.strictEqual(again(), 'ubah', 'jam berubah setelah dikabari');
+  L.crewMark(P, L.crewStarts(L.crewPlan(P, '08:00'), '2026-12-25', '2026-12-25')[0], ''); assert.strictEqual(again(), '');
+});
+
+t('nomor WA dan pesan tukang', () => {
+  assert.deepStrictEqual(['0812-3456-7890', '+62 812 3456 7890', '62812 34567890', '81234567890', '0062 81234567890', '+65 9123 4567'].map(L.waNum), Array(5).fill('6281234567890').concat('6591234567'));
+  assert.deepStrictEqual(['', null, '0812', 'abc', '08123456789012345678'].map(L.waNum), ['', '', '', '', '']);
+  const g = { n: 'Slamet', a: '2026-12-25', jm: '08:00', st: '', items: [{ t: 'Pasang batu', p: { name: 'Taman A' }, loc: 'Jl. Melati 12' }] };
+  const m = L.crewMsg(g, 'CV Contoh');
+  assert.ok(/^Halo Slamet,/.test(m) && m.includes('Jumat, 25 Desember 2026') && m.includes('08.00') && m.includes('Taman A, Jl. Melati 12') && m.includes('BISA atau TIDAK') && m.endsWith('CV Contoh'), m);
+  assert.ok(!/besok|hari ini/i.test(m), 'pesan dijadwalkan: pakai tanggal, bukan kata besok');
+  assert.ok(L.crewMsg({ ...g, st: 'ubah' }, 'CV').includes('PERUBAHAN JADWAL'));
+});
+
+t('berkas kalender: satu acara per tugas, alarm, dan teks aman', () => {
+  const g = n => ({ n, a: '2026-12-25', jm: '08:00', items: [{ pid: 1, id: 7, t: 'Gali; pasang, rapikan', p: { name: 'Taman\nA' }, loc: '' }] });
+  const s = L.crewIcs([g('Budi'), g('Slamet')], new Date('2026-12-24T00:00:00Z'));
+  assert.strictEqual(s.split('BEGIN:VEVENT').length - 1, 1, 'dua tukang di tugas yang sama = satu acara');
+  assert.ok(s.includes('DTSTART:20261225T080000\r\n') && s.includes('DTEND:20261225T090000') && s.includes('TRIGGER:-P1D') && s.includes('TRIGGER:-PT1H') && s.includes('UID:jlp-1-7@'));
+  const u = s.replace(/\r\n /g, '');
+  assert.ok(u.includes('Gali\\; pasang\\, rapikan') && u.includes('Taman\\nA') && u.includes('Budi\\, Slamet'), u);
+  assert.ok(s.split('\r\n').every(l => Buffer.byteLength(l) <= 75), 'baris dilipat');
+});
 console.log('proyek-logic OK');
