@@ -1,6 +1,6 @@
 {
-    "name": "LANDSPACE",
-    "short_name": "LANDSPACE",
+    "name": "Gastudio Project",
+    "short_name": "Gastudio Project",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#F8FAF8",

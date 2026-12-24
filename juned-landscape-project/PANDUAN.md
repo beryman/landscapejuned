@@ -116,6 +116,13 @@ Aplikasi untuk memantau proyek lanskap dari **Survei, Penawaran, RAB, Opname, sa
 - **Cari cepat.** Tekan Ctrl+K (Cmd+K di Mac) dari menu mana pun, atau tombol *Cari* di menu samping dan Beranda. Mencari proyek, survei, tanaman, dan material sekaligus; Enter membuka hasil pertama.
 - Pemisah titik tengah di keterangan diganti koma sesuai DESIGN.md, termasuk di PDF dan Excel Survei.
 
+**Baru (versi 1.25.2)** perbaikan hasil PDF dan WhatsApp:
+
+- **Teks WhatsApp Proyek:** angka memakai format Indonesia (42,56), tanggal memakai tahun, dan pengirim memakai nama usaha Anda. Baris selisih penawaran di RAB kini tertulis "Penyesuaian harga", tanpa menyebut overhead dan profit.
+- **Laporan mingguan:** periode memakai tahun dan mencantumkan penyusun. Persentase di berita acara memakai koma.
+- **PDF Survei:** nama lama LANDSPACE diganti nama usaha atau Gastudio Project, data kosong ditulis "-", kolom tanda tangan tidak terpisah halaman, dan ukuran file dengan foto jauh lebih kecil sehingga ringan dikirim.
+- **Ekspor Survei di browser:** ada tombol **Simpan PDF** dan **Simpan Excel**.
+
 **Baru (versi 1.25.1)** perbaikan:
 
 - Proyek, tab RAB: sebelumnya hanya menampilkan tulisan "undefined" (sejak versi 1.17.0). Sekarang daftar item dan formulirnya tampil lagi.

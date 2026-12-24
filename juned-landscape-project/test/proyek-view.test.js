@@ -16,4 +16,15 @@ class D extends Date { constructor(...a) { if (a.length) super(...a); else super
 const late = new Function('Date', cut('function iso(d){', 'function addd(') + cut('function late(t){', 'function fd(d){') + 'return late')(D);
 assert.strictEqual(late({ s: 0, b: '2026-12-22' }), true, 'tenggat kemarin sudah terlambat');
 assert.strictEqual(late({ s: 0, b: '2026-12-23' }), false, 'tenggat hari ini belum terlambat');
+// Teks WhatsApp: angka format Indonesia, tanggal bertahun, nama usaha, tanpa rincian margin.
+require('../lib/proyek-logic.js');
+const PL = globalThis.ProyekLogic, S = { cfg: { name: 'Proyek' } };
+const rp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID'), qn = n => (+n).toLocaleString('id-ID'), fdY = d => 'tgl ' + d;
+const wa = new Function('S', 'ProyekLogic', 'rp', 'qn', 'fdY', 'opT', 'iso', 'volOf', 'pctOf', cut('function sender(){', 'function pnFrom(') + cut('function waOp(p){', 'function waPanel(') + 'return { waPn, waOp, waRab }')(S, PL, rp, qn, fdY, () => ({ pc: 1 }), () => '2026-12-24', () => 4.5, () => 62.5);
+const P = { name: 'T', pn: { a: 1000, d: '2026-12-12', u: '2027-01-10' }, rab: [{ n: 'Batu', q: 42.56, u: 'm²', h: 100 }, { n: 'Penyesuaian ke nilai penawaran (overhead, profit, diskon, pajak)', q: 1, u: 'ls', h: 744 }] };
+assert.ok(wa.waRab(P).includes('Batu: 42,56 m²') && wa.waRab(P).includes('Total: Rp 5.000'), 'angka dan total RAB');
+assert.ok(!/overhead|profit/i.test(wa.waRab(P) + wa.waOp(P)), 'rincian margin tidak ikut terkirim');
+assert.ok(wa.waOp(P).includes('4,5 / 42,56 m² (62,5%)'), 'angka opname');
+assert.ok(wa.waPn(P).includes('Berlaku sampai: tgl 2027-01-10') && wa.waPn(P).includes('Dikirim dari Gastudio Project'), 'penawaran');
+S.cfg.co = 'CV Contoh'; assert.ok(wa.waPn(P).includes('Dikirim dari CV Contoh'), 'nama usaha dipakai');
 console.log('proyek-view: ok');
