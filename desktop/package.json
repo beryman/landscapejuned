@@ -1,0 +1,25 @@
+{
+  "name": "gastudio-project",
+  "productName": "Gastudio Project",
+  "version": "1.0.0",
+  "description": "Gastudio Project untuk Windows",
+  "author": "Gastudio",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node aturan.test.js",
+    "dist": "npm test && electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "id.my.gastudio.project",
+    "files": ["main.js", "preload.js", "aturan.js", "gagal.html"],
+    "electronLanguages": ["id", "en-US"],
+    "win": { "icon": "../juned-landscape-project/icons/icon-512.png" },
+    "nsis": { "artifactName": "Pasang Gastudio Project ${version}.${ext}" }
+  }
+}

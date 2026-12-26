@@ -218,6 +218,9 @@ Uji lokal di komputer: klik dua kali `jalankan-lokal.command` (Mac) atau jalanka
 ## Memasang di perangkat
 - **iPhone / iPad (Safari):** Bagikan › *Tambahkan ke Layar Utama*.
 - **Android (Chrome):** menu ⋮ › *Instal aplikasi*.
+- **Windows (aplikasi sendiri):** jalankan *Pasang Gastudio Project 1.0.0.exe*. Ikonnya muncul di desktop dan menu Start. Windows mungkin menampilkan *Windows protected your PC* karena installer belum bertanda tangan digital: pilih *More info*, lalu *Run anyway*. Pembukaan pertama butuh internet.
+  - Data di browser tidak ikut pindah sendiri. Bila memakai sinkron, cukup masuk dengan akun yang sama. Bila tidak, buat cadangan di browser, lalu pulihkan di aplikasi ini.
+  - Dokumen klien langsung disimpan sebagai PDF. Dikte suara hanya ada di versi browser Chrome.
 - **Mac:** Safari 17+ › Berkas › *Tambahkan ke Dock*; Chrome/Edge › ikon pasang di bilah alamat.
 - **Website:** cukup buka alamatnya di browser mana pun.
 
